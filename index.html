@@ -4284,20 +4284,21 @@
           this.updateNormalsAndShading();
         }
 
-        step(dt, localAx, localAz, angVelY, angAccY, timeSec, isPrewarm, brush) {
+        step(dt, localAx, localAz, angVelY, angAccY, timeSec, isPrewarm, brush, isMobileSteady) {
           const pos = this.pos;
           const prev = this.prev;
           const pinned = this.pinned;
           const pinPos = this.pinPos;
           const n = this.count;
 
-          const subDt = Math.min(0.018, dt);
+          // Fixed timestep prevents frame-rate-dependent vertical bouncing/wobble on 30/60/120Hz phones
+          const subDt = 1 / 120;
           const dt2 = subDt * subDt;
-          const damping = isPrewarm ? 0.92 : 0.968;
+          const damping = isPrewarm ? 0.90 : (isMobileSteady ? 0.86 : 0.945);
           const gravity = -11.5;
 
-          // Subtle ambient boutique air current so shirts feel softly alive
-          const breezePhase = timeSec * 1.15 + this.seed * 2.1;
+          // Subtle ambient boutique air current (disabled on mobile for rock-steady drape)
+          const breezePhase = timeSec * 1.05 + this.seed * 2.1;
 
           for (let i = 0; i < n; i++) {
             const i3 = i * 3;
@@ -4340,13 +4341,13 @@
             let fy = gravity;
             let fz = localAz + (angAccY * x) * 0.42 + angV2 * z + rotDragZ;
 
-            // Gentle living air draft on free lower hem & sleeves
-            if (!isPrewarm) {
+            // Gentle living air draft on desktop only; completely still on mobile phones
+            if (!isPrewarm && !isMobileSteady) {
               const rf = this.rowFrac[i];
-              const breeze = Math.sin(breezePhase + x * 3.4 + y * 2.1) * 0.28
-                           + Math.cos(breezePhase * 0.65 - x * 2.2) * 0.16;
-              fz += breeze * (0.25 + rf * 0.95);
-              fx += Math.sin(breezePhase * 0.8 + y * 2.6) * 0.12 * rf;
+              const breeze = Math.sin(breezePhase + x * 3.4 + y * 2.1) * 0.14
+                           + Math.cos(breezePhase * 0.65 - x * 2.2) * 0.08;
+              fz += breeze * (0.20 + rf * 0.75);
+              fx += Math.sin(breezePhase * 0.8 + y * 2.6) * 0.06 * rf;
             }
 
             // Interactive mouse/touch cloth brush impulse!
@@ -4368,7 +4369,7 @@
           }
 
           // Constraint relaxation iterations (3 passes for crisp cloth behavior)
-          const iters = isPrewarm ? 4 : 3;
+          const iters = (isPrewarm || isMobileSteady) ? 5 : 4;
           const cCount = this.cCount;
           const cA = this.cA;
           const cB = this.cB;
@@ -5005,9 +5006,11 @@
             }
           }
 
-          // Step real-time Verlet cloth physics (2 substeps for silky fluid drape)
-          slot.clothSim.step(dt * 0.5, localAx, localAz, angVelY, angAccY, timeSec, false, brush);
-          slot.clothSim.step(dt * 0.5, localAx, localAz, angVelY, angAccY, timeSec + dt * 0.5, false, null);
+          const isMobileSteady = m.isPortraitMobile || m.isLandscapePhone;
+          const mobScale = isMobileSteady ? 0.28 : 1.0;
+          // Step fixed-timestep Verlet cloth physics (2 substeps for rock-steady drape)
+          slot.clothSim.step(dt * 0.5, localAx * mobScale, localAz * mobScale, angVelY * mobScale, angAccY * mobScale, timeSec, false, isMobileSteady ? null : brush, isMobileSteady);
+          slot.clothSim.step(dt * 0.5, localAx * mobScale, localAz * mobScale, angVelY * mobScale, angAccY * mobScale, timeSec + dt * 0.5, false, null, isMobileSteady);
           slot.clothSim.updateNormalsAndShading();
 
           syncSlotTransform(slot);
@@ -6090,8 +6093,18 @@
 
       window.addEventListener('resize', resizeThree);
       window.addEventListener('orientationchange', () => setTimeout(resizeThree, 120));
+      let lastVvW = window.innerWidth;
+      let lastVvH = window.innerHeight;
       if (window.visualViewport) {
-        window.visualViewport.addEventListener('resize', resizeThree);
+        window.visualViewport.addEventListener('resize', () => {
+          const nw = Math.round(window.visualViewport.width);
+          const nh = Math.round(window.visualViewport.height);
+          if (Math.abs(nw - lastVvW) >= 8 || Math.abs(nh - lastVvH) >= 48) {
+            lastVvW = nw;
+            lastVvH = nh;
+            resizeThree();
+          }
+        });
       }
 
       // =======================================================================
