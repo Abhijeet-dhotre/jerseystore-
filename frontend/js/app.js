@@ -1582,15 +1582,31 @@
         teamSearchResults.innerHTML = '';
         let matchCount = 0;
 
+        const seenSrch = new Set();
+        const LEAGUE_OF = (name) => {
+          if (/Real Madrid|Barcelona/.test(name)) return 'La Liga';
+          if (/Manchester|Arsenal|Liverpool|Chelsea|Aston/.test(name)) return 'Premier League';
+          if (/Milan|Juventus|Roma|Napoli|Como/.test(name)) return 'Serie A';
+          if (/Bayern|Dortmund|PSG|Ajax|Celtic/.test(name)) return 'Europe';
+          if (/Argentina|Portugal|Brazil|Spain|France|Japan/.test(name)) return 'National Teams';
+          if (/India/.test(name)) return 'Indian Cricket';
+          return 'World & Cult';
+        };
         RACKS.forEach((rack, rIdx) => {
-          if (srchSelectedRack !== 'all' && rack.id !== srchSelectedRack) return;
           rack.teams.forEach((team, tIdx) => {
+            const league = LEAGUE_OF(team.name);
+            if (srchSelectedRack !== 'all') {
+              const want = (RACKS.find(r => r.id === srchSelectedRack) || {}).label;
+              if (league !== want) return;
+            }
+            if (seenSrch.has(team.name)) return;
+            seenSrch.add(team.name);
             const kitLabel = (team.kits && team.kits[0] && team.kits[0].label) ? team.kits[0].label : '25/26 Kit';
-            const hay = `${team.name} ${team.word || ''} ${rack.label} ${kitLabel}`.toLowerCase();
+            const hay = `${team.name} ${team.word || ''} ${league} ${kitLabel}`.toLowerCase();
             if (q && !hay.includes(q)) return;
 
             matchCount++;
-            const price = team.basePrice || (team.kits && team.kits[0] ? team.kits[0].price : 999);
+            const price = 899;
             const texUrl = team.textureKey && JERSEY_TEXTURES[team.textureKey];
 
             const card = document.createElement('button');
@@ -1605,7 +1621,7 @@
                         ? `<div class="jersey-cutout-wrap"><img class="jersey-cutout-img" src="${texUrl}" alt="${team.name}" loading="lazy" /></div>`
                         : `<span class="co-thumb-fallback" style="background:${team.swatchColor}"></span>`)
                 }
-                <span class="srch-card-league">${rack.label}</span>
+                <span class="srch-card-league">${league}</span>
               </div>
               <div class="srch-card-info">
                 <div class="srch-card-name">${team.name}</div>
@@ -1616,17 +1632,22 @@
               </div>
             `;
             card.addEventListener('click', () => {
-              findTeamModal.classList.remove('open');
-              if (state.detailOpen) closeDetail();
-              state.rackIndex = rIdx;
-              state.teamIndex = tIdx;
-              state.selectedKitIndex = 0;
-              renderRackTabs();
-              renderSwatches();
-              applyRackColors();
-              applyTheme();
-              computeTargets(false);
-              window.scrollTo({ top: 0, behavior: 'smooth' });
+              findTeamModal.classList.add('srch-closing');
+              setTimeout(() => {
+                findTeamModal.classList.remove('open');
+                findTeamModal.classList.remove('srch-closing');
+                if (state.detailOpen) closeDetail();
+                state.rackIndex = rIdx;
+                state.teamIndex = tIdx;
+                state.selectedKitIndex = 0;
+                renderRackTabs();
+                renderSwatches();
+                applyRackColors();
+                applyTheme();
+                window.scrollTo(0, 0);
+                window.__photosFirst = true;
+                requestAnimationFrame(() => { openDetail(); computeTargets(false); });
+              }, 280);
             });
             teamSearchResults.appendChild(card);
           });
@@ -1644,7 +1665,7 @@
             <div class="srch-empty">
               <h4>No jerseys found for "${query.trim()}"</h4>
               <p>Try another club name, national team, or switch back to All Leagues.</p>
-              <button type="button" class="srch-pill active" id="srchResetEmptyBtn">Show all 35 jerseys</button>
+              <button type="button" class="srch-pill active" id="srchResetEmptyBtn">Show all jerseys</button>
             </div>
           `;
           document.getElementById('srchResetEmptyBtn')?.addEventListener('click', () => {
@@ -1684,7 +1705,7 @@
         });
       });
 
-      document.getElementById('findTeamBtn').addEventListener('click', openFindModal);
+      document.getElementById('findTeamBtn')?.addEventListener('click', openFindModal);
       document.getElementById('openSearchBtn').addEventListener('click', openFindModal);
       teamSearchInput.addEventListener('input', (e) => renderTeamSearch(e.target.value));
 
