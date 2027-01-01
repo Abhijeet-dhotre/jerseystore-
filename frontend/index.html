@@ -33,7 +33,7 @@
   <link rel="preload" as="image" href="images/rail__real-madrid-26-27-away__front.webp" />
   <link rel="preload" as="image" href="images/rail__barcelona__front.webp" />
 <link rel="preload" as="script" fetchpriority="high" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" />
-  <link rel="stylesheet" href="css/style.css?v=20270103t" />
+  <link rel="stylesheet" href="css/style.css?v=20270103u" />
   <link rel="stylesheet" href="css/admin.css" />
 </head>
 <body>
@@ -1268,7 +1268,7 @@
 
   <!-- External SDKs (deferred so UI never blocks) -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script defer src="js/app.js?v=20270103t"></script>
+  <script defer src="js/app.js?v=20270103u"></script>
   <script defer src="js/rail3d.js"></script>
   <script>
     // Lazy-load non-critical storefront services after first 3D frame path
@@ -2635,7 +2635,7 @@ function link(){
   });
   // add missing team badges (Aston Villa etc) to Season grid
   var grid=document.querySelector('#seasonPreview .sp-badge-grid');
-  if(grid){r.data.forEach(function(p){if(!p.team)return;if(grid.querySelector('[data-team="'+p.team+'"]'))return;if(!(p.categories||[]).includes('season-26-27'))return;
+  if(grid){r.data.forEach(function(p){if(!p.team)return;if(grid.querySelector('[data-team="'+p.team+'"]'))return;
    var b=document.createElement('button');b.type='button';b.className='sp-badge-item';b.dataset.team=p.team;
    b.innerHTML='<span class="sp-badge-circle"><span style="font-weight:800;font-size:11px;text-align:center;padding:0 6px">'+p.team.toUpperCase()+'</span></span><span class="sp-badge-label">'+p.team+'</span>';
    b.addEventListener('click',function(){grid.querySelectorAll('.sp-badge-item').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
@@ -2657,7 +2657,7 @@ if(input)input.addEventListener('input',function(){setTimeout(function(){
   card.addEventListener('click',function(){var m=document.getElementById('findTeamModal');if(m)m.classList.remove('open','active');if(window.__pereiraBuy&&window.__pereiraBuy.open2D)window.__pereiraBuy.open2D(p.title,p.img_front_url)});
   box.appendChild(card);
  });
-},300)});
+},600)});setTimeout(function(){input.dispatchEvent(new Event('input2'))},900)});
 })();</script></body>
 
 
