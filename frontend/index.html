@@ -33,7 +33,7 @@
   <link rel="preload" as="image" href="images/rail__real-madrid-26-27-away__front.webp" />
   <link rel="preload" as="image" href="images/rail__barcelona__front.webp" />
 <link rel="preload" as="script" fetchpriority="high" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" />
-  <link rel="stylesheet" href="css/style.css?v=20270102e" />
+  <link rel="stylesheet" href="css/style.css?v=20270102f" />
   <link rel="stylesheet" href="css/admin.css" />
 </head>
 <body>
@@ -1268,7 +1268,7 @@
 
   <!-- External SDKs (deferred so UI never blocks) -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script defer src="js/app.js?v=20270102e"></script>
+  <script defer src="js/app.js?v=20270102f"></script>
   <script defer src="js/rail3d.js"></script>
   <script>
     // Lazy-load non-critical storefront services after first 3D frame path
@@ -1944,6 +1944,36 @@
       if(!known)row.remove();
     });
   },1500);
+})();
+</script>
+
+<script>
+(function(){
+  var btn=document.getElementById('pjaRefreshBtn');
+  if(btn)btn.style.display='none';
+  // realtime: poll products, inject new section cards, prune deleted, refresh homepage rows
+  var gridByCat={'season-26-27':'spGrid','international':'intlGrid'};
+  function sync(){
+    var auth=window.PereiraAuth;if(!auth||!auth.supabase)return;
+    auth.supabase.from('products').select('*').eq('active',true).then(function(res){
+      if(res.error)return;
+      var rows=res.data||[];var ids={};
+      rows.forEach(function(r){ids[r.id]=1;});
+      document.querySelectorAll('[data-product-id]').forEach(function(c){if(!ids[c.dataset.productId])c.remove();});
+      rows.forEach(function(r){
+        (r.categories||[]).forEach(function(cat){
+          var sec=document.querySelector('[data-cat-grid="'+cat+'"]')||document.getElementById(gridByCat[cat]||'');
+          if(!sec||sec.querySelector('[data-product-id="'+r.id+'"]'))return;
+          var card=document.createElement('article');
+          card.className='sp-card';card.dataset.team=r.team;card.dataset.price=r.fan_price||899;card.dataset.name=(r.title||'').toUpperCase();card.dataset.productId=r.id;card.style.cursor='pointer';
+          card.innerHTML='<div class="sp-img"><img src="'+r.img_front_url+'" alt=""><img src="'+(r.img_back_url||r.img_front_url)+'" alt=""></div><h3>'+(r.title||'').toUpperCase()+'</h3><p class="sp-price">₹'+(r.fan_price||899)+'</p>';
+          sec.appendChild(card);
+        });
+      });
+      if(auth.refreshStorefrontDrops)auth.refreshStorefrontDrops();
+    });
+  }
+  setInterval(sync,5000);
 })();
 </script>
 </body>
