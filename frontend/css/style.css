@@ -6315,3 +6315,5 @@ body.sp-open{overflow:hidden !important}
 .sp-search-wrap{display:flex;min-width:0;flex:1}
 .sp-top{flex-wrap:nowrap}
 }
+
+@media(max-width:900px){.sp-grid{min-height:55vh}.sp-top{position:sticky;top:0;background:#fff;z-index:4;padding:8px 0}}
