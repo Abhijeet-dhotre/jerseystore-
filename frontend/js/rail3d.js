@@ -1694,6 +1694,38 @@
 
       
 
+
+      function hitTestJersey(clientX, clientY) {
+        if (!raycaster || !camera) return -1;
+        const count = getRack().teams.length;
+        const rect = canvasEl.getBoundingClientRect();
+        const ndc = new THREE.Vector2(((clientX-rect.left)/rect.width)*2-1, -(((clientY-rect.top)/rect.height)*2-1));
+        raycaster.setFromCamera(ndc, camera);
+        const meshes=[];
+        for(let i=0;i<count && i<jerseySlots.length;i++){ if(jerseySlots[i].root.visible && jerseySlots[i].shirtGroup.children[0]) meshes.push(jerseySlots[i].shirtGroup.children[0]); }
+        const hits=raycaster.intersectObjects(meshes,false);
+        return (hits.length && typeof hits[0].object.userData.slotIndex==='number') ? hits[0].object.userData.slotIndex : -1;
+      }
+      function pickJerseyAtPointer(clientX, clientY) {
+        const count=getRack().teams.length;
+        if(count<=0) return -1; if(count===1) return 0;
+        const direct=hitTestJersey(clientX,clientY);
+        if(direct>=0 && direct<count) return direct;
+        if(!camera) return -1;
+        const rect=canvasEl.getBoundingClientRect(); const m=getSceneMetrics();
+        const gapProfile=0.74*m.scale, gapAdjacent=1.08*m.scale;
+        const half=((count-1)*gapProfile+(gapAdjacent-gapProfile))*0.5+0.52*m.scale;
+        const lv=new THREE.Vector3(-half,0,0).project(camera), rv=new THREE.Vector3(half,0,0).project(camera);
+        const leftPx=rect.left+(lv.x*0.5+0.5)*rect.width, rightPx=rect.left+(rv.x*0.5+0.5)*rect.width;
+        if(clientX<leftPx-24||clientX>rightPx+24) return -1;
+        const t=Math.max(0,Math.min(0.9999,(clientX-leftPx)/Math.max(1,rightPx-leftPx)));
+        return Math.floor(t*count);
+      }
+      function slideInOffset(slideDir) {
+        const m=getSceneMetrics(); const enterOffset=slideDir*1.18*m.scale;
+        jerseySlots.forEach((slot)=>{ slot.curX=slot.targetX+enterOffset; slot.curY=slot.targetY; slot.curZ=slot.targetZ; slot.curRotY=slot.targetRotY+(-slideDir*0.85); slot.curScale=slot.targetScale; slot.prevX=slot.curX; slot.prevRotY=slot.curRotY; slot.prevVx=0; slot.prevAngVelY=0; syncSlotTransform(slot); });
+      }
+
     window.Pereira3D = {
       init: () => {
         try {
@@ -1711,6 +1743,9 @@
       computeTargets: (immediate = false) => {
         try { if (renderer) computeTargets(immediate); } catch (_) {}
       },
+      hitTestJersey: (x,y) => { try { return hitTestJersey(x,y); } catch(_){ return -1; } },
+      pickJerseyAtPointer: (x,y) => { try { return pickJerseyAtPointer(x,y); } catch(_){ return -1; } },
+      slideInOffset: (d) => { try { slideInOffset(d); } catch(_){} },
       updateGiantWordSize: () => {
         try { updateGiantWordSize(); } catch (_) {}
       }

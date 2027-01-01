@@ -693,22 +693,7 @@
         applyRackColors();
         applyTheme();
         computeTargets(slideDir === 0);
-        if (slideDir !== 0) {
-          const m = getSceneMetrics();
-          const enterOffset = slideDir * 1.18 * m.scale;
-          jerseySlots.forEach((slot) => {
-            slot.curX = slot.targetX + enterOffset;
-            slot.curY = slot.targetY;
-            slot.curZ = slot.targetZ;
-            slot.curRotY = slot.targetRotY + (-slideDir * 0.85);
-            slot.curScale = slot.targetScale;
-            slot.prevX = slot.curX;
-            slot.prevRotY = slot.curRotY;
-            slot.prevVx = 0;
-            slot.prevAngVelY = 0;
-            syncSlotTransform(slot);
-          });
-        }
+        if (slideDir !== 0 && window.Pereira3D && window.Pereira3D.slideInOffset) window.Pereira3D.slideInOffset(slideDir);
         const activeTab = rackTabsContainer.querySelector('.rack-tab.active');
         if (activeTab && activeTab.scrollIntoView && !document.body.classList.contains('mob-buy-open') && rackTabsContainer.scrollWidth > rackTabsContainer.clientWidth + 2) {
           activeTab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
@@ -1200,56 +1185,8 @@
         }
       });
 
-      function hitTestJersey(clientX, clientY) {
-        if (!raycaster || !camera) return -1;
-        const count = getRack().teams.length;
-        const rect = canvasEl.getBoundingClientRect();
-        const ndc = new THREE.Vector2(
-          ((clientX - rect.left) / rect.width) * 2 - 1,
-          -(((clientY - rect.top) / rect.height) * 2 - 1)
-        );
-        raycaster.setFromCamera(ndc, camera);
-        const meshes = [];
-        for (let i = 0; i < count && i < jerseySlots.length; i++) {
-          if (jerseySlots[i].root.visible && jerseySlots[i].shirtGroup.children[0]) {
-            meshes.push(jerseySlots[i].shirtGroup.children[0]);
-          }
-        }
-        const hits = raycaster.intersectObjects(meshes, false);
-        if (hits.length > 0 && typeof hits[0].object.userData.slotIndex === 'number') {
-          return hits[0].object.userData.slotIndex;
-        }
-        return -1;
-      }
-
-      function pickJerseyAtPointer(clientX, clientY) {
-        const count = getRack().teams.length;
-        if (count <= 0) return -1;
-        if (count === 1) return 0;
-
-        // 1. Direct 3D raycast onto the actual visible jersey meshes
-        const directHit = hitTestJersey(clientX, clientY);
-        if (directHit >= 0 && directHit < count) return directHit;
-
-        // 2. Fallback: project the exact visible rack span into screen space (no jitter, works for 2..6 kits)
-        if (!camera) return -1;
-        const rect = canvasEl.getBoundingClientRect();
-        const m = getSceneMetrics();
-        const gapProfile = 0.74 * m.scale;
-        const gapAdjacent = 1.08 * m.scale;
-        const halfSpanWorld = ((count - 1) * gapProfile + (gapAdjacent - gapProfile)) * 0.5 + 0.52 * m.scale;
-
-        const leftVec = new THREE.Vector3(-halfSpanWorld, 0, 0).project(camera);
-        const rightVec = new THREE.Vector3(halfSpanWorld, 0, 0).project(camera);
-        const leftPx = rect.left + (leftVec.x * 0.5 + 0.5) * rect.width;
-        const rightPx = rect.left + (rightVec.x * 0.5 + 0.5) * rect.width;
-        const spanPx = Math.max(1, rightPx - leftPx);
-
-        // Only trigger hover rotation when cursor is within the visible jersey rail zone
-        if (clientX < leftPx - 24 || clientX > rightPx + 24) return -1;
-        const t = Math.max(0, Math.min(0.9999, (clientX - leftPx) / spanPx));
-        return Math.floor(t * count);
-      }
+      function hitTestJersey(clientX, clientY) { return (window.Pereira3D && window.Pereira3D.hitTestJersey) ? window.Pereira3D.hitTestJersey(clientX, clientY) : -1; }
+      function pickJerseyAtPointer(clientX, clientY) { return (window.Pereira3D && window.Pereira3D.pickJerseyAtPointer) ? window.Pereira3D.pickJerseyAtPointer(clientX, clientY) : -1; }
 
       window.addEventListener('mouseup', (e) => {
         if (performance.now() - lastTouchTime < 800) {
@@ -1948,8 +1885,8 @@ document.querySelectorAll('[data-close-modal]').forEach(btn => {
         avvToastTimer = setTimeout(() => avvToast.classList.remove('show'), 2600);
       }
 
-          const BADGE_ALIASES = { 'Man Utd': 'Manchester United', 'Man City': 'Manchester City', 'Bayern': 'Bayern Munich', 'Inter': 'Inter Milan', 'Atletico': 'Atletico Madrid', 'Spurs': 'Tottenham' };
-        function findTeamOnRail(badgeName) {
+      const BADGE_ALIASES = { 'Man Utd': 'Manchester United', 'Man City': 'Manchester City', 'Bayern': 'Bayern Munich', 'Inter': 'Inter Milan', 'Atletico': 'Atletico Madrid', 'Spurs': 'Tottenham' };
+      function findTeamOnRail(badgeName) {
         const target = (BADGE_ALIASES[badgeName] || badgeName).toLowerCase();
         for (let r = 0; r < RACKS.length; r++) {
           const teams = RACKS[r].teams || [];
