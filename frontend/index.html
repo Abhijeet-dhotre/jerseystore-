@@ -29,7 +29,7 @@
   <link rel="preload" as="image" href="images/rail__real-madrid-26-27-away__front.webp" />
   <link rel="preload" as="image" href="images/rail__barcelona__front.webp" />
 <link rel="preload" as="script" fetchpriority="high" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" />
-  <link rel="stylesheet" href="css/style.css?v=20270101e" />
+  <link rel="stylesheet" href="css/style.css?v=20270101f" />
   <link rel="stylesheet" href="css/admin.css" />
 </head>
 <body>
@@ -1262,7 +1262,7 @@
 
   <!-- External SDKs (deferred so UI never blocks) -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script defer src="js/app.js?v=20270101e"></script>
+  <script defer src="js/app.js?v=20270101f"></script>
   <script defer src="js/rail3d.js"></script>
   <script>
     // Lazy-load non-critical storefront services after first 3D frame path
@@ -1283,7 +1283,7 @@
 
 <!-- SEASON 26-27 COLLECTION PAGE -->
 <section id="seasonPreview" aria-label="Season 26-27 Kits">
-  <button class="sp-back-btn" id="seasonBackBtn" type="button">← Back</button>
+  <button class="sp-back-btn" id="seasonBackBtn" type="button" aria-label="Back">← <span class="sp-back-text">Back</span></button>
   <h2 class="sp-title">Season 26-27 Kits</h2>
   <div class="sp-layout">
     <aside class="sp-filters">
@@ -1373,7 +1373,20 @@
     apply();
   });});
   var spSearch=document.getElementById('spSearch');
-  if(spSearch)spSearch.addEventListener('input',apply);
+  if(spSearch){
+    spSearch.addEventListener('input',apply);
+    spSearch.addEventListener('keydown',function(e){
+      if(e.key==='Enter'){e.preventDefault();apply();spSearch.blur();}
+    });
+    spSearch.addEventListener('focus',function(){
+      if(window.innerWidth<=900){
+        setTimeout(function(){
+          var wrap=spSearch.closest('.sp-search-wrap');
+          if(wrap)sec.scrollTo({top:Math.max(0,wrap.offsetTop-70),behavior:'smooth'});
+        },250);
+      }
+    });
+  }
   var spSearchBtn=document.getElementById('spSearchBtn');
   if(spSearchBtn)spSearchBtn.addEventListener('click',function(){
     sec.classList.toggle('sp-search-open');
