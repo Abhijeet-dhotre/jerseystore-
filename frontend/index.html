@@ -33,7 +33,7 @@
   <link rel="preload" as="image" href="images/rail__real-madrid-26-27-away__front.webp" />
   <link rel="preload" as="image" href="images/rail__barcelona__front.webp" />
 <link rel="preload" as="script" fetchpriority="high" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" />
-  <link rel="stylesheet" href="css/style.css?v=20270103r" />
+  <link rel="stylesheet" href="css/style.css?v=20270103s" />
   <link rel="stylesheet" href="css/admin.css" />
 </head>
 <body>
@@ -1268,7 +1268,7 @@
 
   <!-- External SDKs (deferred so UI never blocks) -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script defer src="js/app.js?v=20270103r"></script>
+  <script defer src="js/app.js?v=20270103s"></script>
   <script defer src="js/rail3d.js"></script>
   <script>
     // Lazy-load non-critical storefront services after first 3D frame path
@@ -1720,10 +1720,10 @@
     var LEAGUES={
       'la-liga':['Real Madrid','Barcelona','Atletico Madrid'],
       'premier-league':['Man United','Liverpool','Arsenal','Man City','Chelsea','Aston Villa'],
-      'serie-a':['AC Milan','Inter','Juventus','Como 1907'],
-      'europe':['Bayern Munich','PSG','Dortmund'],
+      'serie-a':['AC Milan','Inter','Juventus','Como 1907','AS Roma','Napoli'],
+      'europe':['Bayern Munich','PSG','Dortmund','Ajax','Celtic'],
       'national-teams':['Argentina','Portugal','Brazil','France','England','Spain','Germany','Netherlands','Belgium','Croatia','Uruguay','Morocco','Japan','South Korea','USA','Mexico'],
-      'world-cult':['Inter Miami','Al Nassr'],
+      'world-cult':['Inter Miami','Al Nassr','Boca Juniors','Venezia'],
       'indian-cricket':['India']
     };
     function logoFor(name){
@@ -2614,7 +2614,12 @@ document.addEventListener('click',function(e){
   setInterval(dedupe,1200);
 })();
 </script>
-<script>(function(){setInterval(function(){var t=document.querySelector('#pjCatTitle,input[name="title"]');var form=document.querySelector('#pjCatForm,form');if(t&&!t.value){document.querySelectorAll('#pjaPane_products img').forEach(function(im){if(im.closest('[class*="drop"],[class*="upload"],[class*="thumb"]')&&im.src.startsWith('blob:'))im.remove()});document.querySelectorAll('#pjCatImgFront,#pjCatImgDetail,#pjCatPreviewImgs').forEach(function(i){if(i&&!i.files.length){var z=i.closest('div');if(z)z.querySelectorAll('img').forEach(function(im){if(im.src.startsWith('blob:'))im.remove()})}})}},1000)})();</script></body>
+<script>(function(){setInterval(function(){var t=document.querySelector('#pjCatTitle,input[name="title"]');var form=document.querySelector('#pjCatForm,form');if(t&&!t.value){document.querySelectorAll('#pjaPane_products img').forEach(function(im){if(im.closest('[class*="drop"],[class*="upload"],[class*="thumb"]')&&im.src.startsWith('blob:'))im.remove()});document.querySelectorAll('#pjCatImgFront,#pjCatImgDetail,#pjCatPreviewImgs').forEach(function(i){if(i&&!i.files.length){var z=i.closest('div');if(z)z.querySelectorAll('img').forEach(function(im){if(im.src.startsWith('blob:'))im.remove()})}})}},1000)})();</script><script>(function(){
+var league=document.getElementById('pjCatLeague');
+if(league)league.addEventListener('change',function(){var t=document.getElementById('pjCatTeam');if(t)t.value='';var c=document.getElementById('pjTeamChosen');if(c)c.textContent='';document.querySelectorAll('.pj-team-tile.selected,.pj-logo-tile.selected').forEach(function(x){x.classList.remove('selected')})});
+// un-grey sidebar teams that have published products
+setInterval(function(){var a=window.PereiraAuth;if(!a||!a.supabase)return;a.supabase.from('products').select('team,title').eq('active',true).then(function(r){if(!r.data)return;var teams=r.data.map(function(p){return (p.team||'').toLowerCase()});document.querySelectorAll('.sp-badge-item,.fav-badge-item').forEach(function(el){var txt=(el.textContent||'').toLowerCase();teams.forEach(function(t){if(t&&txt.indexOf(t.split(' ')[0])>-1){el.classList.remove('not-available','greyed','disabled');el.style.opacity='1';el.style.filter='none';var na=el.querySelector('*');el.querySelectorAll('*').forEach(function(n){if(/not available/i.test(n.textContent))n.textContent='Available'})}})})})},8000);
+})();</script></body>
 
 
 
