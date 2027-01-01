@@ -33,7 +33,7 @@
   <link rel="preload" as="image" href="images/rail__real-madrid-26-27-away__front.webp" />
   <link rel="preload" as="image" href="images/rail__barcelona__front.webp" />
 <link rel="preload" as="script" fetchpriority="high" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" />
-  <link rel="stylesheet" href="css/style.css?v=20270102u" />
+  <link rel="stylesheet" href="css/style.css?v=20270102v" />
   <link rel="stylesheet" href="css/admin.css" />
 </head>
 <body>
@@ -1268,7 +1268,7 @@
 
   <!-- External SDKs (deferred so UI never blocks) -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script defer src="js/app.js?v=20270102u"></script>
+  <script defer src="js/app.js?v=20270102v"></script>
   <script defer src="js/rail3d.js"></script>
   <script>
     // Lazy-load non-critical storefront services after first 3D frame path
@@ -1984,7 +1984,13 @@
     var modal=document.getElementById('pjAdminModal');
     var btn=document.getElementById('pjaRefreshBtn');
     if(modal&&btn&&(modal.classList.contains('open')||modal.style.display==='flex'||modal.offsetParent!==null)){
+      var scrollers=Array.from(modal.querySelectorAll('*')).filter(function(el){return el.scrollTop>0;}).map(function(el){return [el,el.scrollTop];});
+      var winY=window.scrollY;
       btn.click();
+      setTimeout(function(){
+        scrollers.forEach(function(pair){pair[0].scrollTop=pair[1];});
+        window.scrollTo(0,winY);
+      },350);
     }
   }
   setInterval(refreshAdmin,8000);
