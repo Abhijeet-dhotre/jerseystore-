@@ -6291,12 +6291,12 @@ body.sp-open{overflow:hidden !important}
 .sp-title{font-size:26px;margin:4px 0 16px}
 .sp-layout{display:block}
 .sp-filters h4{margin:0 0 10px}
-.sp-badge-grid{display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:10px;padding:4px 2px 12px}
+.sp-badge-grid{display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:10px;padding:4px 2px 2px}
 .sp-badge-grid::-webkit-scrollbar{display:none}
 .sp-badge-item{flex:0 0 68px}
 .sp-badge-circle{width:56px;height:56px}
 .sp-badge-label{font-size:9px}
-.sp-top{flex-wrap:wrap;gap:10px;margin:14px 0 16px}
+.sp-top{flex-wrap:wrap;gap:10px;margin:6px 0 16px}
 .sp-top select{padding:9px 10px;font-size:13px}
 .sp-grid{grid-template-columns:repeat(2,1fr);gap:20px 12px}
 .sp-card h3{font-size:12px;margin:10px 0 4px}
