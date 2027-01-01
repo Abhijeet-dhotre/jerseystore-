@@ -496,14 +496,25 @@
 
       function renderRackTabs() {
         rackTabsContainer.innerHTML = '';
-        RACKS.forEach((rack, idx) => {
+        const NAV = [
+          { label: 'Season 26-27 Kits', rackId: 'la-liga' },
+          { label: 'Retro Jerseys', scrollId: 'bestSellersHeading' },
+          { label: 'Full Sleeves', scrollId: 'newArrivalsHeading' },
+          { label: 'International Kits', rackId: 'national-teams' },
+          { label: 'Clearance Sale', scrollId: 'newsstandSection' }
+        ];
+        NAV.forEach((item) => {
+          const idx = item.rackId ? RACKS.findIndex(r => r.id === item.rackId) : -1;
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'rack-tab' + (idx === state.rackIndex ? ' active' : '');
-          btn.textContent = rack.label;
+          btn.className = 'rack-tab' + (idx >= 0 && idx === state.rackIndex ? ' active' : '');
+          btn.textContent = item.label;
           btn.setAttribute('role', 'tab');
-          btn.setAttribute('aria-selected', String(idx === state.rackIndex));
-          btn.addEventListener('click', () => selectRack(idx));
+          btn.setAttribute('aria-selected', String(idx >= 0 && idx === state.rackIndex));
+          btn.addEventListener('click', () => {
+            if (idx >= 0) selectRack(idx);
+            else { const t = document.getElementById(item.scrollId); if (t) t.scrollIntoView({ behavior: 'smooth' }); }
+          });
           rackTabsContainer.appendChild(btn);
         });
       }
