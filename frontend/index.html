@@ -33,7 +33,7 @@
   <link rel="preload" as="image" href="images/rail__real-madrid-26-27-away__front.webp" />
   <link rel="preload" as="image" href="images/rail__barcelona__front.webp" />
 <link rel="preload" as="script" fetchpriority="high" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" />
-  <link rel="stylesheet" href="css/style.css?v=20270103k" />
+  <link rel="stylesheet" href="css/style.css?v=20270103l" />
   <link rel="stylesheet" href="css/admin.css" />
 </head>
 <body>
@@ -1268,7 +1268,7 @@
 
   <!-- External SDKs (deferred so UI never blocks) -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script defer src="js/app.js?v=20270103k"></script>
+  <script defer src="js/app.js?v=20270103l"></script>
   <script defer src="js/rail3d.js"></script>
   <script>
     // Lazy-load non-critical storefront services after first 3D frame path
@@ -2538,6 +2538,18 @@ document.addEventListener('click',function(e){
 <style>
 #pjAuthModal [id$="Msg"]:empty{display:none!important;margin:0!important;padding:0!important;min-height:0!important}
 #pjAuthModal form{gap:6px!important}
+</style>
+
+<style>
+#pjAuthModal{overflow:hidden!important}
+#pjAuthModal>div,#pjAuthModal .pj-modal-card{max-height:96vh!important;overflow:hidden!important;padding:22px 26px!important}
+#pjAuthModal input{padding:10px 14px!important}
+#pjAuthModal form{gap:4px!important}
+#pjAuthModal label{margin:6px 0 3px!important;font-size:11px!important}
+#pjAuthModal button{padding-top:11px!important;padding-bottom:11px!important}
+#pjAuthHeading{font-size:26px!important;margin:2px 0 4px!important}
+#pjAuthSub{margin-bottom:12px!important;font-size:13px!important}
+#pjAuthModal .pj-auth-divider{margin:10px 0!important}
 </style>
 </body>
 
