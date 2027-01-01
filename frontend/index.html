@@ -33,7 +33,7 @@
   <link rel="preload" as="image" href="images/rail__real-madrid-26-27-away__front.webp" />
   <link rel="preload" as="image" href="images/rail__barcelona__front.webp" />
 <link rel="preload" as="script" fetchpriority="high" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" />
-  <link rel="stylesheet" href="css/style.css?v=20270102m" />
+  <link rel="stylesheet" href="css/style.css?v=20270102n" />
   <link rel="stylesheet" href="css/admin.css" />
 </head>
 <body>
@@ -1268,7 +1268,7 @@
 
   <!-- External SDKs (deferred so UI never blocks) -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script defer src="js/app.js?v=20270102m"></script>
+  <script defer src="js/app.js?v=20270102n"></script>
   <script defer src="js/rail3d.js"></script>
   <script>
     // Lazy-load non-critical storefront services after first 3D frame path
@@ -2052,6 +2052,22 @@ document.addEventListener('click',function(e){
   league.closest('.pja-field').style.gridColumn='1';
   picker.style.gridColumn='2';picker.style.gridRow='1 / span 2';
   if(price)price.closest('.pja-field').style.gridColumn='1';
+})();
+</script>
+
+<script>
+(function(){
+  var title=document.getElementById('pjCatTitle');
+  var league=document.getElementById('pjCatLeague');
+  var picker=document.getElementById('pjTeamLogoPicker');
+  var price=document.getElementById('pjCatPrice');
+  if(!title||!league||!picker)return;
+  title.closest('.pja-field').style.gridColumn='';
+  league.closest('.pja-field').style.gridColumn='';
+  picker.style.gridColumn='1 / -1';picker.style.gridRow='';
+  if(price)price.closest('.pja-field').style.gridColumn='';
+  title.closest('.pja-field').after(league.closest('.pja-field'));
+  league.closest('.pja-field').after(picker);
 })();
 </script>
 </body>
