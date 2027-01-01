@@ -498,10 +498,10 @@
         rackTabsContainer.innerHTML = '';
         const NAV = [
           { label: 'Season 26-27 Kits', seasonPreview: true },
-          { label: 'Retro Jerseys', scrollId: 'bestSellersHeading' },
-          { label: 'Full Sleeves', scrollId: 'newArrivalsHeading' },
+          { label: 'Retro Jerseys', pagePreview: 'retro' },
+          { label: 'Full Sleeves', pagePreview: 'full' },
           { label: 'International Kits', intlPreview: true },
-          { label: 'Clearance Sale', scrollId: 'newsstandSection' }
+          { label: 'Clearance Sale', pagePreview: 'clearance' }
         ];
         NAV.forEach((item) => {
           const idx = item.rackId ? RACKS.findIndex(r => r.id === item.rackId) : -1;
@@ -514,6 +514,7 @@
           btn.addEventListener('click', () => {
             if (item.seasonPreview) { if (window.openSeasonPreview) window.openSeasonPreview(); }
             else if (item.intlPreview) { if (window.openIntlPreview) window.openIntlPreview(); }
+            else if (item.pagePreview) { var fn=window['open'+item.pagePreview.charAt(0).toUpperCase()+item.pagePreview.slice(1)+'Preview']; if(fn) fn(); }
             else if (idx >= 0) selectRack(idx);
             else { const t = document.getElementById(item.scrollId); if (t) t.scrollIntoView({ behavior: 'smooth' }); }
           });
