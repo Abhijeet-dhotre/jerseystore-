@@ -33,7 +33,7 @@
   <link rel="preload" as="image" href="images/rail__real-madrid-26-27-away__front.webp" />
   <link rel="preload" as="image" href="images/rail__barcelona__front.webp" />
 <link rel="preload" as="script" fetchpriority="high" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" />
-  <link rel="stylesheet" href="css/style.css?v=20270103l" />
+  <link rel="stylesheet" href="css/style.css?v=20270103m" />
   <link rel="stylesheet" href="css/admin.css" />
 </head>
 <body>
@@ -1268,7 +1268,7 @@
 
   <!-- External SDKs (deferred so UI never blocks) -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script defer src="js/app.js?v=20270103l"></script>
+  <script defer src="js/app.js?v=20270103m"></script>
   <script defer src="js/rail3d.js"></script>
   <script>
     // Lazy-load non-critical storefront services after first 3D frame path
@@ -2551,6 +2551,21 @@ document.addEventListener('click',function(e){
 #pjAuthSub{margin-bottom:12px!important;font-size:13px!important}
 #pjAuthModal .pj-auth-divider{margin:10px 0!important}
 </style>
+
+<script>
+(function(){
+  document.addEventListener('click',function(e){
+    var logo=e.target.closest('.brand-logo,#pjaBrandLogo,header .brand-logo-main');
+    if(!logo)return;
+    document.querySelectorAll('.sp-page.open,.sp-page[style*="display: block"],#seasonPreview,#intlPreview,#retroPreview,#fullPreview,#clearancePreview,#fansetPreview,#winterPreview,#cricketPreview').forEach(function(pg){
+      pg.classList.remove('open');pg.style.display='none';
+    });
+    document.body.classList.remove('sp-open');
+    document.body.style.overflow='';
+    window.scrollTo({top:0,behavior:'smooth'});
+  },true);
+})();
+</script>
 </body>
 
 
