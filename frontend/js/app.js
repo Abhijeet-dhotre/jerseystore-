@@ -997,8 +997,9 @@
         }
         previewRailEl.classList.add('has-previews');
 
-        // Top tile: 3D View toggle button (hidden for 2D-only products)
-        if (!is2D) {
+        const pcPhotosFirst = window.innerWidth > 900 && !is2D && window.__photosFirst; window.__photosFirst = false;
+        // Top tile: 3D View toggle button (hidden for 2D-only products, last on PC from cards)
+        if (!is2D && !pcPhotosFirst) {
           const btn3d = document.createElement('button');
           btn3d.type = 'button';
           btn3d.className = 'preview-3d-btn active';
@@ -1025,7 +1026,16 @@
           previewRailEl.appendChild(btn);
         });
 
-        setInlinePhotoMode(is2D ? 0 : -1);
+        if (pcPhotosFirst) {
+          const btn3d = document.createElement('button');
+          btn3d.type = 'button';
+          btn3d.className = 'preview-3d-btn';
+          btn3d.setAttribute('aria-label', 'Switch to interactive 3D jersey view');
+          btn3d.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg><span>3D</span>`;
+          btn3d.addEventListener('click', (e) => { e.stopPropagation(); setInlinePhotoMode(-1); });
+          previewRailEl.appendChild(btn3d);
+        }
+        setInlinePhotoMode(is2D || pcPhotosFirst ? 0 : -1);
       }
 
       function openDetail2D(item) {
@@ -2764,6 +2774,7 @@ document.querySelectorAll('[data-close-modal]').forEach(btn => {
           const tIdx = RACKS[rIdx].teams.findIndex(t => t.name === item.team);
           selectRack(rIdx, tIdx >= 0 ? tIdx : 0);
           if (!isMob) window.scrollTo(0, 0);
+          window.__photosFirst = true;
           openDetail();
           computeTargets(true);
         }
