@@ -6234,3 +6234,12 @@
 .pj-policy-body ul {
   padding-left: 18px;
 }
+
+/* Admin dashboard polish */
+#pjAdminModal .pj-modal{max-width:980px;width:min(96vw,980px);max-height:92vh;overflow:auto;border-radius:20px}
+.pj-kpi-card{background:linear-gradient(145deg,#1a1a1a,#2b2416);border:1px solid #c9a24b55;border-radius:16px;padding:18px}
+.pj-kpi-label{color:#c9a24b}.pj-kpi-val{color:#fff;font-size:28px}
+.pj-row-card{background:#fff;border:1px solid #e8e0cc;border-radius:14px;padding:14px 16px;margin-bottom:10px;box-shadow:0 2px 10px rgba(0,0,0,.05);display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+[data-admin-tab]{border-radius:999px;padding:9px 16px;font-weight:800}
+[data-admin-tab].active{background:#141414;color:#c9a24b}
+.pj-status-pill{border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800;background:#fef3c7;color:#92400e}
