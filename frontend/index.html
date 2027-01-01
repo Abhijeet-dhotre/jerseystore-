@@ -33,7 +33,7 @@
   <link rel="preload" as="image" href="images/rail__real-madrid-26-27-away__front.webp" />
   <link rel="preload" as="image" href="images/rail__barcelona__front.webp" />
 <link rel="preload" as="script" fetchpriority="high" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" />
-  <link rel="stylesheet" href="css/style.css?v=20270101s" />
+  <link rel="stylesheet" href="css/style.css?v=20270101t" />
   <link rel="stylesheet" href="css/admin.css" />
 </head>
 <body>
@@ -1266,7 +1266,7 @@
 
   <!-- External SDKs (deferred so UI never blocks) -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script defer src="js/app.js?v=20270101s"></script>
+  <script defer src="js/app.js?v=20270101t"></script>
   <script defer src="js/rail3d.js"></script>
   <script>
     // Lazy-load non-critical storefront services after first 3D frame path
@@ -1594,6 +1594,30 @@
       if(el) el.scrollIntoView({behavior:'smooth'});
     });
   });
+})();
+</script>
+
+<script>
+(function(){
+  var clubMap={'Real Madrid':'Real Madrid','Barcelona':'Barcelona','Man Utd':'Man United','Liverpool':'Liverpool','Arsenal':'Arsenal','Man City':'Man City','Chelsea':'Chelsea','PSG':'PSG','Bayern':'Bayern Munich','Inter Miami':'Inter Miami','Al Nassr':'Al Nassr','AC Milan':'AC Milan','Inter':'Inter','Juventus':'Juventus','Dortmund':'Dortmund','Atletico Madrid':'Atletico Madrid'};
+  var nationNames=['Argentina','Brazil','Portugal','France','England','Spain','Germany','Netherlands','Belgium','Croatia','Uruguay','Morocco','Japan','South Korea','USA','Mexico'];
+  document.addEventListener('click',function(e){
+    var item=e.target.closest('#badgeRow .badge-item');
+    if(!item)return;
+    var label=item.querySelector('.badge-label');
+    var name=label?label.textContent.trim():'';
+    var isNation=nationNames.indexOf(name)>-1;
+    var secId=isNation?'intlPreview':'seasonPreview';
+    var team=isNation?name:clubMap[name];
+    if(!team)return;
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+    if(isNation){if(window.openIntlPreview)window.openIntlPreview();}
+    else{if(window.openSeasonPreview)window.openSeasonPreview();}
+    var sec=document.getElementById(secId);
+    if(!sec)return;
+    var badge=sec.querySelector('.sp-badge-item[data-team="'+team+'"]');
+    if(badge&&!badge.classList.contains('on'))badge.click();
+  },true);
 })();
 </script>
 </body>
