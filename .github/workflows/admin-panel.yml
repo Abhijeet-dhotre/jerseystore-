@@ -14,8 +14,8 @@ jobs:
         run: |
           set -e
           unzip -Z1 pereira-jerseys-admin-panel.zip | sort
-          test "$(unzip -Z1 pereira-jerseys-admin-panel.zip | grep -vc '/$')" = 5
-          unzip -o pereira-jerseys-admin-panel.zip
+          test "$(unzip -Z1 pereira-jerseys-admin-panel.zip | grep -vc '/$')" = 6
+          unzip -o pereira-jerseys-admin-panel.zip frontend/index.html frontend/css/admin.css frontend/js/admin.js frontend/js/auth.js supabase/admin-panel-upgrade.sql
           for f in frontend/index.html frontend/css/admin.css frontend/js/admin.js frontend/js/auth.js supabase/admin-panel-upgrade.sql; do test -s "$f"; done
           rm pereira-jerseys-admin-panel.zip .github/workflows/admin-panel.yml
           git config user.name github-actions[bot]
