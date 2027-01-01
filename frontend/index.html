@@ -29,7 +29,7 @@
   <link rel="preload" as="image" href="images/rail__real-madrid-26-27-away__front.webp" />
   <link rel="preload" as="image" href="images/rail__barcelona__front.webp" />
 <link rel="preload" as="script" fetchpriority="high" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" />
-  <link rel="stylesheet" href="css/style.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
 
@@ -1040,13 +1040,13 @@
 
   <!-- External SDKs (deferred so UI never blocks) -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script defer src="js/app.min.js"></script>
-  <script defer src="js/rail3d.min.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/rail3d.js"></script>
   <script>
     // Lazy-load non-critical storefront services after first 3D frame path
     window.addEventListener('load', function () {
       var load = function () {
-        var seq = ['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', 'js/checkout.min.js', 'js/auth.min.js'];
+        var seq = ['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', 'js/checkout.js', 'js/auth.js'];
         (function next(i) {
           if (i >= seq.length) return;
           var sc = document.createElement('script');
