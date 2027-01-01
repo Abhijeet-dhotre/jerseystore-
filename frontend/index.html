@@ -33,7 +33,7 @@
   <link rel="preload" as="image" href="images/rail__real-madrid-26-27-away__front.webp" />
   <link rel="preload" as="image" href="images/rail__barcelona__front.webp" />
 <link rel="preload" as="script" fetchpriority="high" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" />
-  <link rel="stylesheet" href="css/style.css?v=20270101u" />
+  <link rel="stylesheet" href="css/style.css?v=20270101v" />
   <link rel="stylesheet" href="css/admin.css" />
 </head>
 <body>
@@ -1102,6 +1102,11 @@
                     <label for="pjCatPrice">Fan Price (₹ INR)</label>
                     <input type="number" class="pja-input" id="pjCatPrice" value="999" min="299" step="50" required />
                   </div>
+
+                  <div class="pja-field" style="grid-column:1/-1">
+                    <label>Categories (tick at least one, multiple allowed)</label>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px"><label style="display:inline-flex;align-items:center;gap:7px;background:#f5f5f7;border:1px solid #e3e3e8;border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:600;cursor:pointer"><input type="checkbox" name="pjCatCategory" value="season-26-27" style="width:16px;height:16px;accent-color:#111"> Season 26-27 Kits</label><label style="display:inline-flex;align-items:center;gap:7px;background:#f5f5f7;border:1px solid #e3e3e8;border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:600;cursor:pointer"><input type="checkbox" name="pjCatCategory" value="retro" style="width:16px;height:16px;accent-color:#111"> Retro Jerseys</label><label style="display:inline-flex;align-items:center;gap:7px;background:#f5f5f7;border:1px solid #e3e3e8;border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:600;cursor:pointer"><input type="checkbox" name="pjCatCategory" value="full-sleeves" style="width:16px;height:16px;accent-color:#111"> Full Sleeves</label><label style="display:inline-flex;align-items:center;gap:7px;background:#f5f5f7;border:1px solid #e3e3e8;border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:600;cursor:pointer"><input type="checkbox" name="pjCatCategory" value="international" style="width:16px;height:16px;accent-color:#111"> International Kits</label><label style="display:inline-flex;align-items:center;gap:7px;background:#f5f5f7;border:1px solid #e3e3e8;border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:600;cursor:pointer"><input type="checkbox" name="pjCatCategory" value="clearance" style="width:16px;height:16px;accent-color:#111"> Clearance Sale</label></div>
+                  </div>
                   <div class="pja-field">
                     <label for="pjCatImgFront">Front Photo (Required)</label>
                     <input type="file" class="pja-input" id="pjCatImgFront" accept="image/*" required style="padding:8px;" />
@@ -1262,7 +1267,7 @@
 
   <!-- External SDKs (deferred so UI never blocks) -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script defer src="js/app.js?v=20270101u"></script>
+  <script defer src="js/app.js?v=20270101v"></script>
   <script defer src="js/rail3d.js"></script>
   <script>
     // Lazy-load non-critical storefront services after first 3D frame path
@@ -1293,43 +1298,43 @@
       <div class="sp-top"><span id="spCount">19 products</span>
       <div class="sp-search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"></circle><line x1="20.5" y1="20.5" x2="16.4" y2="16.4"></line></svg><input id="spSearch" type="search" placeholder="Search jerseys or clubs..." aria-label="Search jerseys or clubs"></div></div>
       <p id="spEmpty" style="display:none;font-size:16px;font-weight:600;color:#555;padding:40px 0">Not available right now.</p>
-      <div class="sp-grid" id="spGrid"><article class="sp-card" data-team="Barcelona" data-price="899" data-name="BARCELONA HOME 25 26 PLAYER VERSION">
+      <div class="sp-grid" id="spGrid"><article class="sp-card" data-categories="season-26-27" data-team="Barcelona" data-price="899" data-name="BARCELONA HOME 25 26 PLAYER VERSION">
       <div class="sp-img"><img class="sp-front" src="images/bestseller__barcelona-home-25-26__front.webp" alt="BARCELONA HOME 25 26 PLAYER VERSION" loading="lazy"><img class="sp-back" src="images/bestseller__barcelona-home-25-26__back.webp" alt="" loading="lazy"></div>
-      <h3>BARCELONA HOME 25 26 PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-team="Real Madrid" data-price="899" data-name="REAL MADRID 26 27 HOME PLAYER VERSION">
+      <h3>BARCELONA HOME 25 26 PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-categories="season-26-27" data-team="Real Madrid" data-price="899" data-name="REAL MADRID 26 27 HOME PLAYER VERSION">
       <div class="sp-img"><img class="sp-front" src="images/bestseller__real-madrid-26-27-home__front.webp" alt="REAL MADRID 26 27 HOME PLAYER VERSION" loading="lazy"><img class="sp-back" src="images/bestseller__real-madrid-26-27-home__back.webp" alt="" loading="lazy"></div>
-      <h3>REAL MADRID 26 27 HOME PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-team="AC Milan" data-price="899" data-name="AC MILAN 26 27 HOME PLAYER VERSION">
+      <h3>REAL MADRID 26 27 HOME PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-categories="season-26-27" data-team="AC Milan" data-price="899" data-name="AC MILAN 26 27 HOME PLAYER VERSION">
       <div class="sp-img"><img class="sp-front" src="images/new-arrival__ac-milan-26-27-home__front.webp" alt="AC MILAN 26 27 HOME PLAYER VERSION" loading="lazy"><img class="sp-back" src="images/new-arrival__ac-milan-26-27-home__back.webp" alt="" loading="lazy"></div>
-      <h3>AC MILAN 26 27 HOME PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-team="Arsenal" data-price="899" data-name="ARSENAL 26 27 AWAY PLAYER VERSION">
+      <h3>AC MILAN 26 27 HOME PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-categories="season-26-27" data-team="Arsenal" data-price="899" data-name="ARSENAL 26 27 AWAY PLAYER VERSION">
       <div class="sp-img"><img class="sp-front" src="images/new-arrival__arsenal-26-27-away__front.webp" alt="ARSENAL 26 27 AWAY PLAYER VERSION" loading="lazy"><img class="sp-back" src="images/new-arrival__arsenal-26-27-away__back.webp" alt="" loading="lazy"></div>
-      <h3>ARSENAL 26 27 AWAY PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-team="Arsenal" data-price="899" data-name="ARSENAL 26 27 HOME PLAYER VERSION">
+      <h3>ARSENAL 26 27 AWAY PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-categories="season-26-27" data-team="Arsenal" data-price="899" data-name="ARSENAL 26 27 HOME PLAYER VERSION">
       <div class="sp-img"><img class="sp-front" src="images/new-arrival__arsenal-26-27-home__front.webp" alt="ARSENAL 26 27 HOME PLAYER VERSION" loading="lazy"><img class="sp-back" src="images/new-arrival__arsenal-26-27-home__back.webp" alt="" loading="lazy"></div>
-      <h3>ARSENAL 26 27 HOME PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-team="Barcelona" data-price="899" data-name="BARCELONA THIRD 25 26 PLAYER VERSION">
+      <h3>ARSENAL 26 27 HOME PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-categories="season-26-27" data-team="Barcelona" data-price="899" data-name="BARCELONA THIRD 25 26 PLAYER VERSION">
       <div class="sp-img"><img class="sp-front" src="images/new-arrival__barcelona-third-25-26__front.webp" alt="BARCELONA THIRD 25 26 PLAYER VERSION" loading="lazy"><img class="sp-back" src="images/new-arrival__barcelona-third-25-26__back.webp" alt="" loading="lazy"></div>
-      <h3>BARCELONA THIRD 25 26 PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-team="Bayern Munich" data-price="899" data-name="BAYERN MUNICH 26 27 AWAY PLAYER VERSION">
+      <h3>BARCELONA THIRD 25 26 PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-categories="season-26-27" data-team="Bayern Munich" data-price="899" data-name="BAYERN MUNICH 26 27 AWAY PLAYER VERSION">
       <div class="sp-img"><img class="sp-front" src="images/new-arrival__bayern-munich-26-27-away__front.webp" alt="BAYERN MUNICH 26 27 AWAY PLAYER VERSION" loading="lazy"><img class="sp-back" src="images/new-arrival__bayern-munich-26-27-away__back.webp" alt="" loading="lazy"></div>
-      <h3>BAYERN MUNICH 26 27 AWAY PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-team="Bayern Munich" data-price="899" data-name="BAYERN MUNICH 26 27 HOME PLAYER VERSION">
+      <h3>BAYERN MUNICH 26 27 AWAY PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-categories="season-26-27" data-team="Bayern Munich" data-price="899" data-name="BAYERN MUNICH 26 27 HOME PLAYER VERSION">
       <div class="sp-img"><img class="sp-front" src="images/new-arrival__bayern-munich-26-27-home__front.webp" alt="BAYERN MUNICH 26 27 HOME PLAYER VERSION" loading="lazy"><img class="sp-back" src="images/new-arrival__bayern-munich-26-27-home__back.webp" alt="" loading="lazy"></div>
-      <h3>BAYERN MUNICH 26 27 HOME PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-team="Como 1907" data-price="899" data-name="COMO 1907 26 27 AWAY PLAYER VERSION">
+      <h3>BAYERN MUNICH 26 27 HOME PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-categories="season-26-27" data-team="Como 1907" data-price="899" data-name="COMO 1907 26 27 AWAY PLAYER VERSION">
       <div class="sp-img"><img class="sp-front" src="images/new-arrival__como-1907-26-27-away__front.webp" alt="COMO 1907 26 27 AWAY PLAYER VERSION" loading="lazy"><img class="sp-back" src="images/new-arrival__como-1907-26-27-away__back.webp" alt="" loading="lazy"></div>
-      <h3>COMO 1907 26 27 AWAY PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-team="Como 1907" data-price="899" data-name="COMO 1907 26 27 HOME PLAYER VERSION">
+      <h3>COMO 1907 26 27 AWAY PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-categories="season-26-27" data-team="Como 1907" data-price="899" data-name="COMO 1907 26 27 HOME PLAYER VERSION">
       <div class="sp-img"><img class="sp-front" src="images/new-arrival__como-1907-26-27-home__front.webp" alt="COMO 1907 26 27 HOME PLAYER VERSION" loading="lazy"><img class="sp-back" src="images/new-arrival__como-1907-26-27-home__back.webp" alt="" loading="lazy"></div>
-      <h3>COMO 1907 26 27 HOME PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-team="Liverpool" data-price="899" data-name="LIVERPOOL FC 25 26 AWAY PLAYER VERSION">
+      <h3>COMO 1907 26 27 HOME PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-categories="season-26-27" data-team="Liverpool" data-price="899" data-name="LIVERPOOL FC 25 26 AWAY PLAYER VERSION">
       <div class="sp-img"><img class="sp-front" src="images/new-arrival__liverpool-fc-25-26-away__front.webp" alt="LIVERPOOL FC 25 26 AWAY PLAYER VERSION" loading="lazy"><img class="sp-back" src="images/new-arrival__liverpool-fc-25-26-away__back.webp" alt="" loading="lazy"></div>
-      <h3>LIVERPOOL FC 25 26 AWAY PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-team="Liverpool" data-price="899" data-name="LIVERPOOL FC 26 27 HOME PLAYER VERSION">
+      <h3>LIVERPOOL FC 25 26 AWAY PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-categories="season-26-27" data-team="Liverpool" data-price="899" data-name="LIVERPOOL FC 26 27 HOME PLAYER VERSION">
       <div class="sp-img"><img class="sp-front" src="images/new-arrival__liverpool-fc-26-27-home__front.webp" alt="LIVERPOOL FC 26 27 HOME PLAYER VERSION" loading="lazy"><img class="sp-back" src="images/new-arrival__liverpool-fc-26-27-home__back.webp" alt="" loading="lazy"></div>
-      <h3>LIVERPOOL FC 26 27 HOME PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-team="Man City" data-price="899" data-name="MANCHESTER CITY 26 27 AWAY PLAYER VERSION">
+      <h3>LIVERPOOL FC 26 27 HOME PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-categories="season-26-27" data-team="Man City" data-price="899" data-name="MANCHESTER CITY 26 27 AWAY PLAYER VERSION">
       <div class="sp-img"><img class="sp-front" src="images/new-arrival__manchester-city-26-27-away__front.webp" alt="MANCHESTER CITY 26 27 AWAY PLAYER VERSION" loading="lazy"><img class="sp-back" src="images/new-arrival__manchester-city-26-27-away__back.webp" alt="" loading="lazy"></div>
-      <h3>MANCHESTER CITY 26 27 AWAY PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-team="Man City" data-price="899" data-name="MANCHESTER CITY 26 27 HOME PLAYER VERSION">
+      <h3>MANCHESTER CITY 26 27 AWAY PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-categories="season-26-27" data-team="Man City" data-price="899" data-name="MANCHESTER CITY 26 27 HOME PLAYER VERSION">
       <div class="sp-img"><img class="sp-front" src="images/new-arrival__manchester-city-26-27-home__front.webp" alt="MANCHESTER CITY 26 27 HOME PLAYER VERSION" loading="lazy"><img class="sp-back" src="images/new-arrival__manchester-city-26-27-home__back.webp" alt="" loading="lazy"></div>
-      <h3>MANCHESTER CITY 26 27 HOME PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-team="Man United" data-price="899" data-name="MANCHESTER UNITED 25 26 AWAY PLAYER VERSION">
+      <h3>MANCHESTER CITY 26 27 HOME PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-categories="season-26-27" data-team="Man United" data-price="899" data-name="MANCHESTER UNITED 25 26 AWAY PLAYER VERSION">
       <div class="sp-img"><img class="sp-front" src="images/new-arrival__manchester-united-25-26-away__front.webp" alt="MANCHESTER UNITED 25 26 AWAY PLAYER VERSION" loading="lazy"><img class="sp-back" src="images/new-arrival__manchester-united-25-26-away__back.webp" alt="" loading="lazy"></div>
-      <h3>MANCHESTER UNITED 25 26 AWAY PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-team="Man United" data-price="899" data-name="MANCHESTER UNITED 25 26 THIRD PLAYER VERSION">
+      <h3>MANCHESTER UNITED 25 26 AWAY PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-categories="season-26-27" data-team="Man United" data-price="899" data-name="MANCHESTER UNITED 25 26 THIRD PLAYER VERSION">
       <div class="sp-img"><img class="sp-front" src="images/new-arrival__manchester-united-25-26-third__front.webp" alt="MANCHESTER UNITED 25 26 THIRD PLAYER VERSION" loading="lazy"><img class="sp-back" src="images/new-arrival__manchester-united-25-26-third__back.webp" alt="" loading="lazy"></div>
-      <h3>MANCHESTER UNITED 25 26 THIRD PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-team="Man United" data-price="899" data-name="MANCHESTER UNITED 26 27 HOME PLAYER VERSION">
+      <h3>MANCHESTER UNITED 25 26 THIRD PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-categories="season-26-27" data-team="Man United" data-price="899" data-name="MANCHESTER UNITED 26 27 HOME PLAYER VERSION">
       <div class="sp-img"><img class="sp-front" src="images/new-arrival__manchester-united-26-27-home__front.webp" alt="MANCHESTER UNITED 26 27 HOME PLAYER VERSION" loading="lazy"><img class="sp-back" src="images/new-arrival__manchester-united-26-27-home__back.webp" alt="" loading="lazy"></div>
-      <h3>MANCHESTER UNITED 26 27 HOME PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-team="Real Madrid" data-price="899" data-name="REAL MADRID 26 27 AWAY PLAYER VERSION">
+      <h3>MANCHESTER UNITED 26 27 HOME PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-categories="season-26-27" data-team="Real Madrid" data-price="899" data-name="REAL MADRID 26 27 AWAY PLAYER VERSION">
       <div class="sp-img"><img class="sp-front" src="images/new-arrival__real-madrid-26-27-away__front.webp" alt="REAL MADRID 26 27 AWAY PLAYER VERSION" loading="lazy"><img class="sp-back" src="images/new-arrival__real-madrid-26-27-away__back.webp" alt="" loading="lazy"></div>
-      <h3>REAL MADRID 26 27 AWAY PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-team="Real Madrid" data-price="899" data-name="REAL MADRID 26 27 THIRD PLAYER VERSION">
+      <h3>REAL MADRID 26 27 AWAY PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-categories="season-26-27" data-team="Real Madrid" data-price="899" data-name="REAL MADRID 26 27 THIRD PLAYER VERSION">
       <div class="sp-img"><img class="sp-front" src="images/new-arrival__real-madrid-26-27-third__front.webp" alt="REAL MADRID 26 27 THIRD PLAYER VERSION" loading="lazy"><img class="sp-back" src="images/new-arrival__real-madrid-26-27-third__back.webp" alt="" loading="lazy"></div>
       <h3>REAL MADRID 26 27 THIRD PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article></div>
     </div>
@@ -1346,19 +1351,19 @@
       <div class="sp-top"><span id="intlCount">7 products</span>
       <div class="sp-search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"></circle><line x1="20.5" y1="20.5" x2="16.4" y2="16.4"></line></svg><input id="intlSearch" type="search" placeholder="Search jerseys or teams..." aria-label="Search jerseys or teams"></div></div>
       <p id="intlEmpty" style="display:none;font-size:16px;font-weight:600;color:#555;padding:40px 0">Not available right now.</p>
-      <div class="sp-grid" id="intlGrid"><article class="sp-card" data-team="Argentina" data-price="899" data-name="ARGENTINA FIFA WORLD CUP 2026 PLAYER VERSION">
+      <div class="sp-grid" id="intlGrid"><article class="sp-card" data-categories="international" data-team="Argentina" data-price="899" data-name="ARGENTINA FIFA WORLD CUP 2026 PLAYER VERSION">
       <div class="sp-img"><img class="sp-front" src="images/bestseller__argentina-fifa-world-cup-2026__front.webp" alt="ARGENTINA FIFA WORLD CUP 2026 PLAYER VERSION" loading="lazy"><img class="sp-back" src="images/bestseller__argentina-fifa-world-cup-2026__back.webp" alt="" loading="lazy"></div>
-      <h3>ARGENTINA FIFA WORLD CUP 2026 PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-team="Argentina" data-price="899" data-name="MESSI FAREWELL EDITION PLAYER VERSION">
+      <h3>ARGENTINA FIFA WORLD CUP 2026 PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-categories="international" data-team="Argentina" data-price="899" data-name="MESSI FAREWELL EDITION PLAYER VERSION">
       <div class="sp-img"><img class="sp-front" src="images/bestseller__messi-farewell-edition__front.webp" alt="MESSI FAREWELL EDITION PLAYER VERSION" loading="lazy"><img class="sp-back" src="images/bestseller__messi-farewell-edition__back.webp" alt="" loading="lazy"></div>
-      <h3>MESSI FAREWELL EDITION PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-team="Portugal" data-price="899" data-name="PORTUGAL AWAY 2026 PLAYER VERSION">
+      <h3>MESSI FAREWELL EDITION PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-categories="international" data-team="Portugal" data-price="899" data-name="PORTUGAL AWAY 2026 PLAYER VERSION">
       <div class="sp-img"><img class="sp-front" src="images/bestseller__portugal-away-2026__front.webp" alt="PORTUGAL AWAY 2026 PLAYER VERSION" loading="lazy"><img class="sp-back" src="images/bestseller__portugal-away-2026__back.webp" alt="" loading="lazy"></div>
-      <h3>PORTUGAL AWAY 2026 PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-team="Portugal" data-price="899" data-name="PORTUGAL HOME 2026 PLAYER VERSION">
+      <h3>PORTUGAL AWAY 2026 PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-categories="international" data-team="Portugal" data-price="899" data-name="PORTUGAL HOME 2026 PLAYER VERSION">
       <div class="sp-img"><img class="sp-front" src="images/bestseller__portugal-home-2026__front.webp" alt="PORTUGAL HOME 2026 PLAYER VERSION" loading="lazy"><img class="sp-back" src="images/bestseller__portugal-home-2026__back.webp" alt="" loading="lazy"></div>
-      <h3>PORTUGAL HOME 2026 PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-team="Argentina" data-price="899" data-name="ARGENTINA AWAY 2026 PLAYER VERSION">
+      <h3>PORTUGAL HOME 2026 PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-categories="international" data-team="Argentina" data-price="899" data-name="ARGENTINA AWAY 2026 PLAYER VERSION">
       <div class="sp-img"><img class="sp-front" src="images/new-arrival__argentina-away-2026__front.webp" alt="ARGENTINA AWAY 2026 PLAYER VERSION" loading="lazy"><img class="sp-back" src="images/new-arrival__argentina-away-2026__back.webp" alt="" loading="lazy"></div>
-      <h3>ARGENTINA AWAY 2026 PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-team="Brazil" data-price="899" data-name="BRAZIL 2026 WORLD CUP AWAY PLAYER VERSION">
+      <h3>ARGENTINA AWAY 2026 PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-categories="international" data-team="Brazil" data-price="899" data-name="BRAZIL 2026 WORLD CUP AWAY PLAYER VERSION">
       <div class="sp-img"><img class="sp-front" src="images/new-arrival__brazil-2026-world-cup-away__front.webp" alt="BRAZIL 2026 WORLD CUP AWAY PLAYER VERSION" loading="lazy"><img class="sp-back" src="images/new-arrival__brazil-2026-world-cup-away__back.webp" alt="" loading="lazy"></div>
-      <h3>BRAZIL 2026 WORLD CUP AWAY PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-team="Brazil" data-price="899" data-name="BRAZIL 2026 WORLD CUP HOME PLAYER VERSION">
+      <h3>BRAZIL 2026 WORLD CUP AWAY PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article><article class="sp-card" data-categories="international" data-team="Brazil" data-price="899" data-name="BRAZIL 2026 WORLD CUP HOME PLAYER VERSION">
       <div class="sp-img"><img class="sp-front" src="images/new-arrival__brazil-2026-world-cup-home__front.webp" alt="BRAZIL 2026 WORLD CUP HOME PLAYER VERSION" loading="lazy"><img class="sp-back" src="images/new-arrival__brazil-2026-world-cup-home__back.webp" alt="" loading="lazy"></div>
       <h3>BRAZIL 2026 WORLD CUP HOME PLAYER VERSION</h3><p class="sp-price">Rs. 899.00</p></article></div></div></div></section>
 <!-- RETRO JERSEYS PAGE -->

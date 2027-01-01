@@ -1132,6 +1132,11 @@
         msgEl.style.color = ok ? '#1B7F37' : '#FF3B30';
       };
 
+      const categories = Array.from(document.querySelectorAll('input[name="pjCatCategory"]:checked')).map(x => x.value);
+      if (!categories.length) {
+        setMsg('Tick at least one category.', false);
+        return;
+      }
       if (!title || !team || !frontFile) {
         setMsg('Enter jersey title, team name, and front photo.', false);
         return;
@@ -1154,6 +1159,7 @@
             kit_label: 'New Drop',
             fan_price: fanPrice,
             player_price: Math.max(fanPrice + 500, 1499),
+            categories,
             img_front_url: imgFrontUrl,
             img_back_url: imgBackUrl,
             active: true
@@ -1169,6 +1175,7 @@
             rack_name: leagueVal[1],
             fan_price: fanPrice,
             player_price: Math.max(fanPrice + 500, 1499),
+            categories,
             img_front_url: 'images/rail__real-madrid-26-27-home__front.webp',
             active: true
           });
