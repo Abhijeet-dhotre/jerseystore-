@@ -1133,6 +1133,7 @@
       };
 
       const categories = Array.from(document.querySelectorAll('input[name="pjCatCategory"]:checked')).map(x => x.value);
+      const placement = document.querySelector('input[name="pjCatPlacement"]:checked')?.value || 'none';
       if (!categories.length) {
         setMsg('Tick at least one category.', false);
         return;
@@ -1160,6 +1161,7 @@
             fan_price: fanPrice,
             player_price: fanPrice + 100,
             categories,
+            placement: placement === 'none' ? null : placement,
             img_front_url: imgFrontUrl,
             img_back_url: imgBackUrl,
             active: true

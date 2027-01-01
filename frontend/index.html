@@ -33,7 +33,7 @@
   <link rel="preload" as="image" href="images/rail__real-madrid-26-27-away__front.webp" />
   <link rel="preload" as="image" href="images/rail__barcelona__front.webp" />
 <link rel="preload" as="script" fetchpriority="high" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" />
-  <link rel="stylesheet" href="css/style.css?v=20270101y" />
+  <link rel="stylesheet" href="css/style.css?v=20270101z" />
   <link rel="stylesheet" href="css/admin.css" />
 </head>
 <body>
@@ -1107,6 +1107,7 @@
                     <label>Categories (tick at least one, multiple allowed)</label>
                     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px"><label style="display:inline-flex;align-items:center;gap:7px;background:#f5f5f7;border:1px solid #e3e3e8;border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:600;cursor:pointer"><input type="checkbox" name="pjCatCategory" value="season-26-27" style="width:16px;height:16px;accent-color:#111"> Season 26-27 Kits</label><label style="display:inline-flex;align-items:center;gap:7px;background:#f5f5f7;border:1px solid #e3e3e8;border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:600;cursor:pointer"><input type="checkbox" name="pjCatCategory" value="retro" style="width:16px;height:16px;accent-color:#111"> Retro Jerseys</label><label style="display:inline-flex;align-items:center;gap:7px;background:#f5f5f7;border:1px solid #e3e3e8;border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:600;cursor:pointer"><input type="checkbox" name="pjCatCategory" value="full-sleeves" style="width:16px;height:16px;accent-color:#111"> Full Sleeves</label><label style="display:inline-flex;align-items:center;gap:7px;background:#f5f5f7;border:1px solid #e3e3e8;border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:600;cursor:pointer"><input type="checkbox" name="pjCatCategory" value="international" style="width:16px;height:16px;accent-color:#111"> International Kits</label><label style="display:inline-flex;align-items:center;gap:7px;background:#f5f5f7;border:1px solid #e3e3e8;border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:600;cursor:pointer"><input type="checkbox" name="pjCatCategory" value="clearance" style="width:16px;height:16px;accent-color:#111"> Clearance Sale</label><label style="display:inline-flex;align-items:center;gap:7px;background:#f5f5f7;border:1px solid #e3e3e8;border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:600;cursor:pointer"><input type="checkbox" name="pjCatCategory" value="fan-set" style="width:16px;height:16px;accent-color:#111"> Fan Set</label><label style="display:inline-flex;align-items:center;gap:7px;background:#f5f5f7;border:1px solid #e3e3e8;border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:600;cursor:pointer"><input type="checkbox" name="pjCatCategory" value="winter-collection" style="width:16px;height:16px;accent-color:#111"> Winter Collection</label><label style="display:inline-flex;align-items:center;gap:7px;background:#f5f5f7;border:1px solid #e3e3e8;border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:600;cursor:pointer"><input type="checkbox" name="pjCatCategory" value="cricket" style="width:16px;height:16px;accent-color:#111"> Cricket</label></div>
                   </div>
+                  <div class="pja-field" style="grid-column:1/-1"><label>Homepage Placement (choose only one)</label><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px"><label style="display:inline-flex;align-items:center;gap:7px;background:#f5f5f7;border:1px solid #e3e3e8;border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:600;cursor:pointer"><input type="radio" name="pjCatPlacement" value="new-arrival" style="width:16px;height:16px;accent-color:#111"> New Arrival</label><label style="display:inline-flex;align-items:center;gap:7px;background:#f5f5f7;border:1px solid #e3e3e8;border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:600;cursor:pointer"><input type="radio" name="pjCatPlacement" value="best-seller" style="width:16px;height:16px;accent-color:#111"> Best Seller</label><label style="display:inline-flex;align-items:center;gap:7px;background:#f5f5f7;border:1px solid #e3e3e8;border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:600;cursor:pointer"><input type="radio" name="pjCatPlacement" value="none" checked style="width:16px;height:16px;accent-color:#111"> None</label></div></div>
                   <div class="pja-field">
                     <label for="pjCatImgFront">Front Photo (Required)</label>
                     <input type="file" class="pja-input" id="pjCatImgFront" accept="image/*" required style="padding:8px;" />
@@ -1267,7 +1268,7 @@
 
   <!-- External SDKs (deferred so UI never blocks) -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script defer src="js/app.js?v=20270101y"></script>
+  <script defer src="js/app.js?v=20270101z"></script>
   <script defer src="js/rail3d.js"></script>
   <script>
     // Lazy-load non-critical storefront services after first 3D frame path
@@ -1661,6 +1662,48 @@
     var badge=sec.querySelector('.sp-badge-item[data-team="'+team+'"]');
     if(badge&&!badge.classList.contains('on'))badge.click();
   },true);
+})();
+</script>
+<script>
+(function(){
+  var gridByCat={'season-26-27':'spGrid','international':'intlGrid'};
+  function inject(rows){
+    (rows||[]).forEach(function(r){
+      (r.categories||[]).forEach(function(cat){
+        var sec=document.querySelector('[data-cat-grid="'+cat+'"]')||document.getElementById(gridByCat[cat]||'');
+        if(!sec)return;
+        if(sec.querySelector('[data-product-id="'+r.id+'"]'))return;
+        var card=document.createElement('article');
+        card.className='sp-card';card.dataset.team=r.team;card.dataset.price=r.fan_price||899;card.dataset.name=(r.title||'').toUpperCase();card.dataset.productId=r.id;card.style.cursor='pointer';
+        card.innerHTML='<div class="sp-img"><img src="'+r.img_front_url+'" alt=""><img src="'+(r.img_back_url||r.img_front_url)+'" alt=""></div><h3>'+(r.title||'').toUpperCase()+'</h3><p class="sp-price">₹'+(r.fan_price||899)+'</p>';
+        card.addEventListener('click',function(){
+          var buy=window.__pereiraBuy;if(!buy)return;
+          var page=card.closest('.sp-page,#seasonPreview,#intlPreview');
+          function open(){window.scrollTo(0,0);buy.open2D({is2DOnly:true,rackName:'',team:r.team,kitLabel:r.title,kitColor:'#111827',title:r.title,price:r.fan_price||899,imgFront:r.img_front_url,imgBack:r.img_back_url||r.img_front_url,bg:'#0B1E2C',word:(r.team||'').toUpperCase(),wordColor:'#C9A24B'});}
+          if(page&&page.classList.contains('open')){document.body.classList.remove('sp-open');document.body.style.overflow='';page.classList.add('closing');setTimeout(function(){page.classList.remove('open');page.classList.remove('closing');open();},300);}else open();
+        });
+        sec.appendChild(card);
+        var empty=sec.closest('section')&&sec.closest('section').querySelector('p');
+        // update count if present
+      });
+    });
+    // hide Not available text where cards exist, update counts
+    document.querySelectorAll('.sp-page,#seasonPreview,#intlPreview').forEach(function(sec){
+      var grid=sec.querySelector('.sp-grid');if(!grid)return;
+      var n=grid.querySelectorAll('.sp-card').length;
+      var count=sec.querySelector('.sp-top span');if(count)count.textContent=n+' products';
+      sec.querySelectorAll('p').forEach(function(el){if(el.textContent.trim()==='Not available right now.'&&n>0)el.style.display='none';});
+    });
+  }
+  function load(){
+    var auth=window.PereiraAuth;
+    if(!auth||!auth.supabase){setTimeout(load,800);return;}
+    auth.supabase.from('products').select('*').eq('active',true).then(function(res){if(!res.error)inject(res.data);});
+  }
+  // tag empty-section grids with category
+  var map={retroPreview:'retro',fullPreview:'full-sleeves',clearancePreview:'clearance',fansetPreview:'fan-set',winterPreview:'winter-collection',cricketPreview:'cricket'};
+  Object.keys(map).forEach(function(id){var sec=document.getElementById(id);if(sec){var g=sec.querySelector('.sp-grid');if(g)g.dataset.catGrid=map[id];}});
+  load();
 })();
 </script>
 </body>

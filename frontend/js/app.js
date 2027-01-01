@@ -2972,10 +2972,11 @@ document.querySelectorAll('[data-close-modal]').forEach(btn => {
         window.__PJ_BUILTIN_NEW_ARRIVALS = NEW_ARRIVALS.slice();
         window.__PJ_BUILTIN_BEST_SELLERS = BEST_SELLERS.slice();
         window.__PJ_REFRESH_NEW_ARRIVALS = function(customDrops) {
-          const list = Array.isArray(customDrops) && customDrops.length
-            ? customDrops.concat(window.__PJ_BUILTIN_NEW_ARRIVALS)
-            : window.__PJ_BUILTIN_NEW_ARRIVALS;
-          renderDropTrack('newArrivalsTrack', list);
+          const drops = Array.isArray(customDrops) ? customDrops : [];
+          const fresh = drops.filter(d => d.placement === 'new-arrival');
+          const best = drops.filter(d => d.placement === 'best-seller');
+          renderDropTrack('newArrivalsTrack', fresh.concat(window.__PJ_BUILTIN_NEW_ARRIVALS));
+          renderDropTrack('bestSellersTrack', best.concat(window.__PJ_BUILTIN_BEST_SELLERS));
         };
         renderDropTrack('newArrivalsTrack', NEW_ARRIVALS);
         window.addEventListener('resize', () => {
