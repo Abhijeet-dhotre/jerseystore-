@@ -1,0 +1,28 @@
+name = "jerseystore"
+main = "worker.js"
+compatibility_date = "2025-12-01"
+
+# Static frontend directory served automatically alongside /api/* routes
+[assets]
+directory = "../frontend"
+binding = "ASSETS"
+
+# Non-secret public environment variables (safe in git)
+[vars]
+SUPABASE_URL = "https://ksypbhjverrgpqcykila.supabase.co"
+BREVO_SENDER_NAME = "Pereira Jerseys"
+
+# =========================================================================
+# SECRETS — DO NOT PUT VALUES IN THIS FILE.
+# Configure via Cloudflare Dashboard (Workers -> Settings -> Variables & Secrets)
+# or `wrangler secret put <NAME>`:
+#
+#   SUPABASE_ANON_KEY          (Supabase publishable / anon key)
+#   SUPABASE_SERVICE_ROLE_KEY  (Supabase service_role key — server only!)
+#   RAZORPAY_KEY_ID            (rzp_live_... or rzp_test_...)
+#   RAZORPAY_KEY_SECRET        (Razorpay Key Secret)
+#   RAZORPAY_WEBHOOK_SECRET    (Razorpay Webhook signing secret)
+#   BREVO_API_KEY              (Brevo v3 SMTP/Transactional API key)
+#   BREVO_SENDER_EMAIL         (Verified sender email in Brevo)
+#   INTERNAL_API_SECRET        (Random 32+ char string for /api/order-email)
+# =========================================================================

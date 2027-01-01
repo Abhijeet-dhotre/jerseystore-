@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jerseystore.axrabhijeet.workers.dev/sitemap.xml

@@ -1,0 +1,467 @@
+{
+  "currency": "INR",
+  "countryAllowed": "India",
+  "pricingRules": {
+    "fanVersionPrice": 999,
+    "playerVersionPrice": 1499,
+    "printExtraPrice": 250,
+    "badgeExtraPrice": 150,
+    "shippingFee": 99,
+    "freeShippingThreshold": 1499,
+    "minQty": 1,
+    "maxQty": 10,
+    "allowedSizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ]
+  },
+  "promoCodes": {
+    "PEREIRA10": {
+      "type": "percent",
+      "value": 10,
+      "description": "10% off subtotal"
+    },
+    "FIRST100": {
+      "type": "flat",
+      "value": 100,
+      "description": "Rs. 100 off subtotal"
+    }
+  },
+  "catalog": {
+    "real-madrid-26-27-home": {
+      "sku": "real-madrid-26-27-home",
+      "team": "Real Madrid 26/27 Home",
+      "kitLabel": "Home 26/27",
+      "rack": "La Liga",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "real-madrid-away": {
+      "sku": "real-madrid-away",
+      "team": "Real Madrid Away",
+      "kitLabel": "Away 25/26",
+      "rack": "La Liga",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "real-madrid-26-27-away": {
+      "sku": "real-madrid-26-27-away",
+      "team": "Real Madrid 26/27 Away",
+      "kitLabel": "Away 26/27",
+      "rack": "La Liga",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "barcelona": {
+      "sku": "barcelona",
+      "team": "Barcelona",
+      "kitLabel": "Home 25/26",
+      "rack": "La Liga",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "real-madrid-special": {
+      "sku": "real-madrid-special",
+      "team": "Real Madrid Special",
+      "kitLabel": "Special Edition 25/26",
+      "rack": "La Liga",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "manchester-united-26-27-home": {
+      "sku": "manchester-united-26-27-home",
+      "team": "Manchester United 26/27 Home",
+      "kitLabel": "Home 26/27",
+      "rack": "Premier League",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "manchester-city-26-27-home": {
+      "sku": "manchester-city-26-27-home",
+      "team": "Manchester City 26/27 Home",
+      "kitLabel": "Home 26/27",
+      "rack": "Premier League",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "arsenal": {
+      "sku": "arsenal",
+      "team": "Arsenal",
+      "kitLabel": "Home 26/27",
+      "rack": "Premier League",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "liverpool": {
+      "sku": "liverpool",
+      "team": "Liverpool",
+      "kitLabel": "Home 26/27",
+      "rack": "Premier League",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "chelsea": {
+      "sku": "chelsea",
+      "team": "Chelsea",
+      "kitLabel": "Home 25/26",
+      "rack": "Premier League",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "aston-villa": {
+      "sku": "aston-villa",
+      "team": "Aston Villa",
+      "kitLabel": "Home 25/26",
+      "rack": "Premier League",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "ac-milan": {
+      "sku": "ac-milan",
+      "team": "AC Milan",
+      "kitLabel": "Home 26/27",
+      "rack": "Serie A",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "inter-milan": {
+      "sku": "inter-milan",
+      "team": "Inter Milan",
+      "kitLabel": "Home 25/26",
+      "rack": "Serie A",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "juventus": {
+      "sku": "juventus",
+      "team": "Juventus",
+      "kitLabel": "Home 25/26",
+      "rack": "Serie A",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "as-roma": {
+      "sku": "as-roma",
+      "team": "AS Roma",
+      "kitLabel": "Home 25/26",
+      "rack": "Serie A",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "napoli": {
+      "sku": "napoli",
+      "team": "Napoli",
+      "kitLabel": "Home 25/26",
+      "rack": "Serie A",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "como-1907-26-27-home": {
+      "sku": "como-1907-26-27-home",
+      "team": "Como 1907 26/27 Home",
+      "kitLabel": "Home 26/27",
+      "rack": "Serie A",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "bayern-munich-26-27-home": {
+      "sku": "bayern-munich-26-27-home",
+      "team": "Bayern Munich 26/27 Home",
+      "kitLabel": "Home 26/27",
+      "rack": "Europe",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "borussia-dortmund": {
+      "sku": "borussia-dortmund",
+      "team": "Borussia Dortmund",
+      "kitLabel": "Home 25/26",
+      "rack": "Europe",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "psg": {
+      "sku": "psg",
+      "team": "PSG",
+      "kitLabel": "Home 25/26",
+      "rack": "Europe",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "ajax": {
+      "sku": "ajax",
+      "team": "Ajax",
+      "kitLabel": "Home 25/26",
+      "rack": "Europe",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "celtic": {
+      "sku": "celtic",
+      "team": "Celtic",
+      "kitLabel": "Home 25/26",
+      "rack": "Europe",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "al-nassr": {
+      "sku": "al-nassr",
+      "team": "Al Nassr",
+      "kitLabel": "Home 25/26",
+      "rack": "World & Cult",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "inter-miami-home": {
+      "sku": "inter-miami-home",
+      "team": "Inter Miami Home",
+      "kitLabel": "Home 25/26",
+      "rack": "World & Cult",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "inter-miami-away": {
+      "sku": "inter-miami-away",
+      "team": "Inter Miami Away",
+      "kitLabel": "Away 25/26",
+      "rack": "World & Cult",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "boca-juniors": {
+      "sku": "boca-juniors",
+      "team": "Boca Juniors",
+      "kitLabel": "Home 25/26",
+      "rack": "World & Cult",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "venezia": {
+      "sku": "venezia",
+      "team": "Venezia",
+      "kitLabel": "Home 25/26",
+      "rack": "World & Cult",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "argentina": {
+      "sku": "argentina",
+      "team": "Argentina",
+      "kitLabel": "FIFA World Cup 2026",
+      "rack": "National Teams",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "portugal": {
+      "sku": "portugal",
+      "team": "Portugal",
+      "kitLabel": "Home 2026",
+      "rack": "National Teams",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "brazil": {
+      "sku": "brazil",
+      "team": "Brazil",
+      "kitLabel": "World Cup 2026 Home",
+      "rack": "National Teams",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "spain": {
+      "sku": "spain",
+      "team": "Spain",
+      "kitLabel": "Home 2026",
+      "rack": "National Teams",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "france": {
+      "sku": "france",
+      "team": "France",
+      "kitLabel": "Home 2026",
+      "rack": "National Teams",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "japan": {
+      "sku": "japan",
+      "team": "Japan",
+      "kitLabel": "Home 2026",
+      "rack": "National Teams",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "india-cricket-odi": {
+      "sku": "india-cricket-odi",
+      "team": "India Cricket ODI",
+      "kitLabel": "ODI 2025/26",
+      "rack": "Indian Cricket",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "india-cricket-test": {
+      "sku": "india-cricket-test",
+      "team": "India Cricket Test",
+      "kitLabel": "Test Whites",
+      "rack": "Indian Cricket",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "messi-farewell-edition": {
+      "sku": "messi-farewell-edition",
+      "team": "Messi Farewell Edition",
+      "title": "Messi Farewell Edition",
+      "kitLabel": "Farewell Edition",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "portugal-away-2026": {
+      "sku": "portugal-away-2026",
+      "team": "Portugal Away 2026",
+      "title": "Portugal Away 2026",
+      "kitLabel": "Away 2026",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "real-madrid-26-27-third": {
+      "sku": "real-madrid-26-27-third",
+      "team": "Real Madrid 26/27 Third",
+      "title": "Real Madrid 26/27 Third",
+      "kitLabel": "Third 26/27",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "como-1907-26-27-away": {
+      "sku": "como-1907-26-27-away",
+      "team": "Como 1907 26/27 Away",
+      "title": "Como 1907 26/27 Away",
+      "kitLabel": "Away 26/27",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "manchester-united-25-26-away": {
+      "sku": "manchester-united-25-26-away",
+      "team": "Manchester United 25/26 Away",
+      "title": "Manchester United 25/26 Away",
+      "kitLabel": "Away 25/26",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "manchester-united-25-26-third": {
+      "sku": "manchester-united-25-26-third",
+      "team": "Manchester United 25/26 Third",
+      "title": "Manchester United 25/26 Third",
+      "kitLabel": "Third 25/26",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "manchester-city-26-27-away": {
+      "sku": "manchester-city-26-27-away",
+      "team": "Manchester City 26/27 Away",
+      "title": "Manchester City 26/27 Away",
+      "kitLabel": "Away 26/27",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "bayern-munich-26-27-away": {
+      "sku": "bayern-munich-26-27-away",
+      "team": "Bayern Munich 26/27 Away",
+      "title": "Bayern Munich 26/27 Away",
+      "kitLabel": "Away 26/27",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "argentina-away-2026": {
+      "sku": "argentina-away-2026",
+      "team": "Argentina Away 2026",
+      "title": "Argentina Away 2026",
+      "kitLabel": "FIFA World Cup 2026 Away",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "brazil-2026-world-cup-away": {
+      "sku": "brazil-2026-world-cup-away",
+      "team": "Brazil 2026 World Cup Away",
+      "title": "Brazil 2026 World Cup Away",
+      "kitLabel": "World Cup 2026 Away",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "arsenal-26-27-away": {
+      "sku": "arsenal-26-27-away",
+      "team": "Arsenal 26/27 Away",
+      "title": "Arsenal 26/27 Away",
+      "kitLabel": "Away 26/27",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "liverpool-fc-25-26-away": {
+      "sku": "liverpool-fc-25-26-away",
+      "team": "Liverpool FC 25/26 Away",
+      "title": "Liverpool FC 25/26 Away",
+      "kitLabel": "Away 25/26",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    },
+    "barcelona-third-25-26": {
+      "sku": "barcelona-third-25-26",
+      "team": "Barcelona Third",
+      "title": "Barcelona Third 25/26",
+      "kitLabel": "Third 25/26",
+      "fanPrice": 999,
+      "playerPrice": 1499,
+      "active": true
+    }
+  }
+}

@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PEREIRA Jerseys — Interactive 3D Football &amp; Cricket Jersey Store (India)</title>
+  <meta name="description" content="Shop authentic-style 25/26 &amp; 26/27 football club, national team, and Indian cricket jerseys on our interactive 3D jersey rail. Fan (₹999) and Player (₹1,499) versions with custom name/number print and Pan-India express shipping." />
+  <link rel="canonical" href="https://jerseystore.axrabhijeet.workers.dev/" />
+  <meta name="theme-color" content="#0B1E2C" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PEREIRA Jerseys" />
+  <meta property="og:title" content="PEREIRA Jerseys — Interactive 3D Jersey Rail" />
+  <meta property="og:description" content="Explore 25/26 &amp; 26/27 club and national team jerseys in interactive 3D. Fan &amp; Player versions, custom prints, and Pan-India delivery." />
+  <meta property="og:url" content="https://jerseystore.axrabhijeet.workers.dev/" />
+  <meta property="og:image" content="https://jerseystore.axrabhijeet.workers.dev/images/bestseller__real-madrid-26-27-home__front.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PEREIRA Jerseys — Interactive 3D Jersey Store" />
+  <meta name="twitter:description" content="Fan (₹999) &amp; Player (₹1,499) jerseys with custom print, sleeve patches, and Razorpay secure checkout." />
+  <meta name="twitter:image" content="https://jerseystore.axrabhijeet.workers.dev/images/bestseller__real-madrid-26-27-home__front.webp" />
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
+    <defs>
+      <clipPath id="jerseyFlatClip" clipPathUnits="objectBoundingBox">
+        <path d="M 0.355,0.015 Q 0.50,0.115 0.645,0.015 L 0.77,0.065 L 0.99,0.285 L 0.87,0.435 L 0.765,0.365 L 0.765,0.985 L 0.235,0.985 L 0.235,0.365 L 0.13,0.435 L 0.01,0.285 L 0.23,0.065 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+
+  <!-- OPAQUE CREAM STICKY HEADER -->
+  <header class="site-header" id="top">
+    <div class="header-left-mobile">
+      <button type="button" class="icon-btn" id="openMenuBtn" aria-label="Open menu">
+        <svg viewBox="0 0 24 24"><line x1="3.5" y1="7" x2="20.5" y2="7"></line><line x1="3.5" y1="12" x2="20.5" y2="12"></line><line x1="3.5" y1="17" x2="20.5" y2="17"></line></svg>
+      </button>
+      <button type="button" class="icon-btn" id="mobileSearchBtn" aria-label="Search teams">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"></circle><line x1="20.5" y1="20.5" x2="16.4" y2="16.4"></line></svg>
+      </button>
+    </div>
+
+    <a class="brand-logo" href="#top" id="brandLogoBtn">
+      <span class="brand-logo-main">PEREIRA</span>
+      <span class="brand-logo-sub">JERSEYS</span>
+    </a>
+
+
+
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="openSearchBtn" aria-label="Search teams">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"></circle><line x1="20.5" y1="20.5" x2="16.4" y2="16.4"></line></svg>
+      </button>
+      <button type="button" class="auth-header-btn" id="openAuthBtn" aria-label="Account and login">
+        <svg id="authHeaderIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        <span class="auth-avatar-dot" id="authHeaderAvatar" style="display:none;"></span>
+        <span class="auth-header-label" id="authHeaderLabel" style="display:none;"></span>
+      </button>
+      <button type="button" class="icon-btn" id="openBagBtn" aria-label="Shopping bag">
+        <svg viewBox="0 0 24 24"><path d="M6 8h12l1.2 12.5H4.8L6 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
+        <span class="bag-badge" id="bagCountBadge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO STAGE (Rack Tab Bar + Rail Scene) -->
+  <section class="hero-stage" id="heroStage">
+    <div class="hero-bg-layer" id="heroBgLayer"></div>
+    <div class="hero-bg-vignette"></div>
+
+    <!-- BAND 3: RACK TAB BAR -->
+    <div class="rack-bar" id="rackBar">
+      <div class="rack-tabs-scroll" id="rackTabsContainer" role="tablist" aria-label="Jersey racks"></div>
+      <button type="button" class="find-team-btn" id="findTeamBtn">
+        <span>Find a team</span>
+        <svg viewBox="0 0 16 16"><polyline points="3.5 6 8 10.5 12.5 6"></polyline></svg>
+      </button>
+    </div>
+
+    <!-- BAND 4: RAIL SCENE -->
+    <div class="rail-scene" id="railScene">
+      <div class="studio-env-layer" aria-hidden="true"></div>
+      <div class="studio-env-badge" aria-hidden="true">Studio View · Drag to rotate · Brush fabric</div>
+      <div class="giant-word-layer" aria-hidden="true">
+        <div class="giant-word" id="giantWord">LIVERPOOL</div>
+      </div>
+
+      <div class="brass-rail-wrap" id="brassRailWrap">
+        <div class="brass-rail-bar"></div>
+        <div class="brass-rail-shadow"></div>
+      </div>
+
+      <canvas id="jersey-canvas"></canvas>
+        <div class="rail-2d-fallback" id="rail2dFallback" aria-hidden="true"><img id="rail2dFallbackImg" src="" alt="Jersey preview" /></div>
+
+      <button type="button" class="rack-edge-arrow left" id="prevRackBtn" aria-label="Previous rack">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <button type="button" class="rack-edge-arrow right" id="nextRackBtn" aria-label="Next rack">
+        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+
+      <button type="button" class="back-to-rail-btn" id="backToRailBtn">‹ Back to rail</button>
+
+      <div class="detail-photo-stage" id="detailPhotoStage" aria-label="Jersey photo preview">
+        <div class="detail-photo-frame" id="detailPhotoFrame">
+          <div class="detail-photo-clip">
+            <img class="detail-photo-img" id="detailPhotoImg" src="" alt="Jersey studio photo" />
+          </div>
+          <button type="button" class="detail-photo-nav prev" id="detailPhotoPrev" aria-label="Previous photo">&lsaquo;</button>
+          <button type="button" class="detail-photo-nav next" id="detailPhotoNext" aria-label="Next photo">&rsaquo;</button>
+          <div class="detail-photo-bar">
+            <span id="detailPhotoCounter">1 / 2</span>
+            <button type="button" class="detail-photo-back3d" id="detailPhotoBack3d">3D View</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview-rail" id="previewRail" aria-label="Extra jersey preview photos"></div>
+
+      <aside class="swing-tag-wrap" id="swingTagWrap" aria-label="Jersey order panel">
+        <div class="sheet-drag-handle" id="sheetDragHandle" role="button" tabindex="0" aria-label="Drag down to close"><span class="sheet-drag-pill"></span></div>
+        <div class="swing-tag-panel">
+          <span class="swing-tag-hole" id="swingTagHole" aria-hidden="true"></span>
+          <div class="swing-tag-body">
+            <div class="tag-header">
+              <h2 class="tag-team-title" id="tagTeamTitle">Liverpool</h2>
+              <div class="tag-kit-subtitle" id="tagKitCount">2025/26 Home kit</div>
+            </div>
+
+            <div class="tag-section">
+              <div class="tag-label">Kit</div>
+              <div class="chip-row" id="kitChipsRow"></div>
+            </div>
+
+            <div class="tag-section">
+              <div class="tag-label">Version</div>
+              <div class="version-grid" id="versionChipsRow"></div>
+            </div>
+
+            <div class="tag-section">
+              <div class="tag-label">Size</div>
+              <div class="chip-row" id="sizeChipsRow"></div>
+            </div>
+
+            <div class="tag-section">
+              <div class="tag-label">Customization</div>
+              <button type="button" class="custom-toggle-card" id="customPrintToggle" aria-expanded="false">
+                <span class="custom-toggle-left">
+                  <span class="custom-check-box" aria-hidden="true">✓</span>
+                  <span>Add Name &amp; Number</span>
+                </span>
+                <span class="custom-price-tag">+₹250</span>
+              </button>
+              <div class="custom-inputs-row" id="customInputsRow">
+                <div class="custom-input-wrap">
+                  <label for="customNameInput">Name (max 14)</label>
+                  <input type="text" class="custom-field" id="customNameInput" maxlength="14" placeholder="e.g. YAMAL" autocomplete="off" />
+                </div>
+                <div class="custom-input-wrap">
+                  <label for="customNumberInput">No. (0–99)</label>
+                  <input type="text" class="custom-field" id="customNumberInput" maxlength="2" inputmode="numeric" placeholder="10" autocomplete="off" />
+                </div>
+              </div>
+            </div>
+
+            <div class="tag-section">
+              <div class="tag-label">Official Badges</div>
+              <div class="badge-chips-grid" id="badgeChipsRow"></div>
+            </div>
+
+            <div class="tag-trust-row">
+              <span>UPI · Cards</span>
+              <span>Free delivery ₹1,499+</span>
+              <span>Pan-India shipping</span>
+            </div>
+          </div>
+
+          <div class="tag-footer-bar">
+            <div class="tag-footer-price-wrap">
+              <div class="tag-price" id="tagPrice">₹999</div>
+              <div class="tag-tax-note">Incl. of all taxes</div>
+            </div>
+            <button type="button" class="tag-order-btn needs-size" id="addToBagBtn">Pick a size first</button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="bottom-controls" id="bottomControls">
+        <div class="bottom-left">
+          <div class="team-name-display" id="teamNameDisplay">Liverpool</div>
+          <div class="team-meta-display" id="teamMetaDisplay">4 kits from ₹999</div>
+        </div>
+
+        <div class="bottom-center">
+          <button type="button" class="swatch-chevron" id="prevTeamBtn" aria-label="Previous team">‹</button>
+          <div class="swatch-strip" id="swatchStrip" role="tablist" aria-label="Select team"></div>
+          <button type="button" class="swatch-chevron" id="nextTeamBtn" aria-label="Next team">›</button>
+        </div>
+
+        <div class="bottom-right">
+          <button type="button" class="take-down-cta" id="takeDownBtn">Take it down</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOP BY FAVOURITE: FOOTBALL CLUBS & NATIONAL TEAMS -->
+  <section class="fav" id="favSection" aria-labelledby="favHeading">
+    <div class="fav-inner">
+      <p class="fav-eyebrow">Pick a Badge</p>
+      <h2 id="favHeading">Shop by Favourite</h2>
+      <p class="fav-sub">Pick your club or country to jump straight to the rail. Pan-India shipping on every drop.</p>
+
+      <div class="fav-tabs" role="tablist" aria-label="Badge type">
+        <button class="fav-tab" type="button" role="tab" id="tabClubs" aria-selected="true" aria-controls="badgeRow">Football Clubs</button>
+        <button class="fav-tab" type="button" role="tab" id="tabNations" aria-selected="false" aria-controls="badgeRow">National Teams</button>
+      </div>
+
+      <div class="badge-row" id="badgeRow" role="tabpanel" aria-label="Football clubs"></div>
+    </div>
+  </section>
+
+  <!-- EDITORIAL SHOWCASE CAROUSELS (Best Sellers / Promo Banner / New Arrivals) -->
+  <div class="drop-band-gray" id="dropShowcase">
+    <!-- Best Sellers -->
+    <section class="drop-section" aria-labelledby="bestSellersHeading">
+      <div class="drop-head">
+        <h2 class="drop-title" id="bestSellersHeading">Best Sellers</h2>
+        <button type="button" class="drop-head-btn" data-drop-next="bestSellersTrack" aria-label="Scroll Best Sellers">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+      <div class="drop-carousel-wrap">
+        <button type="button" class="drop-arrow prev hidden" data-drop-prev="bestSellersTrack" aria-label="Previous best sellers">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="drop-track" id="bestSellersTrack"></div>
+        <button type="button" class="drop-arrow next" data-drop-next="bestSellersTrack" aria-label="Next best sellers">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </section>
+
+
+  </div>
+
+  <!-- New Arrivals (Pure White Surface) -->
+  <div class="drop-band-white">
+    <section class="drop-section" aria-labelledby="newArrivalsHeading">
+      <div class="drop-head">
+        <h2 class="drop-title" id="newArrivalsHeading">New Arrivals</h2>
+        <button type="button" class="drop-head-btn" data-drop-next="newArrivalsTrack" aria-label="Scroll New Arrivals">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+      <div class="drop-carousel-wrap">
+        <button type="button" class="drop-arrow prev hidden" data-drop-prev="newArrivalsTrack" aria-label="Previous new arrivals">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="drop-track" id="newArrivalsTrack"></div>
+        <button type="button" class="drop-arrow next" data-drop-next="newArrivalsTrack" aria-label="Next new arrivals">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- FIND A TEAM MODAL -->
+  <div class="overlay-backdrop" id="findTeamModal" role="dialog" aria-modal="true" aria-label="Search jerseys">
+    <div class="srch-sheet">
+      <div class="srch-top">
+        <div class="srch-bar-row">
+          <div class="srch-input-wrap">
+            <span class="srch-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><line x1="20.5" y1="20.5" x2="16.4" y2="16.4"/></svg>
+            </span>
+            <input type="text" class="srch-field" id="teamSearchInput" placeholder="Search clubs, countries, kits..." autocomplete="off" />
+            <button type="button" class="srch-clear-btn" id="srchClearBtn" aria-label="Clear search">&times;</button>
+          </div>
+          <button type="button" class="srch-close-btn" data-close-modal="findTeamModal" aria-label="Close search">&times;</button>
+        </div>
+        <div class="srch-pills-row" id="srchLeaguePills"></div>
+      </div>
+
+      <div class="srch-body">
+        <div class="srch-trending" id="srchTrendingRow">
+          <span class="srch-trending-lbl">Popular</span>
+          <button type="button" class="srch-trend-chip" data-srch-quick="Real Madrid">Real Madrid</button>
+          <button type="button" class="srch-trend-chip" data-srch-quick="Barcelona">Barcelona</button>
+          <button type="button" class="srch-trend-chip" data-srch-quick="France">France</button>
+          <button type="button" class="srch-trend-chip" data-srch-quick="India">India Cricket</button>
+          <button type="button" class="srch-trend-chip" data-srch-quick="Inter Miami">Inter Miami</button>
+          <button type="button" class="srch-trend-chip" data-srch-quick="Argentina">Argentina</button>
+        </div>
+        <div class="srch-meta-bar">
+          <span id="srchResultCount">35 jerseys</span>
+          <span id="srchActiveFilter">All Leagues</span>
+        </div>
+        <div class="srch-grid" id="teamSearchResults"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOPPING BAG MODAL -->
+  <!-- FLOATING MOBILE NAVIGATION MENU (ShopFootball-style rounded card + floating close button) -->
+  <div class="mobile-menu-backdrop" id="mobileMenuModal" role="dialog" aria-modal="true" aria-label="Store navigation menu">
+    <button type="button" class="mm-close-float" id="closeMobileMenuBtn" aria-label="Close menu">&times;</button>
+    <div class="mm-card">
+      <!-- Main Menu Panel -->
+      <div class="mm-panel active" id="mmPanelMain">
+        <div class="mm-list">
+          <button type="button" class="mm-row" data-mm-action="home"><span>Home</span></button>
+          <button type="button" class="mm-row" data-mm-action="rail"><span>The 3D Rail</span></button>
+          <button type="button" class="mm-row" data-mm-action="all"><span>All Jerseys</span></button>
+          <button type="button" class="mm-row" data-mm-sub="leagues">
+            <span>Shop By Leagues</span>
+            <span class="mm-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
+          </button>
+          <button type="button" class="mm-row" data-mm-sub="collections">
+            <span>Shop by Collections</span>
+            <span class="mm-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
+          </button>
+          <button type="button" class="mm-row" data-mm-action="favourites"><span>Shop by Favourite</span></button>
+          <button type="button" class="mm-row" data-mm-sub="contact"><span>Contact Us</span></button>
+        </div>
+
+        <div class="mm-divider"></div>
+        <div class="mm-social-row">
+          <button type="button" class="mm-social-btn" id="mmInstaBtn" aria-label="PEREIRA Jerseys Instagram">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </button>
+        </div>
+        <div class="mm-divider" style="margin:10px 0 12px 0;"></div>
+        <button type="button" class="mm-login-btn" id="mmUnifiedAuthBtn">
+          <span id="mmLoginLabel">Log in</span>
+        </button>
+      </div>
+
+      <!-- Sub-panel: Shop By Leagues -->
+      <div class="mm-panel" id="mmPanelLeagues">
+        <div class="mm-sub-head">
+          <button type="button" class="mm-back-btn" data-mm-back aria-label="Back to menu">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <span class="mm-sub-title">Shop By Leagues</span>
+        </div>
+        <div class="mm-list" id="mmLeaguesList"></div>
+      </div>
+
+      <!-- Sub-panel: Shop by Collections -->
+      <div class="mm-panel" id="mmPanelCollections">
+        <div class="mm-sub-head">
+          <button type="button" class="mm-back-btn" data-mm-back aria-label="Back to menu">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <span class="mm-sub-title">Shop by Collections</span>
+        </div>
+        <div class="mm-list">
+          <button type="button" class="mm-sub-item" data-mm-jump-rack="la-liga" data-mm-jump-team="Real Madrid Special"><span>2025/26 Special Editions</span><span class="mm-sub-count">Hot</span></button>
+          <button type="button" class="mm-sub-item" data-mm-jump-rack="la-liga" data-mm-jump-team="Real Madrid 26/27 Home"><span>Real Madrid Collection</span><span class="mm-sub-count">4 kits</span></button>
+          <button type="button" class="mm-sub-item" data-mm-jump-rack="premier-league" data-mm-jump-team="Manchester United 26/27 Home"><span>Premier League Classics</span><span class="mm-sub-count">6 kits</span></button>
+          <button type="button" class="mm-sub-item" data-mm-jump-rack="national-teams" data-mm-jump-team="France"><span>2026 National Teams</span><span class="mm-sub-count">6 kits</span></button>
+          <button type="button" class="mm-sub-item" data-mm-jump-rack="indian-cricket" data-mm-jump-team="India Cricket ODI"><span>Team India Cricket</span><span class="mm-sub-count">2 kits</span></button>
+          <button type="button" class="mm-sub-item" data-mm-jump-rack="world-cult" data-mm-jump-team="Inter Miami Home"><span>World &amp; Cult Icons</span><span class="mm-sub-count">5 kits</span></button>
+        </div>
+      </div>
+
+      <!-- Sub-panel: Contact Us -->
+      <div class="mm-panel" id="mmPanelContact">
+        <div class="mm-sub-head">
+          <button type="button" class="mm-back-btn" data-mm-back aria-label="Back to menu">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <span class="mm-sub-title">Contact PEREIRA Jerseys</span>
+        </div>
+        <p style="font-size:13.5px; color:#4B5563; line-height:1.55; margin-bottom:14px;">Need sizing help, bulk team orders, or order tracking? Reach our studio support across India.</p>
+        <div style="display:flex; flex-direction:column; gap:10px; font-size:13.5px; color:#0B1E2C; background:#F8F9FB; border:1px solid #E5E7EB; border-radius:12px; padding:14px;">
+          <div><strong>WhatsApp Support:</strong> +91 98200 11223</div>
+          <div><strong>Email:</strong> support@pereirajerseys.in</div>
+          <div><strong>Dispatch Hours:</strong> Mon–Sat · 10 AM – 7 PM IST</div>
+        </div>
+      </div>
+
+      <!-- Sub-panel: Log in -->
+      <div class="mm-panel" id="mmPanelLogin">
+        <div class="mm-sub-head">
+          <button type="button" class="mm-back-btn" data-mm-back aria-label="Back to menu">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <span class="mm-sub-title">Sign in to PEREIRA</span>
+        </div>
+        <p style="font-size:13px; color:#4B5563; margin-bottom:12px;">Enter your email to sign in, track orders and view your saved profile.</p>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <input type="email" class="co-input" id="mmLoginPhone" inputmode="email" autocomplete="email" placeholder="you@example.com" />
+          <button type="button" class="co-primary-btn" id="mmLoginSubmitBtn">Continue with Email</button>
+          <div id="mmLoginStatus" style="font-size:12px; color:#059669; font-weight:600; min-height:16px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- MOBILE-ONLY EDITORIAL BUYING PAGE (Portrait phones only) -->
+  <div class="mob-buy-page" id="mobileBuyPage" role="dialog" aria-modal="true" aria-label="Jersey buying page">
+    <div class="mbp-hero" id="mbpHero">
+      <div class="mbp-hero-word" id="mbpHeroWord" aria-hidden="true"></div>
+      <div class="mbp-canvas-slot" id="mbpCanvasSlot"></div>
+      <div class="mbp-photo-layer" id="mbpPhotoLayer">
+        <img class="mbp-photo-img" id="mbpPhotoImg" src="" alt="Jersey photo" />
+      </div>
+      <button type="button" class="mbp-back-btn" id="mbpBackBtn" aria-label="Back to rail">&lsaquo; Back</button>
+      <button type="button" class="mbp-zoom-btn" id="mbpZoomBtn" aria-label="Zoom jersey">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+      </button>
+      <button type="button" class="mbp-nav-btn prev" id="mbpPrevBtn" aria-label="Previous jersey view">&lsaquo;</button>
+      <button type="button" class="mbp-nav-btn next" id="mbpNextBtn" aria-label="Next jersey view">&rsaquo;</button>
+      <div class="mbp-dots-pill" id="mbpDotsPill" style="display:none;"></div>
+      <div class="mbp-rotate-hint" id="mbpRotateHint" style="display:none;">Drag to rotate 360°</div>
+    </div>
+
+    <div class="mbp-body">
+      <h1 class="mbp-title" id="mbpTitle">Barcelona Home 25/26</h1>
+      <div class="mbp-price" id="mbpPrice">Rs. 999.00</div>
+      <div class="mbp-tax">Tax included. <span>Shipping calculated</span> at checkout</div>
+
+      <div class="mbp-section" id="mbpKitSection">
+        <div class="mbp-label-row"><span class="mbp-label">Kit: <strong id="mbpKitLabel">Home</strong></span></div>
+        <div class="mbp-kit-row" id="mbpKitRow"></div>
+      </div>
+
+      <div class="mbp-section">
+        <div class="mbp-label-row"><span class="mbp-label">Version</span></div>
+        <div class="mbp-version-row" id="mbpVersionRow"></div>
+      </div>
+
+      <div class="mbp-section">
+        <div class="mbp-label-row">
+          <span class="mbp-label">Size: <strong id="mbpSizeLabel">S</strong></span>
+          <button type="button" class="mbp-size-chart-link" id="mbpSizeChartBtn">Size chart</button>
+        </div>
+        <div class="mbp-size-grid" id="mbpSizeGrid"></div>
+      </div>
+
+      <div class="mbp-section">
+        <div class="mbp-label-row"><span class="mbp-label">Customization (Optional)</span></div>
+        <button type="button" class="mbp-custom-toggle" id="mbpCustomToggle">
+          <span>+ Add Name &amp; Number</span>
+          <span>+₹250</span>
+        </button>
+        <div class="mbp-custom-box" id="mbpCustomBox">
+          <input type="text" class="mbp-custom-input" id="mbpCustomName" maxlength="14" placeholder="NAME (e.g. YAMAL)" />
+          <input type="text" class="mbp-custom-input" id="mbpCustomNum" maxlength="2" inputmode="numeric" placeholder="NO." />
+        </div>
+        <div class="mbp-badges-row" id="mbpBadgesRow"></div>
+      </div>
+
+      <div class="mbp-section">
+        <div class="mbp-label">Quantity:</div>
+        <div class="mbp-qty-stepper">
+          <button type="button" class="mbp-qty-btn" id="mbpQtyMinus" aria-label="Decrease quantity">&minus;</button>
+          <span class="mbp-qty-val" id="mbpQtyVal">1</span>
+          <button type="button" class="mbp-qty-btn" id="mbpQtyPlus" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+
+      <div class="mbp-cta-stack" id="mbpCtaStack">
+        <button type="button" class="mbp-btn-cart" id="mbpAddCartBtn">Add to cart</button>
+        <button type="button" class="mbp-btn-buy" id="mbpBuyNowBtn">Buy it now</button>
+      </div>
+
+      <div class="mbp-accordions">
+        <div class="mbp-acc-item">
+          <button type="button" class="mbp-acc-btn">
+            <span>Material &amp; Craftsmanship</span>
+            <span class="mbp-acc-chev"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3.5 6 8 10.5 12.5 6"/></svg></span>
+          </button>
+          <div class="mbp-acc-body">Engineered with breathable 100% recycled micro-jacquard polyester for humid Indian matchdays. Fan Version features stitched woven crest &amp; regular fit; Player Version upgrades to athletic slim-cut heat-bonded crest and laser-vented panels.</div>
+        </div>
+        <div class="mbp-acc-item">
+          <button type="button" class="mbp-acc-btn">
+            <span>Description</span>
+            <span class="mbp-acc-chev"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3.5 6 8 10.5 12.5 6"/></svg></span>
+          </button>
+          <div class="mbp-acc-body" id="mbpDescBody">Season 25/26 stadium-grade football jersey crafted with crisp collar piping, vivid club colours, and authentic sponsor detailing.</div>
+        </div>
+        <div class="mbp-acc-item">
+          <button type="button" class="mbp-acc-btn">
+            <span>Additional Information</span>
+            <span class="mbp-acc-chev"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3.5 6 8 10.5 12.5 6"/></svg></span>
+          </button>
+          <div class="mbp-acc-body">Wash care: Cold gentle wash inside-out. Do not tumble dry, bleach, or iron directly over printed crests, sponsors, or custom name &amp; number sets.</div>
+        </div>
+        <div class="mbp-acc-item">
+          <button type="button" class="mbp-acc-btn">
+            <span>Returns</span>
+            <span class="mbp-acc-chev"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3.5 6 8 10.5 12.5 6"/></svg></span>
+          </button>
+          <div class="mbp-acc-body">Easy 7-day size exchange or return on unworn jerseys with tags intact. Custom name &amp; number printed jerseys are final sale.</div>
+        </div>
+      </div>
+
+      <div class="mbp-trust-grid">
+        <div class="mbp-trust-card">
+          <svg class="mbp-trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="13" r="8"/><polyline points="12 9 12 13 15 15"/><line x1="9" y1="2" x2="15" y2="2"/></svg>
+          <div class="mbp-trust-title">Delivery Timeline</div>
+          <div class="mbp-trust-sub">5-7 Days</div>
+        </div>
+        <div class="mbp-trust-card">
+          <svg class="mbp-trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13"/><path d="M3 12h18"/><path d="M12 8c-2-3-6-3-6 0s4 0 6 0 6-3 6 0-4 0-6 0z"/></svg>
+          <div class="mbp-trust-title">Free Shipping</div>
+          <div class="mbp-trust-sub">Above ₹1,499</div>
+        </div>
+        <div class="mbp-trust-card">
+          <svg class="mbp-trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L3 7l9 5 9-5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>
+          <div class="mbp-trust-title">Easy Return &amp; Exchange</div>
+          <div class="mbp-trust-sub underlined">Within 7 Days</div>
+        </div>
+        <div class="mbp-trust-card">
+          <svg class="mbp-trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          <div class="mbp-trust-title">UPI &amp; Cards Ready</div>
+          <div class="mbp-trust-sub">Instant Checkout</div>
+        </div>
+      </div>
+
+      <button type="button" class="mbp-share-btn" id="mbpShareBtn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
+        <span>Share</span>
+      </button>
+
+      <div class="mbp-related">
+        <h2 class="mbp-related-title">YOU MAY ALSO LIKE</h2>
+        <div class="mbp-related-grid" id="mbpRelatedGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mbp-sticky-bar" id="mbpStickyBar">
+    <button type="button" class="mbp-sticky-btn" id="mbpStickyCartBtn">Add to cart</button>
+  </div>
+
+  <div class="mob-qa-backdrop" id="mobQuickAddModal" role="dialog" aria-modal="true" aria-label="Quick add jersey">
+    <button type="button" class="mob-qa-close" id="mobQaClose" aria-label="Close quick add">&times;</button>
+    <div class="mob-qa-sheet">
+      <div class="mob-qa-top">
+        <div class="mob-qa-thumb" id="mobQaThumb"></div>
+        <div>
+          <div class="mob-qa-title" id="mobQaTitle">Jersey</div>
+          <div class="mob-qa-price" id="mobQaPrice">Rs. 999.00</div>
+        </div>
+      </div>
+      <div class="mob-qa-size-label">Size: <strong id="mobQaSizeVal">S</strong></div>
+      <div class="mob-qa-sizes" id="mobQaSizes"></div>
+      <div class="mob-qa-actions">
+        <button type="button" class="mob-qa-cart" id="mobQaAddCart">Add to cart</button>
+        <button type="button" class="mob-qa-buy" id="mobQaBuyNow">Buy it now</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="size-chart-modal" id="sizeChartModal" role="dialog" aria-modal="true" aria-label="Jersey size chart">
+    <div class="size-chart-card">
+      <div class="size-chart-head">
+        <h3>Jersey Size Chart (Inches)</h3>
+        <button type="button" class="size-chart-close" id="sizeChartClose" aria-label="Close size chart">&times;</button>
+      </div>
+      <table class="size-chart-table">
+        <thead><tr><th>Size</th><th>Chest</th><th>Length</th><th>Fit</th></tr></thead>
+        <tbody>
+          <tr><td><strong>S</strong></td><td>38"</td><td>27"</td><td>Slim / Regular</td></tr>
+          <tr><td><strong>M</strong></td><td>40"</td><td>28"</td><td>Regular</td></tr>
+          <tr><td><strong>L</strong></td><td>42"</td><td>29"</td><td>Regular</td></tr>
+          <tr><td><strong>XL</strong></td><td>44"</td><td>30"</td><td>Relaxed</td></tr>
+          <tr><td><strong>2XL</strong></td><td>46"</td><td>31"</td><td>Relaxed</td></tr>
+        </tbody>
+      </table>
+      <p class="size-chart-note">Tip: Player Version jerseys have an athletic slim cut — size up one if you prefer a relaxed stadium fit.</p>
+    </div>
+  </div>
+
+  <div class="preview-lightbox" id="previewLightbox" role="dialog" aria-modal="true" aria-label="Jersey photo gallery">
+    <div class="lb-dialog">
+      <div class="lb-topbar">
+        <div class="lb-topbar-left">
+          <span class="lb-title" id="lbTitle">France — Product Gallery</span>
+          <span class="lb-counter" id="lbCounter">1 / 9</span>
+        </div>
+        <div class="lb-topbar-right">
+          <div class="lb-zoom-controls" aria-label="Zoom controls">
+            <button type="button" class="lb-zoom-btn" id="lbZoomOutBtn" aria-label="Zoom out">&minus;</button>
+            <span class="lb-zoom-pct" id="lbZoomPct">100%</span>
+            <button type="button" class="lb-zoom-btn" id="lbZoomInBtn" aria-label="Zoom in">+</button>
+          </div>
+          <button type="button" class="lb-close" id="lbCloseBtn" aria-label="Close gallery">&times;</button>
+        </div>
+      </div>
+      <div class="lb-body">
+        <div class="lb-stage" id="lbStage">
+          <button type="button" class="lb-nav prev" id="lbPrevBtn" aria-label="Previous photo">&#8249;</button>
+          <img class="lb-main-img" id="lbMainImg" src="" alt="Jersey preview photo" />
+          <button type="button" class="lb-nav next" id="lbNextBtn" aria-label="Next photo">&#8250;</button>
+          <div class="lb-zoom-hint" id="lbZoomHint">Click image to zoom · Move to pan</div>
+        </div>
+        <div class="lb-sidebar">
+          <div class="lb-side-label" id="lbSideLabel">All Photos (9)</div>
+          <div class="lb-strip" id="lbStrip"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay-backdrop" id="bagModal" role="dialog" aria-modal="true" aria-labelledby="bagModalTitle">
+    <div class="co-shell">
+      <!-- STEP 1: SLIDE-OVER SHOPPING BAG -->
+      <div class="co-view active" id="coViewBag">
+        <div class="co-header">
+          <div class="co-header-left">
+            <h3 class="co-title" id="bagModalTitle">Your Bag</h3>
+            <span class="co-count-pill" id="coBagCountPill">0</span>
+          </div>
+          <button type="button" class="co-close-btn" data-close-modal="bagModal" aria-label="Close bag">&times;</button>
+        </div>
+
+        <div class="co-ship-strip" id="coShipStrip" style="display:none;">
+          <div class="co-ship-text" id="coShipText">Add ₹500 more for FREE express delivery</div>
+          <div class="co-ship-bar"><div class="co-ship-fill" id="coShipFill" style="width:0%;"></div></div>
+        </div>
+
+        <div class="co-bag-scroll" id="bagItemsList"></div>
+
+        <div class="co-bag-footer" id="bagFooter" style="display:none;">
+          <div class="co-totals-list">
+            <div class="co-tot-row"><span>Subtotal</span><span id="bagSubtotalText">₹0</span></div>
+            <div class="co-tot-row"><span>Pan-India Express Shipping</span><span id="bagShippingText">FREE</span></div>
+            <div class="co-tot-row grand"><span>Estimated Total</span><span id="bagTotalText">₹0</span></div>
+          </div>
+          <button type="button" class="co-primary-btn" id="proceedCheckoutBtn">
+            <span>Proceed to Checkout</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+          <div class="co-trust-strip">
+            <span>✓ 7-Day Size Exchange</span>
+            <span>✓ UPI · Cards</span>
+            <span>✓ Pan-India Shipping</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: FULL CHECKOUT VIEW -->
+      <div class="co-view" id="coViewCheckout">
+        <div class="co-header">
+          <button type="button" class="co-back-btn" id="coBackToBagBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            <span>Back to Bag</span>
+          </button>
+          <span class="co-secure-pill">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Secure Checkout
+          </span>
+          <button type="button" class="co-close-btn" data-close-modal="bagModal" aria-label="Close checkout">&times;</button>
+        </div>
+
+        <div class="co-checkout-grid">
+          <div class="co-form-pane">
+            <div>
+              <div class="co-section-head">
+                <span class="co-step-num">1</span>
+                <span class="co-section-title">Delivery Details</span>
+              </div>
+              <div class="co-field-grid">
+                <div class="co-field">
+                  <label for="coNameInput">Full Name</label>
+                  <input type="text" class="co-input" id="coNameInput" placeholder="Aarav Sharma" autocomplete="name" />
+                </div>
+                <div class="co-field">
+                  <label for="phoneInput">Mobile / WhatsApp</label>
+                  <input type="tel" class="co-input" id="phoneInput" inputmode="tel" maxlength="20" placeholder="+91 98765 43210" autocomplete="tel" />
+                </div>
+                <div class="co-field full">
+                  <label for="coAddressInput">Street Address / Flat &amp; Locality</label>
+                  <input type="text" class="co-input" id="coAddressInput" placeholder="Flat 402, Lane 6, Koregaon Park" autocomplete="street-address" />
+                </div>
+                <div class="co-field">
+                  <label for="coCityInput">City</label>
+                  <input type="text" class="co-input" id="coCityInput" placeholder="Pune" autocomplete="address-level2" />
+                </div>
+                <div class="co-field">
+                  <label for="coCountrySelect">Country</label>
+                  <select class="co-select" id="coCountrySelect" autocomplete="country-name">
+                    <option value="India" selected>India (Pan-India Delivery)</option>
+                  </select>
+                </div>
+                <div class="co-field">
+                  <label for="coStateSelect">State / UT</label>
+                  <input type="text" class="co-input" id="coStateSelect" placeholder="Maharashtra" autocomplete="address-level1" />
+                </div>
+                <div class="co-field full">
+                  <label for="pincodeInput">6-Digit Indian Pincode</label>
+                  <input type="text" class="co-input" id="pincodeInput" inputmode="numeric" maxlength="6" placeholder="411001" autocomplete="postal-code" />
+                </div>
+              </div>
+              <div class="co-eta-badge" id="coEtaBadge">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                <span>Express Pan-India Courier · Est. delivery in 3–5 business days</span>
+              </div>
+              <div class="co-india-note">Online checkout currently ships across <strong>India (INR ₹)</strong>. Ordering from abroad? <a href="https://wa.me/919876543210?text=Hi%20Pereira%20Jerseys%2C%20I%20would%20like%20to%20enquire%20about%20international%20shipping." target="_blank" rel="noopener">Message us on WhatsApp</a> for custom international shipping quotes.</div>
+            </div>
+
+            <div>
+              <div class="co-section-head">
+                <span class="co-step-num">2</span>
+                <span class="co-section-title">Payment Method</span>
+              </div>
+              <div class="co-rzp-box" id="payMethodsGrid">
+                <div class="co-rzp-head">
+                  <div class="co-rzp-title">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B1E2C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <span>Razorpay Secure Checkout</span>
+                  </div>
+                  <div class="co-rzp-badges">
+                    <span class="co-pay-tag">UPI</span>
+                    <span class="co-pay-tag">VISA / RuPay</span>
+                    <span class="co-pay-tag">NetBanking</span>
+                  </div>
+                </div>
+                <p class="co-rzp-desc">Complete payment in Razorpay's encrypted popup (GPay, PhonePe, Paytm, Cards, or NetBanking). Card and UPI details are never entered on our website. Prices and promo codes are verified on our server before payment opens.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="co-summary-pane">
+            <div class="co-section-head" style="margin-bottom:2px;">
+              <span class="co-section-title">Order Summary</span>
+            </div>
+            <div class="co-sum-items" id="coSummaryItems"></div>
+
+            <div>
+              <div class="co-promo-row">
+                <input type="text" class="co-input" id="coPromoInput" placeholder="Promo code (try PEREIRA10)" />
+                <button type="button" class="co-promo-btn" id="coPromoApplyBtn">Apply</button>
+              </div>
+              <div class="co-promo-msg" id="coPromoMsg">Use PEREIRA10 for 10% off your order</div>
+            </div>
+
+            <div class="co-totals-list" style="margin-bottom:4px;">
+              <div class="co-tot-row"><span>Subtotal</span><span id="coSumSubtotal">₹0</span></div>
+              <div class="co-tot-row discount" id="coDiscountRow" style="display:none;"><span>Promo Discount</span><span id="coSumDiscount">-₹0</span></div>
+              <div class="co-tot-row"><span>Pan-India Shipping</span><span id="coSumShipping">FREE</span></div>
+              <div class="co-tot-row grand"><span>Total Payable</span><span id="coSumTotal">₹0</span></div>
+            </div>
+
+            <button type="button" class="co-primary-btn co-gold-btn" id="confirmOrderBtn">Place Order · ₹0</button>
+            <p class="co-promo-msg" id="bagConfirmMsg" style="text-align:center; margin-top:0;">Incl. of all taxes · Instant WhatsApp tracking updates</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: ORDER CONFIRMED RECEIPT -->
+      <div class="co-view" id="coViewSuccess">
+        <div class="co-header">
+          <span class="co-title">Order Confirmed</span>
+          <button type="button" class="co-close-btn" data-close-modal="bagModal" aria-label="Close">&times;</button>
+        </div>
+        <div class="co-success-body">
+          <div class="co-check-circle">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h4 class="co-success-title">Thank you for your order!</h4>
+          <span class="co-order-id" id="coSuccessOrderId">#PRJ-2026-0000</span>
+          <p style="font-size:13.5px; color:#4B5563; margin-top:10px; line-height:1.5;" id="coSuccessSub">Your jerseys are being packed at our studio. Tracking details will arrive on WhatsApp shortly.</p>
+          <div class="co-receipt-box" id="coReceiptBox"></div>
+          <button type="button" class="co-primary-btn" id="coContinueBtn">Continue Shopping</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UNIFIED AUTH MODAL (LOGIN & CLIENT SIGN UP) -->
+  <div class="pj-modal-backdrop" id="pjAuthModal" role="dialog" aria-modal="true" aria-label="Sign in or create account">
+    <div class="pj-modal-card">
+      <button type="button" class="pj-modal-close" id="pjAuthCloseBtn" aria-label="Close">&times;</button>
+      <div class="pj-auth-brand">PEREIRA JERSEYS</div>
+      <h2 class="pj-auth-title" id="pjAuthHeading">Welcome back</h2>
+      <p class="pj-auth-sub" id="pjAuthSub">Sign in as a Client to track orders &amp; fast-checkout, or as an Admin to manage the store.</p>
+
+      <div class="pj-seg-tabs" role="tablist">
+        <button type="button" class="pj-seg-tab active" id="pjTabLogin">Sign In</button>
+        <button type="button" class="pj-seg-tab" id="pjTabRegister">Create Client Account</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="pjLoginForm" novalidate>
+        <div class="pj-field">
+          <label for="pjLoginEmail">Email Address</label>
+          <input type="email" class="pj-input" id="pjLoginEmail" name="username" placeholder="you@example.com" autocomplete="username" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" required />
+        </div>
+        <div class="pj-field">
+          <label for="pjLoginPassword">Password</label>
+          <div class="pj-pw-wrap">
+            <input type="password" class="pj-input" id="pjLoginPassword" placeholder="Enter your password" autocomplete="current-password" required />
+            <button type="button" class="pj-pw-toggle" data-toggle-pw="pjLoginPassword">Show</button>
+          </div>
+        </div>
+        <div class="pj-msg" id="pjLoginMsg"></div>
+        <button type="submit" class="pj-btn" id="pjLoginSubmit">Sign In</button>
+        <button type="button" class="pj-btn ghost" id="pjForgotBtn" style="margin-top:8px;">Forgot password?</button>
+        <button type="button" class="pj-btn ghost" id="pjResendVerifyBtn" style="margin-top:8px;">Resend verification email</button><button type="button" class="pj-btn ghost pj-google-btn" data-google-login style="margin-top:10px;">Continue with Google</button>
+      </form>
+
+      <!-- REGISTER FORM (CLIENT ROLE ONLY) -->
+      <form id="pjRegisterForm" style="display:none;" novalidate>
+        <div class="pj-field">
+          <label for="pjRegName">Full Name</label>
+          <input type="text" class="pj-input" id="pjRegName" placeholder="Aarav Sharma" autocomplete="name" required />
+        </div>
+        <div class="pj-field">
+          <label for="pjRegEmail">Email Address</label>
+          <input type="email" class="pj-input" id="pjRegEmail" name="email" placeholder="aarav@example.com" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" required />
+        </div>
+        <div class="pj-field">
+          <label for="pjRegPhone">WhatsApp / Mobile</label>
+          <input type="tel" class="pj-input" id="pjRegPhone" placeholder="+91 98765 43210" autocomplete="tel" />
+        </div>
+        <div class="pj-field">
+          <label for="pjRegPassword">Password (min 6 characters)</label>
+          <div class="pj-pw-wrap">
+            <input type="password" class="pj-input" id="pjRegPassword" placeholder="Create a strong password" autocomplete="new-password" required />
+            <button type="button" class="pj-pw-toggle" data-toggle-pw="pjRegPassword">Show</button>
+          </div>
+        </div>
+        <div class="pj-msg" id="pjRegMsg"></div>
+        <button type="submit" class="pj-btn" id="pjRegSubmit">Create Client Account</button><button type="button" class="pj-btn ghost pj-google-btn" data-google-login style="margin-top:10px;">Continue with Google</button>
+      </form>
+</div>
+</div>
+
+<!-- CLIENT ACCOUNT MODAL -->
+  <div class="pj-modal-backdrop" id="pjClientModal" role="dialog" aria-modal="true" aria-label="Client account">
+    <div class="pj-modal-card medium">
+      <button type="button" class="pj-modal-close" id="pjClientCloseBtn" aria-label="Close" style="background:rgba(255,255,255,0.14);color:#F3EFE3;border-color:rgba(255,255,255,0.2);">&times;</button>
+      <div class="pj-panel-head">
+        <div class="pj-panel-head-left">
+          <div class="pj-head-avatar client" id="pjClientAvatar">CL</div>
+          <div>
+            <div style="font-size:16px;font-weight:800;"><span id="pjClientName">Client</span><span class="pj-role-badge client">Client</span></div>
+            <div style="font-size:12px;color:#C8C2B4;" id="pjClientEmail"></div>
+          </div>
+        </div>
+        <button type="button" class="pj-btn sm ghost" id="pjClientLogoutBtn" style="color:#F3EFE3;border-color:rgba(255,255,255,0.28);margin-right:36px;">Sign Out</button>
+      </div>
+      <div class="pj-panel-nav">
+        <button type="button" class="pj-nav-tab active" data-client-tab="orders">My Orders</button>
+        <button type="button" class="pj-nav-tab" data-client-tab="profile">Profile &amp; Delivery</button>
+      </div>
+      <div class="pj-panel-body">
+        <div class="pj-tab-pane active" id="pjClientPaneOrders">
+          <div class="pj-list-stack" id="pjClientOrdersList"></div>
+        </div>
+        <div class="pj-tab-pane" id="pjClientPaneProfile">
+          <form id="pjClientProfileForm">
+            <div class="pj-form-grid">
+              <div class="pj-field"><label>Full Name</label><input type="text" class="pj-input" id="pjProfName" required /></div>
+              <div class="pj-field"><label>WhatsApp / Mobile</label><input type="tel" class="pj-input" id="pjProfPhone" /></div>
+              <div class="pj-field" style="grid-column:1 / -1;"><label>Delivery Address</label><input type="text" class="pj-input" id="pjProfAddress" placeholder="Flat, Street, Area" /></div>
+              <div class="pj-field"><label>City</label><input type="text" class="pj-input" id="pjProfCity" placeholder="Pune" /></div>
+              <div class="pj-field"><label>State / Province</label><input type="text" class="pj-input" id="pjProfState" placeholder="Maharashtra" /></div>
+          <div class="pj-field"><label>Indian Pincode (6 digits)</label><input type="text" class="pj-input" id="pjProfPin" maxlength="12" placeholder="411001" /></div>
+          <div class="pj-field"><label>Country</label><select class="pj-select" id="pjProfCountry"><option value="India" selected>India</option></select></div>
+            </div>
+            <div class="pj-msg" id="pjProfMsg"></div>
+            <button type="submit" class="pj-btn">Save Profile (Auto-fills Checkout)</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN CONSOLE MODAL (RBAC PROTECTED) -->
+  <div class="pj-modal-backdrop" id="pjAdminModal" role="dialog" aria-modal="true" aria-label="Admin dashboard">
+    <div class="pj-modal-card wide">
+      <button type="button" class="pj-modal-close" id="pjAdminCloseBtn" aria-label="Close" style="background:rgba(255,255,255,0.14);color:#F3EFE3;border-color:rgba(255,255,255,0.2);">&times;</button>
+      <div class="pj-panel-head">
+        <div class="pj-panel-head-left">
+          <div class="pj-head-avatar" id="pjAdminAvatar">AD</div>
+          <div>
+            <div style="font-size:16px;font-weight:800;"><span id="pjAdminName">Store Admin</span><span class="pj-role-badge">Admin</span></div>
+            <div style="font-size:12px;color:#C8C2B4;" id="pjAdminEmail">Full Store Control</div>
+          </div>
+        </div>
+        <button type="button" class="pj-btn sm ghost" id="pjAdminLogoutBtn" style="color:#F3EFE3;border-color:rgba(255,255,255,0.28);margin-right:36px;">Sign Out</button>
+      </div>
+      <div class="pj-panel-nav">
+        <button type="button" class="pj-nav-tab active" data-admin-tab="overview">Overview</button>
+        <button type="button" class="pj-nav-tab" data-admin-tab="orders">Orders</button>
+        <button type="button" class="pj-nav-tab" data-admin-tab="catalog">Catalog &amp; Drops</button>
+        <button type="button" class="pj-nav-tab" data-admin-tab="users">Users &amp; Roles</button>
+      </div>
+      <div class="pj-panel-body">
+        <!-- OVERVIEW -->
+        <div class="pj-tab-pane active" id="pjAdminPaneOverview">
+          <div class="pj-kpi-grid">
+            <div class="pj-kpi-card"><div class="pj-kpi-label">Total Revenue</div><div class="pj-kpi-val" id="pjKpiRevenue">₹0</div></div>
+            <div class="pj-kpi-card"><div class="pj-kpi-label">Total Orders</div><div class="pj-kpi-val" id="pjKpiOrders">0</div></div>
+            <div class="pj-kpi-card"><div class="pj-kpi-label">Catalog Jerseys</div><div class="pj-kpi-val" id="pjKpiJerseys">0</div></div>
+            <div class="pj-kpi-card"><div class="pj-kpi-label">Registered Users</div><div class="pj-kpi-val" id="pjKpiUsers">0</div></div>
+          </div>
+          <div style="font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:#57534E;margin-bottom:10px;">Recent Orders</div>
+          <div class="pj-list-stack" id="pjAdminRecentOrders"></div>
+        </div>
+
+        <!-- ORDERS -->
+        <div class="pj-tab-pane" id="pjAdminPaneOrders">
+          <div class="pj-list-stack" id="pjAdminOrdersList"></div>
+        </div>
+
+        <!-- CATALOG -->
+        <div class="pj-tab-pane" id="pjAdminPaneCatalog">
+          <div style="background:#FFFFFF;border:1px solid #E5DFD0;border-radius:16px;padding:16px;margin-bottom:16px;">
+            <div style="font-size:14px;font-weight:800;margin-bottom:10px;">+ Publish New Jersey Drop (Saved to Supabase Catalog &amp; Storage)</div>
+            <form id="pjAdminAddJerseyForm">
+              <div class="pj-form-grid">
+                <div class="pj-field"><label>Jersey Title</label><input type="text" class="pj-input" id="pjCatTitle" placeholder="Chelsea 26/27 Home" required /></div>
+                <div class="pj-field"><label>Team Name</label><input type="text" class="pj-input" id="pjCatTeam" placeholder="Chelsea" required /></div>
+                <div class="pj-field">
+                  <label>League / Category</label>
+                  <select class="pj-select" id="pjCatLeague">
+                    <option value="premier-league|Premier League">Premier League</option>
+                    <option value="la-liga|La Liga">La Liga</option>
+                    <option value="serie-a|Serie A">Serie A</option>
+                    <option value="europe|Europe">Europe</option>
+                    <option value="national-teams|National Teams">National Teams</option>
+                    <option value="world-cult|World &amp; Cult">World &amp; Cult</option>
+                    <option value="indian-cricket|Indian Cricket">Indian Cricket</option>
+                  </select>
+                </div>
+                <div class="pj-field"><label>Price (₹ INR)</label><input type="number" class="pj-input" id="pjCatPrice" value="999" min="299" step="50" required /></div>
+                <div class="pj-field"><label>Front Studio Photo (Required)</label><input type="file" class="pj-input" id="pjCatImgFront" accept="image/*" required style="padding:8px;" /></div>
+                <div class="pj-field"><label>Detail / Back Photo (Optional)</label><input type="file" class="pj-input" id="pjCatImgDetail" accept="image/*" style="padding:8px;" /></div>
+              </div>
+              <div class="pj-msg" id="pjCatMsg"></div>
+              <button type="submit" class="pj-btn gold">Publish Jersey Drop to Store</button>
+            </form>
+          </div>
+          <div style="font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:#57534E;margin-bottom:10px;">Admin-Published Drops</div>
+          <div class="pj-list-stack" id="pjAdminCatalogList"></div>
+        </div>
+
+        <!-- USERS -->
+        <div class="pj-tab-pane" id="pjAdminPaneUsers">
+          <div class="pj-list-stack" id="pjAdminUsersList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  
+
+  <!-- PASSWORD RESET RECOVERY MODAL -->
+  <div class="pj-modal-backdrop" id="pjRecoveryModal" role="dialog" aria-modal="true" aria-label="Set new password">
+    <div class="pj-modal-card">
+      <button type="button" class="pj-modal-close" id="pjRecoveryCloseBtn" aria-label="Close">&times;</button>
+      <div class="pj-auth-brand">PEREIRA JERSEYS</div>
+      <h2 class="pj-auth-title">Set a New Password</h2>
+      <p class="pj-auth-sub">Choose a new password for your Pereira Jerseys account (minimum 6 characters).</p>
+      <form id="pjRecoveryForm" novalidate>
+        <div class="pj-field">
+          <label for="pjNewPassword">New Password</label>
+          <div class="pj-pw-wrap">
+            <input type="password" class="pj-input" id="pjNewPassword" placeholder="Enter new password" autocomplete="new-password" required />
+            <button type="button" class="pj-pw-toggle" data-toggle-pw="pjNewPassword">Show</button>
+          </div>
+        </div>
+        <div class="pj-field">
+          <label for="pjConfirmPassword">Confirm New Password</label>
+          <div class="pj-pw-wrap">
+            <input type="password" class="pj-input" id="pjConfirmPassword" placeholder="Re-enter new password" autocomplete="new-password" required />
+            <button type="button" class="pj-pw-toggle" data-toggle-pw="pjConfirmPassword">Show</button>
+          </div>
+        </div>
+        <div class="pj-msg" id="pjRecoveryMsg"></div>
+        <button type="submit" class="pj-btn" id="pjRecoverySubmit">Update Password</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- LEGAL & STORE POLICIES MODAL (Terms, Shipping, Returns, Privacy) -->
+  <div class="pj-modal-backdrop" id="pjPolicyModal" role="dialog" aria-modal="true" aria-label="Store policy">
+    <div class="pj-modal-card medium">
+      <button type="button" class="pj-modal-close" id="pjPolicyCloseBtn" aria-label="Close">&times;</button>
+      <div class="pj-auth-brand">PEREIRA JERSEYS</div>
+      <h2 class="pj-auth-title" id="pjPolicyTitle">Store Policy</h2>
+      <div class="pj-policy-body" id="pjPolicyBody"></div>
+    </div>
+  </div>
+
+  <div class="avv-toast" id="avvToast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer" id="siteFooter">
+    <div class="site-footer-inner">
+      <div>
+        <div class="sf-brand">PEREIRA JERSEYS</div>
+        <p class="sf-tagline">Curated football club, national team, and Indian cricket jerseys — Fan (₹999) &amp; Player (₹1,499) editions with custom name/number printing and Pan-India express shipping.</p>
+      </div>
+      <div>
+        <div class="sf-col-title">Policies</div>
+        <ul class="sf-links">
+          <li><button type="button" data-open-policy="terms">Terms &amp; Conditions</button></li>
+          <li><button type="button" data-open-policy="shipping">Shipping Policy</button></li>
+          <li><button type="button" data-open-policy="returns">Returns &amp; Size Exchange</button></li>
+          <li><button type="button" data-open-policy="privacy">Privacy Policy</button></li>
+        </ul>
+      </div>
+      <div>
+        <div class="sf-col-title">Connect &amp; Support</div>
+        <ul class="sf-links">
+          <li><a href="https://wa.me/919876543210?text=Hi%20Pereira%20Jerseys%2C%20I%20have%20a%20question%20about%20a%20jersey." target="_blank" rel="noopener">WhatsApp Support</a></li>
+          <li><a href="https://instagram.com/pereirajerseys" target="_blank" rel="noopener">Instagram (@pereirajerseys)</a></li>
+          <li><a href="mailto:abhijeetdhotre2365@gmail.com">abhijeetdhotre2365@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer-bottom">
+      <span>&copy; 2026–2027 Pereira Jerseys · Pan-India Express Delivery (INR ₹)</span>
+      <span>Payments secured by Razorpay · Accounts powered by Supabase</span>
+    </div>
+  </footer>
+
+  <!-- External SDKs (deferred so UI never blocks) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Pereira Jerseys Modular Scripts -->
+  <script defer src="js/app.js"></script>
+  <script defer src="js/checkout.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/rail3d.js"></script>
+</body>
+</html>
