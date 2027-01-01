@@ -33,7 +33,7 @@
   <link rel="preload" as="image" href="images/rail__real-madrid-26-27-away__front.webp" />
   <link rel="preload" as="image" href="images/rail__barcelona__front.webp" />
 <link rel="preload" as="script" fetchpriority="high" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" />
-  <link rel="stylesheet" href="css/style.css?v=20270103s" />
+  <link rel="stylesheet" href="css/style.css?v=20270103t" />
   <link rel="stylesheet" href="css/admin.css" />
 </head>
 <body>
@@ -1268,7 +1268,7 @@
 
   <!-- External SDKs (deferred so UI never blocks) -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script defer src="js/app.js?v=20270103s"></script>
+  <script defer src="js/app.js?v=20270103t"></script>
   <script defer src="js/rail3d.js"></script>
   <script>
     // Lazy-load non-critical storefront services after first 3D frame path
@@ -2619,6 +2619,45 @@ var league=document.getElementById('pjCatLeague');
 if(league)league.addEventListener('change',function(){var t=document.getElementById('pjCatTeam');if(t)t.value='';var c=document.getElementById('pjTeamChosen');if(c)c.textContent='';document.querySelectorAll('.pj-team-tile.selected,.pj-logo-tile.selected').forEach(function(x){x.classList.remove('selected')})});
 // un-grey sidebar teams that have published products
 setInterval(function(){var a=window.PereiraAuth;if(!a||!a.supabase)return;a.supabase.from('products').select('team,title').eq('active',true).then(function(r){if(!r.data)return;var teams=r.data.map(function(p){return (p.team||'').toLowerCase()});document.querySelectorAll('.sp-badge-item,.fav-badge-item').forEach(function(el){var txt=(el.textContent||'').toLowerCase();teams.forEach(function(t){if(t&&txt.indexOf(t.split(' ')[0])>-1){el.classList.remove('not-available','greyed','disabled');el.style.opacity='1';el.style.filter='none';var na=el.querySelector('*');el.querySelectorAll('*').forEach(function(n){if(/not available/i.test(n.textContent))n.textContent='Available'})}})})})},8000);
+})();</script><script>(function(){
+function norm(x){return (x||'').toLowerCase().replace(/[^a-z0-9]/g,'')}
+function link(){
+ var a=window.PereiraAuth;if(!a||!a.supabase)return;
+ a.supabase.from('products').select('*').eq('active',true).then(function(r){
+  if(!r.data)return;window.__pjProducts=r.data;
+  var teams={};r.data.forEach(function(p){teams[norm(p.team)]=1;teams[norm(p.title.split(' ')[0])]=1});
+  // aliases
+  if(teams[norm('Paris Saint-Germain')])teams[norm('PSG')]=1;
+  document.querySelectorAll('.sp-badge-item[data-team]').forEach(function(el){
+   var t=el.dataset.team;
+   var has=r.data.some(function(p){return norm(p.team)===norm(t)||norm(p.title).indexOf(norm(t))===0||(t==='PSG'&&/psg|paris/.test((p.team+' '+p.title).toLowerCase()))});
+   if(has){el.classList.remove('sp-unavailable');var na=el.querySelector('.sp-notavail');if(na)na.remove();}
+  });
+  // add missing team badges (Aston Villa etc) to Season grid
+  var grid=document.querySelector('#seasonPreview .sp-badge-grid');
+  if(grid){r.data.forEach(function(p){if(!p.team)return;if(grid.querySelector('[data-team="'+p.team+'"]'))return;if(!(p.categories||[]).includes('season-26-27'))return;
+   var b=document.createElement('button');b.type='button';b.className='sp-badge-item';b.dataset.team=p.team;
+   b.innerHTML='<span class="sp-badge-circle"><span style="font-weight:800;font-size:11px;text-align:center;padding:0 6px">'+p.team.toUpperCase()+'</span></span><span class="sp-badge-label">'+p.team+'</span>';
+   b.addEventListener('click',function(){grid.querySelectorAll('.sp-badge-item').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+    document.querySelectorAll('#spGrid .sp-card').forEach(function(c){c.style.display=(c.textContent.toLowerCase().indexOf(p.team.toLowerCase().split(' ')[0])>-1)?'':'none'})});
+   grid.appendChild(b);});}
+ });
+}
+setTimeout(link,1500);setInterval(link,6000);
+// search linking: append published matches
+var input=document.getElementById('teamSearchInput');
+if(input)input.addEventListener('input',function(){setTimeout(function(){
+ var q=input.value.trim().toLowerCase();if(!q||!window.__pjProducts)return;
+ var box=document.getElementById('teamSearchResults');if(!box)return;
+ window.__pjProducts.forEach(function(p){
+  if((p.title+' '+p.team).toLowerCase().indexOf(q)===-1)return;
+  if(box.textContent.indexOf(p.title)>-1)return;
+  var card=document.createElement('div');card.className='srch-card';card.style.cursor='pointer';
+  card.innerHTML='<div class="srch-card-img-box"><img src="'+p.img_front_url+'" style="width:100%;height:100%;object-fit:cover"></div><div class="srch-card-info"><div class="srch-card-name">'+p.title+'</div><div class="srch-card-sub"><span class="srch-card-price">\u20B9899</span></div></div>';
+  card.addEventListener('click',function(){var m=document.getElementById('findTeamModal');if(m)m.classList.remove('open','active');if(window.__pereiraBuy&&window.__pereiraBuy.open2D)window.__pereiraBuy.open2D(p.title,p.img_front_url)});
+  box.appendChild(card);
+ });
+},300)});
 })();</script></body>
 
 
