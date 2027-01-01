@@ -1355,7 +1355,7 @@
         order.forEach((idx, pos) => {
           const team = rack.teams[idx];
           const alreadyCached = team.textureKey && loadedJerseyTextures[team.textureKey];
-          const isMobileStagger = window.innerWidth <= 820 && !window.__pjStaggerDone;
+          const isMobileStagger = false;
           if (pos > 0 && !alreadyCached && !state.detailOpen && isMobileStagger) {
             if (jerseySlots[idx]) jerseySlots[idx].root.visible = false;
             setTimeout(() => { window.__pjStaggerDone = true; if (getRack() === rack) { if (jerseySlots[idx]) jerseySlots[idx].root.visible = true; applyOneTeam(team, idx); } }, pos * 150);
