@@ -1,0 +1,49 @@
+name: Extract services zip (temporary)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract, verify and commit
+        run: |
+          set -euo pipefail
+          test -f pereira-jerseys-services.zip
+          rm -rf /tmp/extract && mkdir -p /tmp/extract
+          unzip -q pereira-jerseys-services.zip -d /tmp/extract
+          SRC=/tmp/extract
+          if [ ! -d "$SRC/frontend" ]; then
+            for d in "$SRC"/*/; do
+              if [ -d "${d}frontend" ]; then SRC="${d%/}"; break; fi
+            done
+          fi
+          echo "Source root: $SRC"
+          ls -la "$SRC"
+          for p in frontend/index.html worker supabase price-list.json DEPLOY-NOTES.md TEST-CHECKLIST.md; do
+            test -e "$SRC/$p" || { echo "Missing $p"; exit 1; }
+          done
+          echo "Total extracted files: $(find "$SRC" -type f | wc -l)"
+          echo "frontend/images files: $(find "$SRC/frontend/images" -type f | wc -l)"
+          cp -a README.md /tmp/README.md.keep
+          cp -a CNAME /tmp/CNAME.keep
+          cp -a "$SRC"/. .
+          rm -rf __MACOSX
+          find . -path ./.git -prune -o -name .DS_Store -print -delete
+          cp -a /tmp/README.md.keep README.md
+          cp -a /tmp/CNAME.keep CNAME
+          rm -f index.html pereira-jerseys-services.zip
+          rm -f .github/workflows/extract-services.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          test -f CNAME
+          test -f README.md
+          test ! -f index.html
+          test -d frontend && test -d worker && test -d supabase
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Convert to light services architecture"
+          git push
