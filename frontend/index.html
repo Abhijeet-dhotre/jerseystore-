@@ -33,7 +33,7 @@
   <link rel="preload" as="image" href="images/rail__real-madrid-26-27-away__front.webp" />
   <link rel="preload" as="image" href="images/rail__barcelona__front.webp" />
 <link rel="preload" as="script" fetchpriority="high" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" />
-  <link rel="stylesheet" href="css/style.css?v=20270103u" />
+  <link rel="stylesheet" href="css/style.css?v=20270103v" />
   <link rel="stylesheet" href="css/admin.css" />
 </head>
 <body>
@@ -1268,7 +1268,7 @@
 
   <!-- External SDKs (deferred so UI never blocks) -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script defer src="js/app.js?v=20270103u"></script>
+  <script defer src="js/app.js?v=20270103v"></script>
   <script defer src="js/rail3d.js"></script>
   <script>
     // Lazy-load non-critical storefront services after first 3D frame path
@@ -2631,10 +2631,10 @@ function link(){
   document.querySelectorAll('.sp-badge-item[data-team]').forEach(function(el){
    var t=el.dataset.team;
    var has=r.data.some(function(p){return norm(p.team)===norm(t)||norm(p.title).indexOf(norm(t))===0||(t==='PSG'&&/psg|paris/.test((p.team+' '+p.title).toLowerCase()))});
-   if(has){el.classList.remove('sp-unavailable');var na=el.querySelector('.sp-notavail');if(na)na.remove();}
+   if(has){el.classList.remove('sp-unavailable');el.style.opacity='1';var img=el.querySelector('img');if(img){img.style.filter='none';img.style.opacity='1'}var na=el.querySelector('.sp-notavail');if(na)na.remove();}
   });
   // add missing team badges (Aston Villa etc) to Season grid
-  var grid=document.querySelector('#seasonPreview .sp-badge-grid');
+  var grid=document.querySelector('#seasonPreview .sp-badge-grid')||document.querySelector('.sp-badge-grid');
   if(grid){r.data.forEach(function(p){if(!p.team)return;if(grid.querySelector('[data-team="'+p.team+'"]'))return;
    var b=document.createElement('button');b.type='button';b.className='sp-badge-item';b.dataset.team=p.team;
    b.innerHTML='<span class="sp-badge-circle"><span style="font-weight:800;font-size:11px;text-align:center;padding:0 6px">'+p.team.toUpperCase()+'</span></span><span class="sp-badge-label">'+p.team+'</span>';
