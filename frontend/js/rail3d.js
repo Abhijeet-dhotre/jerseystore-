@@ -1690,7 +1690,6 @@
         }
 
         renderer.render(scene, camera);
-        if (railScene && railScene.classList.contains('fallback-2d')) railScene.classList.remove('fallback-2d');
       }
 
       
