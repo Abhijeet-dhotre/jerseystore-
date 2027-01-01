@@ -1948,7 +1948,8 @@ document.querySelectorAll('[data-close-modal]').forEach(btn => {
         avvToastTimer = setTimeout(() => avvToast.classList.remove('show'), 2600);
       }
 
-      function findTeamOnRail(badgeName) {
+          const BADGE_ALIASES = { 'Man Utd': 'Manchester United', 'Man City': 'Manchester City', 'Bayern': 'Bayern Munich', 'Inter': 'Inter Milan', 'Atletico': 'Atletico Madrid', 'Spurs': 'Tottenham' };
+        function findTeamOnRail(badgeName) {
         const target = (BADGE_ALIASES[badgeName] || badgeName).toLowerCase();
         for (let r = 0; r < RACKS.length; r++) {
           const teams = RACKS[r].teams || [];
