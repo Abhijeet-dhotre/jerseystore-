@@ -33,7 +33,7 @@
   <link rel="preload" as="image" href="images/rail__real-madrid-26-27-away__front.webp" />
   <link rel="preload" as="image" href="images/rail__barcelona__front.webp" />
 <link rel="preload" as="script" fetchpriority="high" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" />
-  <link rel="stylesheet" href="css/style.css?v=20270103c" />
+  <link rel="stylesheet" href="css/style.css?v=20270103d" />
   <link rel="stylesheet" href="css/admin.css" />
 </head>
 <body>
@@ -1268,7 +1268,7 @@
 
   <!-- External SDKs (deferred so UI never blocks) -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script defer src="js/app.js?v=20270103c"></script>
+  <script defer src="js/app.js?v=20270103d"></script>
   <script defer src="js/rail3d.js"></script>
   <script>
     // Lazy-load non-critical storefront services after first 3D frame path
@@ -2447,6 +2447,25 @@ document.addEventListener('click',function(e){
         }
       }
       if(b.textContent.trim()==='Create Client Account')b.textContent='Create Account';
+    });
+  }
+  fix();setInterval(fix,800);
+})();
+</script>
+
+<script>
+(function(){
+  function fix(){
+    var sub=document.getElementById('pjAuthSub');
+    if(sub&&sub.textContent.includes('Client'))sub.textContent='Sign in to track orders & fast-checkout.';
+    document.querySelectorAll('#pjAuthModal button').forEach(function(b){
+      if(b.textContent.includes('Continue with Google')){
+        var panel=b.closest('form')||b.parentElement;
+        if(panel&&!panel.querySelector('.pj-or-div')){
+          var d=document.createElement('div');d.className='pj-or-div pj-auth-divider';d.textContent='OR continue with email';
+          b.after(d);
+        }
+      }
     });
   }
   fix();setInterval(fix,800);
