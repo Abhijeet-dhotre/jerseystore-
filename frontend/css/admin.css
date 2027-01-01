@@ -1,0 +1,1182 @@
+/* =========================================================================
+   PEREIRA JERSEYS — OWNER ADMIN PANEL (BLACK & GOLD, MOBILE-FIRST 390x844+)
+   Zero backdrop-filter (preserves mobile email-crash fix), 16px inputs.
+   ========================================================================= */
+
+#pjAdminModal.pj-admin-shell {
+  position: fixed;
+  inset: 0;
+  z-index: 2200;
+  padding: 0;
+  background: #090B0F;
+  color: #F4F1E8;
+  display: none;
+  align-items: stretch;
+  justify-content: stretch;
+  overflow: hidden;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif);
+}
+
+#pjAdminModal.pj-admin-shell.open {
+  display: flex;
+}
+
+.pja-layout {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  background: #090B0F;
+  color: #F4F1E8;
+  overflow: hidden;
+}
+
+/* ---------- DESKTOP SIDEBAR ---------- */
+.pja-sidebar {
+  width: 248px;
+  flex-shrink: 0;
+  background: #0E1117;
+  border-right: 1px solid rgba(201, 162, 75, 0.22);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 14px 16px;
+  gap: 16px;
+}
+
+.pja-brand {
+  padding: 4px 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pja-brand-title {
+  font-family: var(--font-serif, 'Space Grotesk', sans-serif);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #F4F1E8;
+}
+
+.pja-brand-sub {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #C9A24B;
+  margin-top: 2px;
+}
+
+.pja-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.pja-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 12px 13px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #B6B1A6;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.pja-nav-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pja-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #F4F1E8;
+}
+
+.pja-nav-btn.active {
+  background: rgba(201, 162, 75, 0.16);
+  border-color: rgba(201, 162, 75, 0.45);
+  color: #E7C97B;
+}
+
+.pja-nav-badge {
+  margin-left: auto;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: #DC2626;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pja-nav-badge.hidden {
+  display: none;
+}
+
+.pja-sidebar-foot {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pja-owner-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+}
+
+.pja-owner-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #D9B664, #9E7726);
+  color: #090B0F;
+  font-weight: 800;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pja-owner-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #F4F1E8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pja-owner-email {
+  font-size: 11px;
+  color: #9A958A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pja-foot-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ---------- MAIN WORKSPACE ---------- */
+.pja-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.pja-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 24px;
+  background: #0E1117;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.pja-topbar-title {
+  font-family: var(--font-serif, 'Space Grotesk', sans-serif);
+  font-size: 20px;
+  font-weight: 800;
+  color: #F4F1E8;
+  letter-spacing: -0.01em;
+}
+
+.pja-topbar-sub {
+  font-size: 12px;
+  color: #9A958A;
+  margin-top: 1px;
+}
+
+.pja-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pja-scroll {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 18px 24px 36px;
+}
+
+/* ---------- NEW ORDER ALERT BANNER ---------- */
+.pja-alert-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, rgba(201, 162, 75, 0.2), rgba(220, 38, 38, 0.16));
+  border: 1px solid rgba(201, 162, 75, 0.5);
+  margin-bottom: 18px;
+}
+
+.pja-alert-banner.hidden {
+  display: none;
+}
+
+.pja-alert-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #F8E6B8;
+}
+
+.pja-pulse-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #F59E0B;
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.25);
+  flex-shrink: 0;
+}
+
+/* ---------- TAB PANES ---------- */
+.pja-pane {
+  display: none;
+}
+
+.pja-pane.active {
+  display: block;
+}
+
+/* ---------- BUTTONS ---------- */
+.pja-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #1A1F2B;
+  color: #F4F1E8;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.pja-btn:active {
+  transform: scale(0.98);
+}
+
+.pja-btn.gold {
+  background: linear-gradient(180deg, #DFBE6F 0%, #C2983E 100%);
+  color: #090B0F;
+  border-color: #E7C97B;
+}
+
+.pja-btn.gold:hover {
+  background: linear-gradient(180deg, #E8CA80 0%, #CCA145 100%);
+}
+
+.pja-btn.whatsapp {
+  background: #14532D;
+  border-color: #22C55E;
+  color: #DCFCE7;
+}
+
+.pja-btn.whatsapp:hover {
+  background: #166534;
+}
+
+.pja-btn.danger {
+  background: rgba(220, 38, 38, 0.15);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #FCA5A5;
+}
+
+.pja-btn.ghost {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #D7D2C6;
+}
+
+.pja-btn.sm {
+  padding: 7px 11px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+
+/* ---------- CONTROLS / SEARCH / FILTER BAR ---------- */
+.pja-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.pja-search {
+  flex: 1;
+  min-width: 220px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #12151C;
+  color: #F4F1E8;
+  font-size: 16px; /* prevents iOS Safari zoom/crash */
+  outline: none;
+}
+
+.pja-search:focus {
+  border-color: #C9A24B;
+}
+
+.pja-search::placeholder {
+  color: #7E7A70;
+}
+
+.pja-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.pja-chip {
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #12151C;
+  color: #C8C3B8;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pja-chip.active {
+  background: #C9A24B;
+  border-color: #E7C97B;
+  color: #090B0F;
+}
+
+/* ---------- SUMMARY KPI STRIP ---------- */
+.pja-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.pja-kpi {
+  background: #12151C;
+  border: 1px solid rgba(201, 162, 75, 0.24);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.pja-kpi-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #9A958A;
+}
+
+.pja-kpi-val {
+  font-family: var(--font-serif, 'Space Grotesk', sans-serif);
+  font-size: 24px;
+  font-weight: 800;
+  color: #F4F1E8;
+  margin-top: 4px;
+}
+
+.pja-kpi-val.gold { color: #E7C97B; }
+.pja-kpi-val.amber { color: #FBBF24; }
+.pja-kpi-val.green { color: #4ADE80; }
+
+/* ---------- TABLES (DESKTOP) ---------- */
+.pja-table-wrap {
+  background: #12151C;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.pja-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.pja-table thead th {
+  text-align: left;
+  padding: 13px 14px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #C9A24B;
+  background: #161A24;
+  border-bottom: 1px solid rgba(201, 162, 75, 0.22);
+  white-space: nowrap;
+}
+
+.pja-table tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background 0.12s ease;
+}
+
+.pja-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.pja-table tbody tr.pja-clickable {
+  cursor: pointer;
+}
+
+.pja-table tbody tr.pja-clickable:hover {
+  background: rgba(201, 162, 75, 0.08);
+}
+
+.pja-table td {
+  padding: 13px 14px;
+  vertical-align: middle;
+  color: #EAE6DC;
+}
+
+.pja-client-name {
+  font-weight: 800;
+  color: #FFFFFF;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pja-subtext {
+  font-size: 12px;
+  color: #9A958A;
+  margin-top: 2px;
+}
+
+/* ---------- BADGES & STATUS PILLS ---------- */
+.pja-repeat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(201, 162, 75, 0.22);
+  border: 1px solid rgba(201, 162, 75, 0.55);
+  color: #F4D585;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.pja-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.pja-status-Awaiting-payment,
+.pja-status-Pending {
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  color: #FCD34D;
+}
+
+.pja-status-Paid {
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  color: #7DD3FC;
+}
+
+.pja-status-Confirmed {
+  background: rgba(168, 85, 247, 0.18);
+  border: 1px solid rgba(168, 85, 247, 0.55);
+  color: #D8B4FE;
+}
+
+.pja-status-Shipped {
+  background: rgba(201, 162, 75, 0.2);
+  border: 1px solid rgba(201, 162, 75, 0.6);
+  color: #F4D585;
+}
+
+.pja-status-Delivered,
+.pja-status-PayPaid {
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(34, 197, 94, 0.5);
+  color: #86EFAC;
+}
+
+.pja-status-Cancelled,
+.pja-status-Failed {
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  color: #FCA5A5;
+}
+
+/* ---------- CLIENT FILTER BANNER ON ORDERS TAB ---------- */
+.pja-client-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #171B25;
+  border: 1px solid rgba(201, 162, 75, 0.45);
+  margin-bottom: 16px;
+}
+
+.pja-client-filter-bar.hidden {
+  display: none;
+}
+
+/* ---------- ORDER CARDS WITH JERSEY PHOTOS ---------- */
+.pja-orders-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pja-order-card {
+  background: #12151C;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pja-order-card.highlight {
+  border-color: #C9A24B;
+  box-shadow: 0 0 0 2px rgba(201, 162, 75, 0.25);
+}
+
+.pja-order-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pja-order-ref {
+  font-family: var(--font-serif, 'Space Grotesk', sans-serif);
+  font-size: 15px;
+  font-weight: 800;
+  color: #E7C97B;
+}
+
+.pja-order-amount {
+  font-family: var(--font-serif, 'Space Grotesk', sans-serif);
+  font-size: 18px;
+  font-weight: 800;
+  color: #FFFFFF;
+  text-align: right;
+}
+
+/* Status progress bar */
+.pja-flow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pja-flow-step {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #1B202C;
+  color: #7D786E;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.pja-flow-step.done {
+  background: rgba(34, 197, 94, 0.14);
+  border-color: rgba(34, 197, 94, 0.4);
+  color: #86EFAC;
+}
+
+.pja-flow-step.current {
+  background: rgba(201, 162, 75, 0.22);
+  border-color: #C9A24B;
+  color: #F4D585;
+}
+
+.pja-flow-arrow {
+  color: #5C584F;
+  font-size: 11px;
+}
+
+/* Order items with jersey photos */
+.pja-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pja-item-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #181C26;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.pja-item-photo {
+  width: 64px;
+  height: 76px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #0D1118;
+  border: 1px solid rgba(201, 162, 75, 0.3);
+  flex-shrink: 0;
+}
+
+.pja-item-photo-fallback {
+  width: 64px;
+  height: 76px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #1F2636, #11151E);
+  border: 1px solid rgba(201, 162, 75, 0.35);
+  color: #E7C97B;
+  font-weight: 800;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pja-item-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.pja-item-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.pja-item-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.pja-tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #232938;
+  color: #DDD8CC;
+}
+
+.pja-tag.gold {
+  background: rgba(201, 162, 75, 0.2);
+  color: #F4D585;
+  border: 1px solid rgba(201, 162, 75, 0.4);
+}
+
+.pja-tag.player {
+  background: rgba(56, 189, 248, 0.16);
+  color: #7DD3FC;
+}
+
+.pja-tracking-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(201, 162, 75, 0.11);
+  border: 1px solid rgba(201, 162, 75, 0.35);
+  font-size: 12.5px;
+  color: #F4D585;
+}
+
+.pja-order-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.pja-order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- PACKING LIST ---------- */
+.pja-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 22px 0 12px;
+}
+
+.pja-section-title {
+  font-family: var(--font-serif, 'Space Grotesk', sans-serif);
+  font-size: 16px;
+  font-weight: 800;
+  color: #E7C97B;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.pja-pack-card {
+  background: #12151C;
+  border: 1px solid rgba(201, 162, 75, 0.28);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pja-pack-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #181C26;
+}
+
+.pja-pack-check {
+  width: 22px;
+  height: 22px;
+  accent-color: #C9A24B;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* ---------- PRODUCTS (MINIMAL 1-MIN ADD + STOCK BY SIZE) ---------- */
+.pja-card-box {
+  background: #12151C;
+  border: 1px solid rgba(201, 162, 75, 0.25);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.pja-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pja-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pja-field label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #C8C3B8;
+}
+
+.pja-input,
+.pja-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0B0E14;
+  color: #F4F1E8;
+  font-size: 16px; /* prevents iOS zoom/crash */
+  outline: none;
+}
+
+.pja-input:focus,
+.pja-select:focus {
+  border-color: #C9A24B;
+}
+
+.pja-stock-inputs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.pja-stock-cell {
+  background: #0B0E14;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 6px;
+  text-align: center;
+}
+
+.pja-stock-cell span {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  color: #C9A24B;
+  margin-bottom: 4px;
+}
+
+.pja-stock-cell input {
+  width: 100%;
+  text-align: center;
+  background: #151923;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  padding: 6px 4px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.pja-prod-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #12151C;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.pja-size-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.pja-size-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #1B202C;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 12px;
+  font-weight: 800;
+  color: #E5E1D6;
+}
+
+.pja-size-pill.low {
+  background: rgba(220, 38, 38, 0.2);
+  border-color: #EF4444;
+  color: #FCA5A5;
+}
+
+.pja-size-pill.out {
+  background: rgba(153, 27, 27, 0.45);
+  border-color: #DC2626;
+  color: #FECACA;
+}
+
+.pja-size-pill input {
+  width: 42px;
+  background: #0B0E14;
+  color: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 5px;
+  padding: 2px 4px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* ---------- EMPTY STATES ---------- */
+.pja-empty {
+  text-align: center;
+  padding: 36px 20px;
+  border-radius: 16px;
+  background: #12151C;
+  border: 1px dashed rgba(201, 162, 75, 0.3);
+  color: #A6A196;
+}
+
+.pja-empty-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #F4F1E8;
+  margin-bottom: 6px;
+}
+
+.pja-empty-sub {
+  font-size: 13px;
+  color: #9A958A;
+}
+
+/* ---------- SUB-SHEET (SHIP ORDER / SEND NOTIFICATION) ---------- */
+.pja-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2400;
+  background: rgba(0, 0, 0, 0.78);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.pja-sheet-backdrop.open {
+  display: flex;
+}
+
+.pja-sheet {
+  width: 100%;
+  max-width: 460px;
+  background: #12151C;
+  border: 1px solid rgba(201, 162, 75, 0.45);
+  border-radius: 18px;
+  padding: 20px;
+  color: #F4F1E8;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pja-sheet-title {
+  font-family: var(--font-serif, 'Space Grotesk', sans-serif);
+  font-size: 18px;
+  font-weight: 800;
+  color: #E7C97B;
+}
+
+.pja-msg-preview {
+  background: #0B0E14;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #E5E1D6;
+  white-space: pre-wrap;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+/* ---------- MOBILE BOTTOM TAB BAR ---------- */
+.pja-bottom-nav {
+  display: none;
+}
+
+/* ---------- RESPONSIVE MOBILE (390x844 TARGET) ---------- */
+@media (max-width: 899px) {
+  .pja-sidebar {
+    display: none;
+  }
+
+  .pja-topbar {
+    padding: 12px 14px;
+  }
+
+  .pja-topbar-title {
+    font-size: 17px;
+  }
+
+  .pja-scroll {
+    padding: 14px 12px 92px;
+  }
+
+  .pja-kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pja-kpi:last-child {
+    grid-column: span 2;
+  }
+
+  .pja-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Responsive big readable cards for Clients & Payments tables on 390px phone */
+  .pja-table-wrap {
+    background: transparent;
+    border: none;
+  }
+
+  .pja-table thead {
+    display: none;
+  }
+
+  .pja-table,
+  .pja-table tbody,
+  .pja-table tr,
+  .pja-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .pja-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .pja-table tbody tr {
+    background: #12151C;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+
+  .pja-table td {
+    padding: 5px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13.5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  .pja-table td:last-child {
+    border-bottom: none;
+  }
+
+  .pja-table td::before {
+    content: attr(data-label);
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #9A958A;
+    flex-shrink: 0;
+  }
+
+  .pja-table td[data-label="Client"],
+  .pja-table td[data-label="Customer"] {
+    display: block;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(201, 162, 75, 0.2);
+  }
+
+  .pja-table td[data-label="Client"]::before,
+  .pja-table td[data-label="Customer"]::before {
+    display: none;
+  }
+
+  .pja-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2250;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    background: #0E1117;
+    border-top: 1px solid rgba(201, 162, 75, 0.28);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .pja-bnav-btn {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 2px;
+    background: transparent;
+    border: none;
+    color: #9A958A;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .pja-bnav-btn svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .pja-bnav-btn.active {
+    color: #E7C97B;
+  }
+
+  .pja-bnav-badge {
+    position: absolute;
+    top: 2px;
+    right: 12%;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #DC2626;
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pja-bnav-badge.hidden {
+    display: none;
+  }
+}

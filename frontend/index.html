@@ -30,6 +30,7 @@
   <link rel="preload" as="image" href="images/rail__barcelona__front.webp" />
 <link rel="preload" as="script" fetchpriority="high" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
 </head>
 <body>
 
@@ -887,79 +888,302 @@
     </div>
   </div>
 
-  <!-- ADMIN CONSOLE MODAL (RBAC PROTECTED) -->
-  <div class="pj-modal-backdrop" id="pjAdminModal" role="dialog" aria-modal="true" aria-label="Admin dashboard">
-    <div class="pj-modal-card wide">
-      <button type="button" class="pj-modal-close" id="pjAdminCloseBtn" aria-label="Close" style="background:rgba(255,255,255,0.14);color:#F3EFE3;border-color:rgba(255,255,255,0.2);">&times;</button>
-      <div class="pj-panel-head">
-        <div class="pj-panel-head-left">
-          <div class="pj-head-avatar" id="pjAdminAvatar">AD</div>
+  <!-- OWNER ADMIN PANEL (FULL-SCREEN BLACK & GOLD, RBAC PROTECTED) -->
+  <div class="pj-modal-backdrop pj-admin-shell" id="pjAdminModal" role="dialog" aria-modal="true" aria-label="Owner Admin Panel">
+    <div class="pja-layout">
+      <!-- Desktop Sidebar -->
+      <aside class="pja-sidebar" aria-label="Admin navigation">
+        <div class="pja-brand">
+          <div class="pja-brand-title">PEREIRA</div>
+          <div class="pja-brand-sub">Owner Panel</div>
+        </div>
+        <nav class="pja-nav">
+          <button type="button" class="pja-nav-btn active" data-pja-tab="clients">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Clients</span>
+          </button>
+          <button type="button" class="pja-nav-btn" data-pja-tab="orders">
+            <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span>Customer Orders</span>
+          </button>
+          <button type="button" class="pja-nav-btn" data-pja-tab="action">
+            <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span>Needs Action</span>
+            <span class="pja-nav-badge hidden" id="pjaSideActionBadge">0</span>
+          </button>
+          <button type="button" class="pja-nav-btn" data-pja-tab="payments">
+            <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            <span>Payments</span>
+          </button>
+          <button type="button" class="pja-nav-btn" data-pja-tab="products">
+            <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            <span>Products</span>
+          </button>
+        </nav>
+        <div class="pja-sidebar-foot">
+          <div class="pja-owner-chip">
+            <div class="pja-owner-avatar" id="pjAdminAvatar">AD</div>
+            <div style="min-width:0;">
+              <div class="pja-owner-name" id="pjAdminName">Owner</div>
+              <div class="pja-owner-email" id="pjAdminEmail"></div>
+            </div>
+          </div>
+          <div class="pja-foot-actions">
+            <button type="button" class="pja-btn sm ghost" id="pjAdminLogoutBtn" style="flex:1;">Sign Out</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="pja-main">
+        <header class="pja-topbar">
           <div>
-            <div style="font-size:16px;font-weight:800;"><span id="pjAdminName">Store Admin</span><span class="pj-role-badge">Admin</span></div>
-            <div style="font-size:12px;color:#C8C2B4;" id="pjAdminEmail">Full Store Control</div>
+            <div class="pja-topbar-title" id="pjaTopbarTitle">Clients</div>
+            <div class="pja-topbar-sub" id="pjaTopbarSub">All store customers — tap any client to view their orders</div>
           </div>
-        </div>
-        <button type="button" class="pj-btn sm ghost" id="pjAdminLogoutBtn" style="color:#F3EFE3;border-color:rgba(255,255,255,0.28);margin-right:36px;">Sign Out</button>
-      </div>
-      <div class="pj-panel-nav">
-        <button type="button" class="pj-nav-tab active" data-admin-tab="overview">Overview</button>
-        <button type="button" class="pj-nav-tab" data-admin-tab="orders">Orders</button>
-        <button type="button" class="pj-nav-tab" data-admin-tab="catalog">Catalog &amp; Drops</button>
-        <button type="button" class="pj-nav-tab" data-admin-tab="users">Users &amp; Roles</button>
-      </div>
-      <div class="pj-panel-body">
-        <!-- OVERVIEW -->
-        <div class="pj-tab-pane active" id="pjAdminPaneOverview">
-          <div class="pj-kpi-grid">
-            <div class="pj-kpi-card"><div class="pj-kpi-label">Total Revenue</div><div class="pj-kpi-val" id="pjKpiRevenue">₹0</div></div>
-            <div class="pj-kpi-card"><div class="pj-kpi-label">Total Orders</div><div class="pj-kpi-val" id="pjKpiOrders">0</div></div>
-            <div class="pj-kpi-card"><div class="pj-kpi-label">Catalog Jerseys</div><div class="pj-kpi-val" id="pjKpiJerseys">0</div></div>
-            <div class="pj-kpi-card"><div class="pj-kpi-label">Registered Users</div><div class="pj-kpi-val" id="pjKpiUsers">0</div></div>
+          <div class="pja-topbar-right">
+            <button type="button" class="pja-btn sm ghost" id="pjaRefreshBtn">Refresh</button>
+            <button type="button" class="pja-btn sm gold" id="pjAdminCloseBtn">Close</button>
           </div>
-          <div style="font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:#57534E;margin-bottom:10px;">Recent Orders</div>
-          <div class="pj-list-stack" id="pjAdminRecentOrders"></div>
-        </div>
+        </header>
 
-        <!-- ORDERS -->
-        <div class="pj-tab-pane" id="pjAdminPaneOrders">
-          <div class="pj-list-stack" id="pjAdminOrdersList"></div>
-        </div>
+        <div class="pja-scroll" id="pjaScroll">
+          <!-- New Order / Needs Action Alert Banner -->
+          <div class="pja-alert-banner hidden" id="pjaAlertBanner">
+            <div class="pja-alert-text">
+              <span class="pja-pulse-dot"></span>
+              <span id="pjaAlertMsg">New orders waiting</span>
+            </div>
+            <button type="button" class="pja-btn sm gold" id="pjaAlertBtn">Review Now</button>
+          </div>
 
-        <!-- CATALOG -->
-        <div class="pj-tab-pane" id="pjAdminPaneCatalog">
-          <div style="background:#FFFFFF;border:1px solid #E5DFD0;border-radius:16px;padding:16px;margin-bottom:16px;">
-            <div style="font-size:14px;font-weight:800;margin-bottom:10px;">+ Publish New Jersey Drop (Saved to Supabase Catalog &amp; Storage)</div>
-            <form id="pjAdminAddJerseyForm">
-              <div class="pj-form-grid">
-                <div class="pj-field"><label>Jersey Title</label><input type="text" class="pj-input" id="pjCatTitle" placeholder="Chelsea 26/27 Home" required /></div>
-                <div class="pj-field"><label>Team Name</label><input type="text" class="pj-input" id="pjCatTeam" placeholder="Chelsea" required /></div>
-                <div class="pj-field">
-                  <label>League / Category</label>
-                  <select class="pj-select" id="pjCatLeague">
-                    <option value="premier-league|Premier League">Premier League</option>
-                    <option value="la-liga|La Liga">La Liga</option>
-                    <option value="serie-a|Serie A">Serie A</option>
-                    <option value="europe|Europe">Europe</option>
-                    <option value="national-teams|National Teams">National Teams</option>
-                    <option value="world-cult|World &amp; Cult">World &amp; Cult</option>
-                    <option value="indian-cricket|Indian Cricket">Indian Cricket</option>
-                  </select>
-                </div>
-                <div class="pj-field"><label>Price (₹ INR)</label><input type="number" class="pj-input" id="pjCatPrice" value="999" min="299" step="50" required /></div>
-                <div class="pj-field"><label>Front Studio Photo (Required)</label><input type="file" class="pj-input" id="pjCatImgFront" accept="image/*" required style="padding:8px;" /></div>
-                <div class="pj-field"><label>Detail / Back Photo (Optional)</label><input type="file" class="pj-input" id="pjCatImgDetail" accept="image/*" style="padding:8px;" /></div>
+          <!-- 1. CLIENTS TABLE (DEFAULT FIRST TAB) -->
+          <section class="pja-pane active" id="pjaPane_clients">
+            <div class="pja-toolbar">
+              <input type="search" class="pja-search" id="pjaClientSearch" placeholder="Search client by name, phone, email, or city..." />
+              <div class="pja-chips">
+                <button type="button" class="pja-chip active" data-pja-client-filter="all">All Clients</button>
+                <button type="button" class="pja-chip" data-pja-client-filter="repeat">Repeat ★</button>
+                <button type="button" class="pja-chip" data-pja-client-filter="ordered">With Orders</button>
               </div>
-              <div class="pj-msg" id="pjCatMsg"></div>
-              <button type="submit" class="pj-btn gold">Publish Jersey Drop to Store</button>
-            </form>
-          </div>
-          <div style="font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:#57534E;margin-bottom:10px;">Admin-Published Drops</div>
-          <div class="pj-list-stack" id="pjAdminCatalogList"></div>
-        </div>
+              <span class="pja-subtext" id="pjaClientsCount" style="margin-left:auto;"></span>
+            </div>
+            <div class="pja-table-wrap" id="pjaClientsTableWrap">
+              <table class="pja-table">
+                <thead>
+                  <tr>
+                    <th>Client</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>City / Address</th>
+                    <th>Orders</th>
+                    <th>Total Spent</th>
+                    <th>Last Order</th>
+                  </tr>
+                </thead>
+                <tbody id="pjaClientsTbody"></tbody>
+              </table>
+            </div>
+            <div class="pja-empty" id="pjaClientsEmpty" style="display:none;"></div>
+          </section>
 
-        <!-- USERS -->
-        <div class="pj-tab-pane" id="pjAdminPaneUsers">
-          <div class="pj-list-stack" id="pjAdminUsersList"></div>
+          <!-- 2. CUSTOMER ORDERS -->
+          <section class="pja-pane" id="pjaPane_orders">
+            <div class="pja-client-filter-bar hidden" id="pjaClientFilterBar">
+              <strong id="pjaClientFilterLabel" style="color:#F4D585;font-size:13.5px;"></strong>
+              <button type="button" class="pja-btn sm ghost" id="pjaClearClientFilter">Show All Orders</button>
+            </div>
+            <div class="pja-toolbar">
+              <input type="search" class="pja-search" id="pjaOrderSearch" placeholder="Search order ID, client, phone, jersey, or print..." />
+              <div class="pja-chips">
+                <button type="button" class="pja-chip active" data-pja-order-filter="all">All</button>
+                <button type="button" class="pja-chip" data-pja-order-filter="needs-action">Needs Action</button>
+                <button type="button" class="pja-chip" data-pja-order-filter="Paid">Paid</button>
+                <button type="button" class="pja-chip" data-pja-order-filter="Confirmed">Confirmed</button>
+                <button type="button" class="pja-chip" data-pja-order-filter="Shipped">Shipped</button>
+                <button type="button" class="pja-chip" data-pja-order-filter="Delivered">Delivered</button>
+              </div>
+            </div>
+            <div class="pja-orders-stack" id="pjaOrdersList"></div>
+          </section>
+
+          <!-- 3. NEEDS ACTION + TODAY'S PACKING LIST -->
+          <section class="pja-pane" id="pjaPane_action">
+            <div class="pja-section-head" style="margin-top:0;">
+              <div class="pja-section-title">Needs Action (Confirm / Ship)</div>
+            </div>
+            <div class="pja-orders-stack" id="pjaActionQueue"></div>
+
+            <div class="pja-section-head">
+              <div class="pja-section-title">Today&#39;s Packing List</div>
+              <button type="button" class="pja-btn sm gold" id="pjaCopyPackingBtn">Copy Packing List</button>
+            </div>
+            <div id="pjaPackingList"></div>
+          </section>
+
+          <!-- 4. PAYMENTS -->
+          <section class="pja-pane" id="pjaPane_payments">
+            <div class="pja-kpi-row">
+              <div class="pja-kpi">
+                <div class="pja-kpi-label">Today&#39;s Collection</div>
+                <div class="pja-kpi-val green" id="pjaPayToday">₹0</div>
+              </div>
+              <div class="pja-kpi">
+                <div class="pja-kpi-label">Pending Amount</div>
+                <div class="pja-kpi-val amber" id="pjaPayPending">₹0</div>
+              </div>
+              <div class="pja-kpi">
+                <div class="pja-kpi-label">Total Collected</div>
+                <div class="pja-kpi-val gold" id="pjaPayTotal">₹0</div>
+              </div>
+            </div>
+            <div class="pja-toolbar">
+              <input type="search" class="pja-search" id="pjaPaymentSearch" placeholder="Search payer, phone, order ID, or method..." />
+              <div class="pja-chips">
+                <button type="button" class="pja-chip active" data-pja-pay-filter="all">All</button>
+                <button type="button" class="pja-chip" data-pja-pay-filter="Paid">Paid</button>
+                <button type="button" class="pja-chip" data-pja-pay-filter="Pending">Pending</button>
+                <button type="button" class="pja-chip" data-pja-pay-filter="Failed">Failed</button>
+              </div>
+            </div>
+            <div class="pja-table-wrap" id="pjaPaymentsTableWrap">
+              <table class="pja-table">
+                <thead>
+                  <tr>
+                    <th>Customer</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                    <th>Method</th>
+                    <th>Payment Status</th>
+                    <th>Order</th>
+                  </tr>
+                </thead>
+                <tbody id="pjaPaymentsTbody"></tbody>
+              </table>
+            </div>
+            <div class="pja-empty" id="pjaPaymentsEmpty" style="display:none;"></div>
+          </section>
+
+          <!-- 5. PRODUCTS (MINIMAL 1-MIN ADD + STOCK BY SIZE) -->
+          <section class="pja-pane" id="pjaPane_products">
+            <div class="pja-card-box">
+              <div class="pja-section-title" style="margin-bottom:12px;">+ Add Jersey (1-Min)</div>
+              <form id="pjAdminAddJerseyForm">
+                <div class="pja-form-grid">
+                  <div class="pja-field">
+                    <label for="pjCatTitle">Jersey Title</label>
+                    <input type="text" class="pja-input" id="pjCatTitle" placeholder="Real Madrid 26/27 Third" required />
+                  </div>
+                  <div class="pja-field">
+                    <label for="pjCatTeam">Team Name</label>
+                    <input type="text" class="pja-input" id="pjCatTeam" placeholder="Real Madrid" required />
+                  </div>
+                  <div class="pja-field">
+                    <label for="pjCatLeague">League</label>
+                    <select class="pja-select" id="pjCatLeague">
+                      <option value="la-liga|La Liga">La Liga</option>
+                      <option value="premier-league|Premier League">Premier League</option>
+                      <option value="serie-a|Serie A">Serie A</option>
+                      <option value="europe|Europe">Europe</option>
+                      <option value="national-teams|National Teams">National Teams</option>
+                      <option value="world-cult|World &amp; Cult">World &amp; Cult</option>
+                      <option value="indian-cricket|Indian Cricket">Indian Cricket</option>
+                    </select>
+                  </div>
+                  <div class="pja-field">
+                    <label for="pjCatPrice">Fan Price (₹ INR)</label>
+                    <input type="number" class="pja-input" id="pjCatPrice" value="999" min="299" step="50" required />
+                  </div>
+                  <div class="pja-field">
+                    <label for="pjCatImgFront">Front Photo (Required)</label>
+                    <input type="file" class="pja-input" id="pjCatImgFront" accept="image/*" required style="padding:8px;" />
+                  </div>
+                  <div class="pja-field">
+                    <label for="pjCatImgDetail">Back Photo (Optional)</label>
+                    <input type="file" class="pja-input" id="pjCatImgDetail" accept="image/*" style="padding:8px;" />
+                  </div>
+                </div>
+                <div class="pja-field" style="margin-top:12px;">
+                  <label>Stock by Size (Red warning when ≤ 2)</label>
+                  <div class="pja-stock-inputs">
+                    <div class="pja-stock-cell"><span>S</span><input type="number" id="pjStock_S" value="5" min="0" /></div>
+                    <div class="pja-stock-cell"><span>M</span><input type="number" id="pjStock_M" value="8" min="0" /></div>
+                    <div class="pja-stock-cell"><span>L</span><input type="number" id="pjStock_L" value="8" min="0" /></div>
+                    <div class="pja-stock-cell"><span>XL</span><input type="number" id="pjStock_XL" value="5" min="0" /></div>
+                    <div class="pja-stock-cell"><span>XXL</span><input type="number" id="pjStock_XXL" value="3" min="0" /></div>
+                  </div>
+                </div>
+                <div id="pjCatMsg" style="font-size:13px;font-weight:700;margin:10px 0;"></div>
+                <button type="submit" class="pja-btn gold">+ Add Jersey</button>
+              </form>
+            </div>
+            <div class="pja-section-head">
+              <div class="pja-section-title">Stock by Size</div>
+            </div>
+            <div class="pja-orders-stack" id="pjaProductsList"></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Mobile Bottom Tab Bar -->
+      <nav class="pja-bottom-nav" aria-label="Mobile admin navigation">
+        <button type="button" class="pja-bnav-btn active" data-pja-tab="clients">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          <span>Clients</span>
+        </button>
+        <button type="button" class="pja-bnav-btn" data-pja-tab="orders">
+          <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+          <span>Orders</span>
+        </button>
+        <button type="button" class="pja-bnav-btn" data-pja-tab="action">
+          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span>Action</span>
+          <span class="pja-bnav-badge hidden" id="pjaMobActionBadge">0</span>
+        </button>
+        <button type="button" class="pja-bnav-btn" data-pja-tab="payments">
+          <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          <span>Payments</span>
+        </button>
+        <button type="button" class="pja-bnav-btn" data-pja-tab="products">
+          <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <span>Stock</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Ship Order Sheet (Courier & Tracking) -->
+    <div class="pja-sheet-backdrop" id="pjaShipSheet">
+      <form class="pja-sheet" id="pjaShipForm">
+        <div class="pja-sheet-title" id="pjaShipTitle">Mark Order Shipped</div>
+        <div class="pja-chips" id="pjaCourierPresets"></div>
+        <div class="pja-field">
+          <label for="pjaShipCourier">Courier Name (Optional)</label>
+          <input type="text" class="pja-input" id="pjaShipCourier" placeholder="e.g. BlueDart, Delhivery, DTDC" />
+        </div>
+        <div class="pja-field">
+          <label for="pjaShipTracking">Tracking Number (Optional)</label>
+          <input type="text" class="pja-input" id="pjaShipTracking" placeholder="e.g. BD78451209IN" />
+        </div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;">
+          <button type="button" class="pja-btn ghost" id="pjaShipCancelBtn">Cancel</button>
+          <button type="submit" class="pja-btn gold">Confirm Shipped</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Ready-to-Send Customer Shipping Message Sheet -->
+    <div class="pja-sheet-backdrop" id="pjaNotifySheet">
+      <div class="pja-sheet">
+        <div class="pja-sheet-title">Status Updated · Send to Customer</div>
+        <div class="pja-subtext">Customer view is now auto-updated to Shipped. Send them the ready message below:</div>
+        <div class="pja-msg-preview" id="pjaNotifyPreview"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a href="#" target="_blank" rel="noopener" class="pja-btn whatsapp" id="pjaNotifyWaBtn" style="flex:1;">Send on WhatsApp</a>
+          <a href="#" class="pja-btn gold" id="pjaNotifyMailBtn" style="flex:1;">Send Email</a>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="pja-btn sm ghost" id="pjaNotifyCopyBtn">Copy Text</button>
+          <button type="button" class="pja-btn sm ghost" id="pjaNotifyCloseBtn">Done</button>
         </div>
       </div>
     </div>
@@ -1046,7 +1270,7 @@
     // Lazy-load non-critical storefront services after first 3D frame path
     window.addEventListener('load', function () {
       var load = function () {
-        var seq = ['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', 'js/checkout.js', 'js/auth.js'];
+        var seq = ['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', 'js/checkout.js', 'js/auth.js', 'js/admin.js'];
         (function next(i) {
           if (i >= seq.length) return;
           var sc = document.createElement('script');

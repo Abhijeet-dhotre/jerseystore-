@@ -307,7 +307,6 @@
     if (!sb) { setMsg('pjLoginMsg', 'Login service could not load. Please refresh.'); return; }
     const email = (document.getElementById('pjLoginEmail')?.value || '').trim().toLowerCase();
     const pw = document.getElementById('pjLoginPassword')?.value || '';
-    if (!email || !pw) { setMsg('pjLoginMsg', 'Please enter your email and password.'); return; }
     const btn = document.getElementById('pjLoginSubmit');
     if (btn) { btn.disabled = true; btn.textContent = 'Signing in...'; }
     try {
@@ -481,10 +480,17 @@
     return {
       dbId: row.id,
       id: row.order_ref,
+      userId: row.user_id || null,
       customerName: row.customer_name,
+      customerEmail: row.customer_email || '',
       phone: row.phone,
+      city: row.city || '',
       destination: [row.address, row.city, row.state, row.pincode, row.country].filter(Boolean).join(', '),
       paymentMethod: row.payment_method,
+      paymentStatus: row.payment_status || '',
+      courierName: row.courier_name || '',
+      trackingNumber: row.tracking_number || '',
+      shippedAt: row.shipped_at || null,
       subtotal: Number(row.subtotal || 0),
       discount: Number(row.discount || 0),
       shipping: Number(row.shipping || 0),
@@ -531,6 +537,7 @@
           <div style="font-size:14px;font-weight:800;color:#141414;">${esc(o.id)} <span class="pj-status-pill pj-status-${esc(o.status.replace(/\s+/g, '-'))}">${esc(o.status)}</span></div>
           <div style="font-size:12.5px;color:#57534E;margin-top:4px;">${o.items.map(formatItemLine).join(' | ')}</div>
           <div style="font-size:11.5px;color:#78716C;margin-top:3px;">${new Date(o.createdAt).toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' })} · ${esc(o.paymentMethod || 'Razorpay')}</div>
+          ${(o.courierName || o.trackingNumber) ? `<div style="font-size:12px;font-weight:700;color:#9A7324;margin-top:4px;">Shipped via ${esc(o.courierName || 'Courier')}${o.trackingNumber ? ' · Tracking: ' + esc(o.trackingNumber) : ''}</div>` : ''}
         </div>
         <div style="font-size:15px;font-weight:800;color:#141414;">₹${Number(o.total || 0).toLocaleString('en-IN')}</div>
       </div>
@@ -625,184 +632,19 @@
     return data.publicUrl;
   }
 
-  document.querySelectorAll('[data-admin-tab]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (!requireRole('admin')) { closeAllAuthModals(); return; }
-      const t = btn.dataset.adminTab;
-      document.querySelectorAll('[data-admin-tab]').forEach(b => b.classList.toggle('active', b === btn));
-      ['overview', 'orders', 'catalog', 'users'].forEach(key => {
-        const pane = document.getElementById('pjAdminPane' + key.charAt(0).toUpperCase() + key.slice(1));
-        pane?.classList.toggle('active', key === t);
-      });
-    });
-  });
-
   async function renderAdminDashboard() {
     if (!requireRole('admin') || !sb) { closeAllAuthModals(); return; }
-    const s = getSession();
-    const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-    setTxt('pjAdminAvatar', getInitials(s.name));
-    setTxt('pjAdminName', s.name);
-    setTxt('pjAdminEmail', s.email + ' · Full Store Control');
-
-    const [ordersRes, profilesRes, dropsRows] = await Promise.all([
-      sb.from('orders').select('*').order('created_at', { ascending: false }),
-      sb.from('profiles').select('*').order('created_at', { ascending: false }),
-      fetchSupabaseDrops()
-    ]);
-    if (ordersRes.error || profilesRes.error) {
-      showToast(friendlyError(ordersRes.error || profilesRes.error, 'Could not load admin data.'));
-      return;
-    }
-    const orders = (ordersRes.data || []).map(mapOrder);
-    const users = profilesRes.data || [];
-    const builtInCount = (window.__PJ_BUILTIN_NEW_ARRIVALS || []).length;
-    const rev = orders
-      .filter(o => o.status === 'Paid' || o.status === 'Confirmed' || o.status === 'Shipped' || o.status === 'Delivered')
-      .reduce((acc, o) => acc + Number(o.total || 0), 0);
-
-    setTxt('pjKpiRevenue', '₹' + rev.toLocaleString('en-IN'));
-    setTxt('pjKpiOrders', String(orders.length));
-    setTxt('pjKpiJerseys', String(builtInCount + dropsRows.length));
-    setTxt('pjKpiUsers', String(users.length));
-
-    const recentEl = document.getElementById('pjAdminRecentOrders');
-    if (recentEl) {
-      recentEl.innerHTML = orders.length ? orders.slice(0, 4).map(o => `
-        <div class="pj-row-card">
-          <div>
-            <div style="font-size:13.5px;font-weight:800;">${esc(o.id)} · ${esc(o.customerName)} <span class="pj-status-pill pj-status-${esc(o.status.replace(/\s+/g, '-'))}">${esc(o.status)}</span></div>
-            <div style="font-size:12px;color:#57534E;margin-top:2px;">${o.items.map(formatItemLine).join(' | ')}</div>
-          </div>
-          <div style="font-size:14px;font-weight:800;">₹${Number(o.total || 0).toLocaleString('en-IN')}</div>
-        </div>
-      `).join('') : '<div class="pj-empty-note">No orders placed yet.</div>';
-    }
-
-    const ordersEl = document.getElementById('pjAdminOrdersList');
-    if (ordersEl) {
-      const statuses = ['Awaiting payment', 'Paid', 'Confirmed', 'Shipped', 'Delivered', 'Cancelled'];
-      ordersEl.innerHTML = orders.length ? orders.map(o => `
-        <div class="pj-row-card">
-          <div style="flex:1;min-width:220px;">
-            <div style="font-size:14px;font-weight:800;">${esc(o.id)} · ${esc(o.customerName)}</div>
-            <div style="font-size:12px;color:#57534E;margin-top:3px;">${o.items.map(formatItemLine).join(' | ')}</div>
-            <div style="font-size:11.5px;color:#78716C;margin-top:3px;">${esc(o.destination)} · ${esc(o.phone)} · ${esc(o.paymentMethod || 'Razorpay')} · <strong>₹${Number(o.total || 0).toLocaleString('en-IN')}</strong></div>
-          </div>
-          <select class="pj-select" data-order-status-id="${esc(o.dbId)}" data-order-ref="${esc(o.id)}" style="width:auto;min-width:155px;padding:7px 10px;font-size:12.5px;font-weight:700;">
-            ${statuses.map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
-          </select>
-        </div>
-      `).join('') : '<div class="pj-empty-note">No client orders yet.</div>';
-
-      ordersEl.querySelectorAll('[data-order-status-id]').forEach(sel => {
-        sel.addEventListener('change', async () => {
-          if (!requireRole('admin')) return;
-          const { error } = await sb.from('orders').update({ status: sel.value }).eq('id', sel.dataset.orderStatusId);
-          if (error) {
-            showToast(friendlyError(error, 'Could not update order.'));
-            renderAdminDashboard();
-            return;
-          }
-          showToast(`Order ${sel.dataset.orderRef} marked ${sel.value}`);
-          renderAdminDashboard();
-        });
-      });
-    }
-
-    const catEl = document.getElementById('pjAdminCatalogList');
-    if (catEl) {
-      catEl.innerHTML = dropsRows.length ? dropsRows.map(d => `
-        <div class="pj-row-card">
-          <div style="display:flex;align-items:center;gap:12px;">
-            <img src="${esc(d.img_front_url)}" alt="${esc(d.title)}" loading="lazy" style="width:48px;height:60px;object-fit:cover;border-radius:8px;border:1px solid #E5DFD0;" />
-            <div>
-              <div style="font-size:14px;font-weight:800;">${esc(d.title)}</div>
-              <div style="font-size:12px;color:#57534E;">${esc(d.rack_name)} · Fan ₹${Number(d.fan_price || 999).toLocaleString('en-IN')} / Player ₹${Number(d.player_price || 1499).toLocaleString('en-IN')}</div>
-            </div>
-          </div>
-          <button type="button" class="pj-btn sm danger" data-del-product-id="${esc(d.id)}" data-del-product-title="${esc(d.title)}">Remove</button>
-        </div>
-      `).join('') : '<div class="pj-empty-note">No admin-published drops in Supabase products table yet.</div>';
-
-      catEl.querySelectorAll('[data-del-product-id]').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          if (!requireRole('admin')) return;
-          const { error } = await sb.from('products').delete().eq('id', btn.dataset.delProductId);
-          if (error) {
-            showToast(friendlyError(error, 'Could not delete product.'));
-            return;
-          }
-          await refreshStorefrontDrops();
-          showToast(`Removed ${btn.dataset.delProductTitle}`);
-          renderAdminDashboard();
-        });
-      });
-    }
-
-    const usersEl = document.getElementById('pjAdminUsersList');
-    if (usersEl) {
-      usersEl.innerHTML = users.length ? users.map(u => {
-        const isSelf = u.id === s.userId;
-        const place = [u.city, u.state, u.country].filter(Boolean).join(', ');
-        return `
-          <div class="pj-row-card">
-            <div>
-              <div style="font-size:14px;font-weight:800;">${esc(u.full_name || 'Customer')} <span class="pj-role-badge ${isSelf ? '' : 'client'}">${isSelf ? 'admin' : 'client'}</span>${isSelf ? ' <span style="font-size:11px;color:#78716C;">(You)</span>' : ''}</div>
-              <div style="font-size:12px;color:#57534E;margin-top:2px;">${esc(u.phone || 'No phone saved')}${place ? ' · ' + esc(place) : ''}</div>
-              <div style="font-size:11.5px;color:#78716C;margin-top:2px;">${esc(u.address || '')}${u.pincode ? ' · ' + esc(u.pincode) : ''}</div>
-            </div>
-          </div>
-        `;
-      }).join('') + '<div class="pj-empty-note">Admin access is managed exclusively via Supabase SQL Editor (admin_users table is read-only from client).</div>'
-      : '<div class="pj-empty-note">No registered users yet.</div>';
+    if (window.PereiraAdmin && typeof window.PereiraAdmin.render === 'function') {
+      await window.PereiraAdmin.render();
+    } else {
+      // If admin.js is still finishing lazy-load, retry shortly
+      setTimeout(() => {
+        if (window.PereiraAdmin && typeof window.PereiraAdmin.render === 'function') {
+          window.PereiraAdmin.render();
+        }
+      }, 250);
     }
   }
-
-  document.getElementById('pjAdminAddJerseyForm')?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!requireRole('admin') || !sb) return;
-    const title = (document.getElementById('pjCatTitle')?.value || '').trim();
-    const team = (document.getElementById('pjCatTeam')?.value || '').trim();
-    const leagueVal = (document.getElementById('pjCatLeague')?.value || 'premier-league|Premier League').split('|');
-    const fanPrice = Number(document.getElementById('pjCatPrice')?.value || 999);
-    const frontFile = document.getElementById('pjCatImgFront')?.files?.[0];
-    const detailFile = document.getElementById('pjCatImgDetail')?.files?.[0];
-    if (!title || !team || !frontFile) {
-      setMsg('pjCatMsg', 'Please provide title, team name, and a front photo.');
-      return;
-    }
-    const submitBtn = e.target.querySelector('button[type="submit"]');
-    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Uploading to Supabase...'; }
-    try {
-      const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-      const imgFrontUrl = await uploadProductImage(frontFile, `${slug}-front`);
-      const imgBackUrl = detailFile ? await uploadProductImage(detailFile, `${slug}-back`) : imgFrontUrl;
-      const { error } = await sb.from('products').insert({
-        sku: slug,
-        title,
-        team,
-        rack_id: leagueVal[0],
-        rack_name: leagueVal[1],
-        kit_label: 'New Drop',
-        fan_price: fanPrice,
-        player_price: Math.max(fanPrice + 500, 1499),
-        img_front_url: imgFrontUrl,
-        img_back_url: imgBackUrl,
-        active: true
-      });
-      if (error) throw error;
-      await refreshStorefrontDrops();
-      e.target.reset();
-      setMsg('pjCatMsg', `✓ Published "${title}" to Supabase! Live for all visitors now.`, true);
-      showToast(`Published ${title}`);
-      renderAdminDashboard();
-    } catch (err) {
-      setMsg('pjCatMsg', friendlyError(err, 'Could not upload jersey. Verify Supabase products table & product-images bucket.'));
-    } finally {
-      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Publish Jersey Drop to Store'; }
-    }
-  });
 
   async function loadAnnouncement() {
     if (!sb) return;
@@ -822,7 +664,17 @@
     requireRole,
     openLogin,
     openAccount: openRoleDestination,
-    saveProfileAddress
+    saveProfileAddress,
+    _adminBridge: {
+      uploadProductImage,
+      fetchSupabaseDrops,
+      refreshStorefrontDrops,
+      closeAllAuthModals,
+      signOut,
+      mapOrder,
+      showToast,
+      friendlyError
+    }
   };
 
   (async function boot() {
