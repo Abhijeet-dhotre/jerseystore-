@@ -33,7 +33,7 @@
   <link rel="preload" as="image" href="images/rail__real-madrid-26-27-away__front.webp" />
   <link rel="preload" as="image" href="images/rail__barcelona__front.webp" />
 <link rel="preload" as="script" fetchpriority="high" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" />
-  <link rel="stylesheet" href="css/style.css?v=20270102d" />
+  <link rel="stylesheet" href="css/style.css?v=20270102e" />
   <link rel="stylesheet" href="css/admin.css" />
 </head>
 <body>
@@ -1268,7 +1268,7 @@
 
   <!-- External SDKs (deferred so UI never blocks) -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script defer src="js/app.js?v=20270102d"></script>
+  <script defer src="js/app.js?v=20270102e"></script>
   <script defer src="js/rail3d.js"></script>
   <script>
     // Lazy-load non-critical storefront services after first 3D frame path
@@ -1928,6 +1928,22 @@
     el.addEventListener('change',function(){setTimeout(applyFilter,0);});
   });
   window.__pjApplyExistingFilter=applyFilter;
+})();
+</script>
+
+<script>
+(function(){
+  // keep Existing list = static jerseys only; prune dynamic/test rows
+  setInterval(function(){
+    var box=document.getElementById('pjaExistingList');if(!box)return;
+    var names={};
+    document.querySelectorAll('#spGrid .sp-card:not([data-product-id]),#intlGrid .sp-card:not([data-product-id])').forEach(function(c){names[c.dataset.name]=1;});
+    Array.from(box.children).forEach(function(row){
+      var t=(row.textContent||'').toUpperCase();var known=false;
+      Object.keys(names).forEach(function(n){if(t.indexOf(n)>-1)known=true;});
+      if(!known)row.remove();
+    });
+  },1500);
 })();
 </script>
 </body>
