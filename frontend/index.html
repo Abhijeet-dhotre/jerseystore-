@@ -33,7 +33,7 @@
   <link rel="preload" as="image" href="images/rail__real-madrid-26-27-away__front.webp" />
   <link rel="preload" as="image" href="images/rail__barcelona__front.webp" />
 <link rel="preload" as="script" fetchpriority="high" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" />
-  <link rel="stylesheet" href="css/style.css?v=20270102f" />
+  <link rel="stylesheet" href="css/style.css?v=20270102g" />
   <link rel="stylesheet" href="css/admin.css" />
 </head>
 <body>
@@ -1268,7 +1268,7 @@
 
   <!-- External SDKs (deferred so UI never blocks) -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script defer src="js/app.js?v=20270102f"></script>
+  <script defer src="js/app.js?v=20270102g"></script>
   <script defer src="js/rail3d.js"></script>
   <script>
     // Lazy-load non-critical storefront services after first 3D frame path
@@ -1974,6 +1974,21 @@
     });
   }
   setInterval(sync,5000);
+})();
+</script>
+
+<script>
+(function(){
+  // auto-refresh admin data (orders/clients/payments/products) realtime
+  function refreshAdmin(){
+    var modal=document.getElementById('pjAdminModal');
+    var btn=document.getElementById('pjaRefreshBtn');
+    if(modal&&btn&&(modal.classList.contains('open')||modal.style.display==='flex'||modal.offsetParent!==null)){
+      btn.click();
+    }
+  }
+  setInterval(refreshAdmin,8000);
+  setTimeout(refreshAdmin,1500);
 })();
 </script>
 </body>
