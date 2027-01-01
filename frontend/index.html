@@ -33,7 +33,7 @@
   <link rel="preload" as="image" href="images/rail__real-madrid-26-27-away__front.webp" />
   <link rel="preload" as="image" href="images/rail__barcelona__front.webp" />
 <link rel="preload" as="script" fetchpriority="high" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" />
-  <link rel="stylesheet" href="css/style.css?v=20270103e" />
+  <link rel="stylesheet" href="css/style.css?v=20270103f" />
   <link rel="stylesheet" href="css/admin.css" />
 </head>
 <body>
@@ -1268,7 +1268,7 @@
 
   <!-- External SDKs (deferred so UI never blocks) -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script defer src="js/app.js?v=20270103e"></script>
+  <script defer src="js/app.js?v=20270103f"></script>
   <script defer src="js/rail3d.js"></script>
   <script>
     // Lazy-load non-critical storefront services after first 3D frame path
@@ -2477,6 +2477,11 @@ document.addEventListener('click',function(e){
 #pjAuthModal .pj-auth-divider::before,#pjAuthModal .pj-auth-divider::after{content:''!important;flex:1!important;height:1px!important;background:#e3e3e3!important}
 #pjAuthModal button.pj-google-btn,#pjAuthModal .pj-google-btn{margin:4px 0 0!important;padding:13px 16px!important;border-radius:12px!important}
 #pjAuthModal form{display:flex;flex-direction:column}
+</style>
+
+<style>
+#pjAuthModal form{padding-bottom:6px!important}
+#pjAuthModal form button[type="submit"],#pjAuthModal .pj-submit{margin-top:18px!important;margin-bottom:8px!important}
 </style>
 </body>
 
