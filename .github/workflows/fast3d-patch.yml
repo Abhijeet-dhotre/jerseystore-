@@ -1,0 +1,44 @@
+name: fast3d-patch
+on:
+  push:
+    branches: [main]
+    paths: ["pereira-jerseys-fast3d-patch.zip"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and unzip patch
+        run: |
+          set -eux
+          test -f pereira-jerseys-fast3d-patch.zip
+          count=$(zipinfo -1 pereira-jerseys-fast3d-patch.zip | grep -v '/$' | wc -l | tr -d ' ')
+          echo "patch files: $count"
+          test "$count" = "77"
+          zipinfo -1 pereira-jerseys-fast3d-patch.zip | sort
+          unzip -o pereira-jerseys-fast3d-patch.zip -d .
+          test -f frontend/index.html
+          test -f frontend/_headers
+          test -f frontend/css/style.min.css
+          ls frontend/js/*.min.js
+          webp=$(find frontend/images -maxdepth 1 -name 'rail__*.webp' | wc -l | tr -d ' ')
+          echo "webp: $webp"
+          test "$webp" = "70"
+          test -f frontend/js/app.js
+          test -f CNAME
+          test -d worker
+          test -d supabase
+      - name: Commit patch and remove temp files
+        run: |
+          set -eux
+          rm pereira-jerseys-fast3d-patch.zip
+          rm .github/workflows/fast3d-patch.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Speed: fast3D patch - glide-in, minified, WebP, deferred PMREM"
+          git push
