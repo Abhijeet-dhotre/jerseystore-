@@ -33,7 +33,7 @@
   <link rel="preload" as="image" href="images/rail__real-madrid-26-27-away__front.webp" />
   <link rel="preload" as="image" href="images/rail__barcelona__front.webp" />
 <link rel="preload" as="script" fetchpriority="high" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" />
-  <link rel="stylesheet" href="css/style.css?v=20270102p" />
+  <link rel="stylesheet" href="css/style.css?v=20270102q" />
   <link rel="stylesheet" href="css/admin.css" />
 </head>
 <body>
@@ -1268,7 +1268,7 @@
 
   <!-- External SDKs (deferred so UI never blocks) -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script defer src="js/app.js?v=20270102p"></script>
+  <script defer src="js/app.js?v=20270102q"></script>
   <script defer src="js/rail3d.js"></script>
   <script>
     // Lazy-load non-critical storefront services after first 3D frame path
@@ -2167,6 +2167,33 @@ document.addEventListener('click',function(e){
       return previews.reduce(function(p,f,i){return p.then(function(){return auth.uploadProductImage(f,'edit-preview-'+Date.now()+'-'+i).then(function(u){update.preview_images.push(u);});});},Promise.resolve());
     });
     chain.then(save).catch(function(err){alert('Upload failed: '+(err.message||err));});
+  },true);
+})();
+</script>
+
+<script>
+(function(){
+  // edit fixes: derive existing name from row text, front photo optional in edit
+  document.addEventListener('click',function(e){
+    var box=document.getElementById('pjaExistingList');
+    if(box&&box.contains(e.target)){
+      var btn=e.target.closest('button');
+      if(btn&&btn.textContent.trim()==='Edit'){
+        var row=btn.closest('#pjaExistingList > *');
+        if(row&&!row.dataset.title){
+          var t=(row.textContent||'').toUpperCase();
+          document.querySelectorAll('#spGrid .sp-card,#intlGrid .sp-card').forEach(function(c){
+            if(t.indexOf(c.dataset.name)>-1)row.dataset.title=c.dataset.name;
+          });
+        }
+      }
+    }
+    if(e.target.closest&&e.target.closest('button')&&e.target.closest('button').textContent.trim()==='Edit'){
+      setTimeout(function(){
+        var front=document.getElementById('pjCatImgFront');
+        if(front)front.removeAttribute('required');
+      },300);
+    }
   },true);
 })();
 </script>
