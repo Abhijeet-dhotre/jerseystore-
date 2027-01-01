@@ -1,12 +1,9 @@
 // =========================================================================
-// PEREIRA JERSEYS — OWNER ADMIN PANEL
+// PEREIRA JERSEYS — OWNER ADMIN PANEL (iOS DESIGN, UNLIMITED STOCK)
 // Business-only operations: Clients, Customer Orders (with photos & shipping),
-// Needs Action & Today's Packing List, Payments, Minimal Products & Size Stock.
+// Needs Action & Today's Packing List, Payments, Minimal Products (Show/Hide).
 // =========================================================================
 (function initPereiraAdmin() {
-  const SIZES = ['S', 'M', 'L', 'XL', 'XXL'];
-  const DEFAULT_STOCK = { S: 5, M: 8, L: 8, XL: 5, XXL: 3 };
-  const LOW_STOCK_LIMIT = 2;
   const FLOW_STEPS = ['Paid', 'Confirmed', 'Shipped', 'Delivered'];
   const COURIER_PRESETS = ['Delhivery', 'BlueDart', 'DTDC', 'Shiprocket', 'India Post'];
 
@@ -115,7 +112,6 @@
       }
     }
 
-    // Check Supabase published drops
     const needle = String(item.team || '').toLowerCase().trim();
     if (needle && state.products.length) {
       const match = state.products.find(p =>
@@ -154,7 +150,6 @@
   function buildClientsList(profiles, orders) {
     const map = new Map();
 
-    // Seed from registered profiles first
     (profiles || []).forEach(p => {
       const k = clientKeyFor(p.id, p.phone, p.email, p.full_name);
       const addr = [p.address, p.city, p.state, p.pincode].filter(Boolean).join(', ');
@@ -173,13 +168,11 @@
       });
     });
 
-    // Merge all orders into matching client (or create client row if profile absent)
     (orders || []).forEach(o => {
       let k = null;
       if (o.userId && map.has('u:' + o.userId)) {
         k = 'u:' + o.userId;
       } else {
-        // Match by phone or email if already in map
         const pNorm = cleanPhoneForWA(o.phone);
         const eNorm = String(o.customerEmail || '').toLowerCase().trim();
         for (const [mk, c] of map.entries()) {
@@ -224,7 +217,6 @@
       }
     });
 
-    // Tag repeat customer count on each order
     for (const c of map.values()) {
       c.orders.forEach(o => { o._clientOrderCount = c.totalOrders; });
     }
@@ -281,11 +273,11 @@
 
   // ---------- RENDERERS ----------
   const TAB_META = {
-    clients: { title: 'Clients', sub: 'All store customers — tap any client to view their orders' },
-    orders: { title: 'Customer Orders', sub: 'Jersey photos, custom prints, patches & one-tap shipping' },
-    action: { title: 'Needs Action & Packing', sub: 'Pending confirmations, dispatches & today’s packing list' },
+    clients: { title: 'Clients', sub: 'Tap any client to view their orders' },
+    orders: { title: 'Orders', sub: 'Jersey photos, custom prints, patches & shipping' },
+    action: { title: 'Needs Action', sub: 'Pending confirmations & today’s packing list' },
     payments: { title: 'Payments', sub: 'Collections, pending amounts & payment methods' },
-    products: { title: 'Products & Stock', sub: 'Add a jersey in 1 minute & track low stock by size' }
+    products: { title: 'Products', sub: 'Add jerseys, show/hide, or remove drops' }
   };
 
   function setTab(tabName) {
@@ -332,9 +324,9 @@
         const confCount = state.orders.filter(o => o.status === 'Confirmed').length;
         const parts = [];
         if (newToday.length) parts.push(`${newToday.length} new today`);
-        if (paidCount) parts.push(`${paidCount} awaiting confirmation`);
-        if (confCount) parts.push(`${confCount} ready to ship`);
-        msg.textContent = `Action Needed: ${parts.join(' · ')}`;
+        if (paidCount) parts.push(`${paidCount} to confirm`);
+        if (confCount) parts.push(`${confCount} to ship`);
+        msg.textContent = parts.join(' · ');
       } else {
         banner.classList.add('hidden');
       }
@@ -362,7 +354,7 @@
       if (tableWrap) tableWrap.style.display = 'none';
       if (emptyEl) {
         emptyEl.style.display = 'block';
-        emptyEl.innerHTML = `<div class="pja-empty-title">${q ? 'No matching clients' : 'No clients yet'}</div><div class="pja-empty-sub">${q ? 'Try a different name, phone, email, or city.' : 'Clients will appear here automatically as soon as they sign up or place an order.'}</div>`;
+        emptyEl.innerHTML = `<div class="pja-empty-title">${q ? 'No Matching Clients' : 'No Clients Yet'}</div><div class="pja-empty-sub">${q ? 'Try another name, phone, email, or city.' : 'Clients appear here automatically after sign-up or checkout.'}</div>`;
       }
       return;
     }
@@ -372,23 +364,28 @@
 
     tbody.innerHTML = list.map(c => {
       const repeatBadge = c.totalOrders >= 2
-        ? `<span class="pja-repeat-badge">★ Repeat · ${c.totalOrders}x</span>`
+        ? `<span class="pja-repeat-badge">Repeat · ${c.totalOrders}×</span>`
         : '';
       const wa = waUrlFor(c.phone, `Hi ${c.name}, reaching out from Pereira Jerseys!`);
       return `
         <tr class="pja-clickable" data-open-client="${esc(c.key)}" data-client-label="${esc(c.name)}">
           <td data-label="Client">
-            <div class="pja-client-name">${esc(c.name)} ${repeatBadge}</div>
-            <div class="pja-subtext">${esc(c.email || 'No email')}</div>
+            <div>
+              <div class="pja-client-name">${esc(c.name)} ${repeatBadge}</div>
+              <div class="pja-subtext">${esc(c.email || 'No email')}</div>
+            </div>
+            <span class="pja-chevron" aria-hidden="true">›</span>
           </td>
           <td data-label="Phone">
-            <span>${esc(c.phone || '—')}</span>
-            ${wa ? `<a href="${esc(wa)}" target="_blank" rel="noopener" class="pja-btn sm whatsapp" data-stop-row style="margin-left:6px;">WA</a>` : ''}
+            <span class="pja-phone-cell">
+              <span>${esc(c.phone || '—')}</span>
+              ${wa ? `<a href="${esc(wa)}" target="_blank" rel="noopener" class="pja-btn sm whatsapp" data-stop-row>WhatsApp</a>` : ''}
+            </span>
           </td>
           <td data-label="Email">${esc(c.email || '—')}</td>
-          <td data-label="City / Address"><span style="max-width:220px;display:inline-block;">${esc(c.address || c.city || '—')}</span></td>
+          <td data-label="Address"><span class="pja-addr-text">${esc(c.address || c.city || '—')}</span></td>
           <td data-label="Orders"><strong>${c.totalOrders}</strong></td>
-          <td data-label="Total Spent"><strong style="color:#E7C97B;">${formatINR(c.totalSpent)}</strong></td>
+          <td data-label="Total Spent"><strong>${formatINR(c.totalSpent)}</strong></td>
           <td data-label="Last Order">${formatDate(c.lastOrderAt)}</td>
         </tr>
       `;
@@ -432,16 +429,16 @@
             ? `<img class="pja-item-photo" src="${esc(photo)}" alt="${esc(item.team || 'Jersey')}" loading="lazy" />`
             : `<div class="pja-item-photo-fallback">${esc(initials)}</div>`}
           <div class="pja-item-body">
-            <div class="pja-item-title">${esc(item.team || 'Jersey')}${item.kitLabel ? ' — ' + esc(item.kitLabel) : ''}</div>
+            <div class="pja-item-title">${esc(item.team || 'Jersey')}${item.kitLabel ? ' · ' + esc(item.kitLabel) : ''}</div>
             <div class="pja-item-tags">
               <span class="pja-tag">Size ${esc(item.size || 'M')}</span>
-              <span class="pja-tag ${isPlayer ? 'player' : ''}">${esc(item.verLabel || (isPlayer ? 'Player Version' : 'Fan Version'))}</span>
-              <span class="pja-tag">Qty ×${esc(item.qty || 1)}</span>
-              ${item.printLabel ? `<span class="pja-tag gold">Print: ${esc(item.printLabel)}</span>` : ''}
-              ${badges.length ? `<span class="pja-tag gold">Patch: ${esc(badges.join(', '))}</span>` : ''}
+              <span class="pja-tag ${isPlayer ? 'accent' : ''}">${esc(item.verLabel || (isPlayer ? 'Player Version' : 'Fan Version'))}</span>
+              <span class="pja-tag">Qty ${esc(item.qty || 1)}</span>
+              ${item.printLabel ? `<span class="pja-tag accent">Print: ${esc(item.printLabel)}</span>` : ''}
+              ${badges.length ? `<span class="pja-tag accent">Patch: ${esc(badges.join(', '))}</span>` : ''}
             </div>
           </div>
-          <div style="font-weight:800;font-size:14px;color:#F4F1E8;white-space:nowrap;">${lineAmt ? formatINR(lineAmt) : ''}</div>
+          <div style="font-weight:700;font-size:15px;color:#000000;white-space:nowrap;font-variant-numeric:tabular-nums;">${lineAmt ? formatINR(lineAmt) : ''}</div>
         </div>
       `;
     }).join('');
@@ -450,12 +447,12 @@
       ? `<span class="pja-status pja-status-Cancelled">Order Cancelled</span>`
       : `<div class="pja-flow">${FLOW_STEPS.map((st, idx) => {
           const cls = idx < stepIdx ? 'done' : (idx === stepIdx ? 'current' : '');
-          return `<span class="pja-flow-step ${cls}">${st}</span>${idx < FLOW_STEPS.length - 1 ? '<span class="pja-flow-arrow">→</span>' : ''}`;
+          return `<span class="pja-flow-step ${cls}">${st}</span>${idx < FLOW_STEPS.length - 1 ? '<span class="pja-flow-arrow">›</span>' : ''}`;
         }).join('')}</div>`;
 
     const trackingHTML = (o.courierName || o.trackingNumber)
       ? `<div class="pja-tracking-bar">
-           <span>📦 <strong>${esc(o.courierName || 'Courier')}</strong>${o.trackingNumber ? ' · Tracking: <strong>' + esc(o.trackingNumber) + '</strong>' : ''}</span>
+           <span><strong>${esc(o.courierName || 'Courier')}</strong>${o.trackingNumber ? ' · Tracking: <strong>' + esc(o.trackingNumber) + '</strong>' : ''}</span>
            <button type="button" class="pja-btn sm ghost" data-resend-ship="${esc(o.id)}">Send Update</button>
          </div>`
       : '';
@@ -467,9 +464,9 @@
             <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;">
               <span class="pja-order-ref">${esc(o.id)}</span>
               <span class="pja-status pja-status-${esc(String(o.status || 'Paid').replace(/\s+/g, '-'))}">${esc(o.status)}</span>
-              ${isRepeat ? `<span class="pja-repeat-badge">★ Repeat</span>` : ''}
+              ${isRepeat ? `<span class="pja-repeat-badge">Repeat</span>` : ''}
             </div>
-            <div style="font-size:14px;font-weight:800;color:#FFFFFF;margin-top:5px;">${esc(o.customerName || 'Customer')} · <span style="color:#C9A24B;">${esc(o.phone || 'No phone')}</span></div>
+            <div style="font-size:15px;font-weight:600;color:#000000;margin-top:5px;">${esc(o.customerName || 'Customer')} · <span style="color:#007AFF;">${esc(o.phone || 'No phone')}</span></div>
             <div class="pja-subtext">${esc(o.destination || 'No address saved')} · ${formatDate(o.createdAt)} · ${esc(derivePaymentMethod(o))}</div>
           </div>
           <div class="pja-order-amount">
@@ -484,8 +481,8 @@
 
         <div class="pja-order-foot">
           <div class="pja-order-actions">
-            ${nextAct ? `<button type="button" class="pja-btn gold" data-next-status="${esc(nextAct.next)}" data-order-dbid="${esc(o.dbId)}" data-order-ref="${esc(o.id)}">${esc(nextAct.label)} →</button>` : ''}
-            ${waLink ? `<a href="${esc(waLink)}" target="_blank" rel="noopener" class="pja-btn whatsapp">WhatsApp Customer</a>` : ''}
+            ${nextAct ? `<button type="button" class="pja-btn primary" data-next-status="${esc(nextAct.next)}" data-order-dbid="${esc(o.dbId)}" data-order-ref="${esc(o.id)}">${esc(nextAct.label)}</button>` : ''}
+            ${waLink ? `<a href="${esc(waLink)}" target="_blank" rel="noopener" class="pja-btn whatsapp">WhatsApp</a>` : ''}
           </div>
           ${o.status !== 'Delivered' && o.status !== 'Cancelled'
             ? `<button type="button" class="pja-btn sm danger" data-cancel-order="${esc(o.dbId)}" data-order-ref="${esc(o.id)}">Cancel</button>`
@@ -543,8 +540,8 @@
         filterBar.classList.remove('hidden');
         const c = state.clients.find(x => x.key === state.selectedClientKey);
         filterLabel.textContent = c
-          ? `Showing orders for ${c.name} (${c.totalOrders} orders · ${formatINR(c.totalSpent)})`
-          : `Showing orders for ${state.selectedClientLabel}`;
+          ? `${c.name} · ${c.totalOrders} orders · ${formatINR(c.totalSpent)}`
+          : state.selectedClientLabel;
       } else {
         filterBar.classList.add('hidden');
       }
@@ -568,7 +565,7 @@
     });
 
     if (!filtered.length) {
-      listEl.innerHTML = `<div class="pja-empty"><div class="pja-empty-title">No orders found</div><div class="pja-empty-sub">${state.selectedClientKey ? 'This client has not placed any orders yet.' : 'Try clearing your search or status filter.'}</div></div>`;
+      listEl.innerHTML = `<div class="pja-empty"><div class="pja-empty-title">No Orders Found</div><div class="pja-empty-sub">${state.selectedClientKey ? 'This client has not placed any orders yet.' : 'Try clearing your search or status filter.'}</div></div>`;
       return;
     }
 
@@ -588,13 +585,12 @@
 
     const pending = state.orders.filter(o => o.status === 'Paid' || o.status === 'Confirmed');
     if (!pending.length) {
-      queueEl.innerHTML = `<div class="pja-empty"><div class="pja-empty-title">All caught up!</div><div class="pja-empty-sub">No paid or confirmed orders waiting for action right now.</div></div>`;
+      queueEl.innerHTML = `<div class="pja-empty"><div class="pja-empty-title">All Caught Up</div><div class="pja-empty-sub">No paid or confirmed orders waiting for action right now.</div></div>`;
     } else {
       queueEl.innerHTML = pending.map(renderOrderCardHTML).join('');
       wireOrderCardActions(queueEl);
     }
 
-    // Today's Packing List: every jersey in Paid/Confirmed orders (prioritizing today's orders)
     const packItems = [];
     pending.forEach(o => {
       (o.items || []).forEach(item => {
@@ -603,7 +599,7 @@
     });
 
     if (!packItems.length) {
-      packEl.innerHTML = `<div class="pja-empty"><div class="pja-empty-title">Nothing to pack right now</div><div class="pja-empty-sub">Confirmed and paid jerseys ready for dispatch will list here automatically.</div></div>`;
+      packEl.innerHTML = `<div class="pja-empty"><div class="pja-empty-title">Nothing to Pack</div><div class="pja-empty-sub">Paid and confirmed jerseys ready for dispatch appear here automatically.</div></div>`;
       return;
     }
 
@@ -613,9 +609,9 @@
       return `
         <label class="pja-pack-row">
           <input type="checkbox" class="pja-pack-check" data-pack-idx="${idx}" />
-          ${photo ? `<img class="pja-item-photo" style="width:46px;height:54px;" src="${esc(photo)}" alt="" />` : ''}
+          ${photo ? `<img class="pja-item-photo" style="width:44px;height:52px;" src="${esc(photo)}" alt="" />` : ''}
           <div style="flex:1;min-width:0;">
-            <div style="font-weight:800;font-size:13.5px;color:#FFFFFF;">${esc(item.team || 'Jersey')} ×${esc(item.qty || 1)} · Size ${esc(item.size || 'M')} · ${esc(item.verLabel || 'Fan')}</div>
+            <div style="font-weight:600;font-size:14px;color:#000000;">${esc(item.team || 'Jersey')} ×${esc(item.qty || 1)} · Size ${esc(item.size || 'M')} · ${esc(item.verLabel || 'Fan')}</div>
             <div class="pja-subtext">${item.printLabel ? 'Print: ' + esc(item.printLabel) + ' · ' : ''}${badges.length ? 'Patch: ' + esc(badges.join(', ')) + ' · ' : ''}${esc(order.id)} · ${esc(order.customerName)} (${esc(order.destination || 'India')})</div>
           </div>
         </label>
@@ -667,7 +663,7 @@
       if (wrap) wrap.style.display = 'none';
       if (emptyEl) {
         emptyEl.style.display = 'block';
-        emptyEl.innerHTML = `<div class="pja-empty-title">No payment records found</div><div class="pja-empty-sub">Payments from Razorpay, UPI, and COD orders will appear here.</div>`;
+        emptyEl.innerHTML = `<div class="pja-empty-title">No Payment Records</div><div class="pja-empty-sub">Payments from Razorpay, UPI, and COD orders appear here.</div>`;
       }
       return;
     }
@@ -681,14 +677,16 @@
       return `
         <tr>
           <td data-label="Customer">
-            <div class="pja-client-name">${esc(o.customerName || 'Customer')}</div>
-            <div class="pja-subtext">${esc(o.phone || '—')}</div>
+            <div>
+              <div class="pja-client-name">${esc(o.customerName || 'Customer')}</div>
+              <div class="pja-subtext">${esc(o.phone || '—')}</div>
+            </div>
           </td>
-          <td data-label="Amount"><strong style="color:#E7C97B;">${formatINR(o.total)}</strong></td>
+          <td data-label="Amount"><strong>${formatINR(o.total)}</strong></td>
           <td data-label="Date">${formatDate(o.createdAt)}</td>
-          <td data-label="Method"><strong>${esc(derivePaymentMethod(o))}</strong></td>
+          <td data-label="Method">${esc(derivePaymentMethod(o))}</td>
           <td data-label="Status"><span class="pja-status pja-status-${esc(statusCls)}">${esc(ps)}</span></td>
-          <td data-label="Order"><button type="button" class="pja-btn sm ghost" data-jump-order="${esc(o.id)}">${esc(o.id)} →</button></td>
+          <td data-label="Order"><button type="button" class="pja-btn sm tinted" data-jump-order="${esc(o.id)}">${esc(o.id)} ›</button></td>
         </tr>
       `;
     }).join('');
@@ -704,75 +702,58 @@
     });
   }
 
-  function normalizeStock(raw) {
-    const out = {};
-    SIZES.forEach(sz => {
-      const v = raw && raw[sz] !== undefined ? Number(raw[sz]) : DEFAULT_STOCK[sz];
-      out[sz] = isNaN(v) ? DEFAULT_STOCK[sz] : Math.max(0, Math.floor(v));
-    });
-    return out;
-  }
-
   function renderProductsPane() {
     const listEl = document.getElementById('pjaProductsList');
     if (!listEl) return;
 
     if (!state.products.length) {
-      listEl.innerHTML = `<div class="pja-empty"><div class="pja-empty-title">No custom drops added yet</div><div class="pja-empty-sub">Use the 1-minute form above to add a jersey and set stock by size.</div></div>`;
+      listEl.innerHTML = `<div class="pja-empty"><div class="pja-empty-title">No Jerseys Added Yet</div><div class="pja-empty-sub">Add a jersey above to publish it to your store.</div></div>`;
       return;
     }
 
-    listEl.innerHTML = state.products.map(p => {
-      const stock = normalizeStock(p.stock_by_size);
-      const lowSizes = SIZES.filter(sz => stock[sz] <= LOW_STOCK_LIMIT);
+    listEl.innerHTML = `<div class="pja-prod-list">${state.products.map(p => {
+      const isVisible = p.active !== false;
       return `
-        <div class="pja-prod-row" data-prod-id="${esc(p.id)}">
-          <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:240px;">
-            <img src="${esc(p.img_front_url)}" alt="${esc(p.title)}" loading="lazy" class="pja-item-photo" style="width:54px;height:66px;" />
+        <div class="pja-prod-row ${isVisible ? '' : 'is-hidden'}" data-prod-id="${esc(p.id)}">
+          <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:200px;">
+            <img src="${esc(p.img_front_url)}" alt="${esc(p.title)}" loading="lazy" class="pja-item-photo" style="width:52px;height:62px;" />
             <div style="flex:1;min-width:0;">
               <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
-                <strong style="font-size:14.5px;color:#FFFFFF;">${esc(p.title)}</strong>
-                ${lowSizes.length ? `<span class="pja-status pja-status-Failed">Low Stock: ${esc(lowSizes.join(', '))}</span>` : ''}
+                <strong style="font-size:15px;color:#000000;">${esc(p.title)}</strong>
+                <span class="pja-status ${isVisible ? 'pja-status-Visible' : 'pja-status-Hidden'}">${isVisible ? 'Visible' : 'Hidden'}</span>
               </div>
-              <div class="pja-subtext">${esc(p.rack_name || 'Drop')} · Fan ${formatINR(p.fan_price || 999)} / Player ${formatINR(p.player_price || 1499)}</div>
-              <div class="pja-size-pills">
-                ${SIZES.map(sz => {
-                  const val = stock[sz];
-                  const cls = val === 0 ? 'out' : (val <= LOW_STOCK_LIMIT ? 'low' : '');
-                  return `<label class="pja-size-pill ${cls}"><span>${sz}</span><input type="number" min="0" max="999" value="${val}" data-stock-prod="${esc(p.id)}" data-stock-size="${sz}" /></label>`;
-                }).join('')}
-              </div>
+              <div class="pja-subtext">${esc(p.rack_name || 'Drop')} · Fan ${formatINR(p.fan_price || 999)} · Player ${formatINR(p.player_price || 1499)}</div>
             </div>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="pja-btn sm gold" data-save-stock="${esc(p.id)}">Save Stock</button>
-            <button type="button" class="pja-btn sm danger" data-del-prod="${esc(p.id)}" data-del-title="${esc(p.title)}">Remove</button>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <label class="pja-ios-switch" aria-label="Show or hide ${esc(p.title)}">
+              <input type="checkbox" ${isVisible ? 'checked' : ''} data-toggle-prod="${esc(p.id)}" />
+              <span class="pja-ios-track"></span>
+            </label>
+            <button type="button" class="pja-btn sm danger" data-del-prod="${esc(p.id)}" data-del-title="${esc(p.title)}">Delete</button>
           </div>
         </div>
       `;
-    }).join('');
+    }).join('')}</div>`;
 
-    listEl.querySelectorAll('[data-save-stock]').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const pid = btn.dataset.saveStock;
-        const nextStock = {};
-        SIZES.forEach(sz => {
-          const inp = listEl.querySelector(`[data-stock-prod="${CSS.escape(pid)}"][data-stock-size="${sz}"]`);
-          nextStock[sz] = Math.max(0, parseInt(inp ? inp.value : '0', 10) || 0);
-        });
+    listEl.querySelectorAll('[data-toggle-prod]').forEach(chk => {
+      chk.addEventListener('change', async () => {
+        const pid = chk.dataset.toggleProd;
+        const nextActive = chk.checked;
         const prod = state.products.find(x => String(x.id) === String(pid));
-        if (prod) prod.stock_by_size = nextStock;
+        if (prod) prod.active = nextActive;
 
         if (!state.mockMode && getAuth().supabase) {
-          const { error } = await getAuth().supabase.from('products').update({ stock_by_size: nextStock }).eq('id', pid);
+          const { error } = await getAuth().supabase.from('products').update({ active: nextActive }).eq('id', pid);
           if (error) {
-            toast('Stock saved locally (run admin SQL to persist stock_by_size in Supabase).');
-          } else {
-            toast('Stock updated!');
+            if (prod) prod.active = !nextActive;
+            toast(getBridge().friendlyError ? getBridge().friendlyError(error, 'Could not update visibility.') : 'Could not update visibility.');
+            renderProductsPane();
+            return;
           }
-        } else {
-          toast('Stock updated!');
+          if (getBridge().refreshStorefrontDrops) await getBridge().refreshStorefrontDrops();
         }
+        toast(nextActive ? 'Jersey is now visible' : 'Jersey hidden from store');
         renderProductsPane();
       });
     });
@@ -784,13 +765,13 @@
         if (!state.mockMode && getAuth().supabase) {
           const { error } = await getAuth().supabase.from('products').delete().eq('id', pid);
           if (error) {
-            toast(getBridge().friendlyError ? getBridge().friendlyError(error, 'Could not remove jersey.') : 'Could not remove jersey.');
+            toast(getBridge().friendlyError ? getBridge().friendlyError(error, 'Could not delete jersey.') : 'Could not delete jersey.');
             return;
           }
           if (getBridge().refreshStorefrontDrops) await getBridge().refreshStorefrontDrops();
         }
         state.products = state.products.filter(x => String(x.id) !== String(pid));
-        toast(`Removed ${title}`);
+        toast(`Deleted ${title}`);
         renderProductsPane();
       });
     });
@@ -825,7 +806,6 @@
       if (newStatus === 'Shipped') payload.shipped_at = new Date().toISOString();
 
       let { error } = await sb.from('orders').update(payload).eq('id', order.dbId);
-      // Graceful fallback if optional courier_name/tracking_number/shipped_at columns not migrated yet
       if (error && (payload.courier_name !== undefined || payload.tracking_number !== undefined || payload.shipped_at !== undefined)) {
         const retry = await sb.from('orders').update({ status: newStatus }).eq('id', order.dbId);
         error = retry.error;
@@ -849,7 +829,7 @@
     const title = document.getElementById('pjaShipTitle');
     const cInp = document.getElementById('pjaShipCourier');
     const tInp = document.getElementById('pjaShipTracking');
-    if (title) title.textContent = `Ship Order ${order.id} · ${order.customerName}`;
+    if (title) title.textContent = `Ship ${order.id} · ${order.customerName}`;
     if (cInp) cInp.value = order.courierName || '';
     if (tInp) tInp.value = order.trackingNumber || '';
     if (sheet) sheet.classList.add('open');
@@ -880,13 +860,10 @@
     }
     if (mailBtn) {
       const subj = `Your Pereira Jerseys Order ${order.id} is Shipped!`;
-      if (order.customerEmail) {
-        mailBtn.href = `mailto:${encodeURIComponent(order.customerEmail)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg)}`;
-        mailBtn.style.display = 'inline-flex';
-      } else {
-        mailBtn.href = `mailto:?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg)}`;
-        mailBtn.style.display = 'inline-flex';
-      }
+      mailBtn.href = order.customerEmail
+        ? `mailto:${encodeURIComponent(order.customerEmail)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg)}`
+        : `mailto:?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg)}`;
+      mailBtn.style.display = 'inline-flex';
     }
     if (sheet) sheet.classList.add('open');
   }
@@ -909,10 +886,10 @@
     setTxt('pjAdminEmail', s.email || '');
 
     const sb = auth.supabase;
-    const [ordersRes, profilesRes, dropsRows] = await Promise.all([
+    const [ordersRes, profilesRes, productsRes] = await Promise.all([
       sb.from('orders').select('*').order('created_at', { ascending: false }),
       sb.from('profiles').select('*').order('created_at', { ascending: false }),
-      bridge.fetchSupabaseDrops ? bridge.fetchSupabaseDrops() : Promise.resolve([])
+      sb.from('products').select('*').order('created_at', { ascending: false })
     ]);
 
     if (ordersRes.error || profilesRes.error) {
@@ -942,7 +919,7 @@
 
     state.orders = (ordersRes.data || []).map(mapper);
     state.profiles = profilesRes.data || [];
-    state.products = dropsRows || [];
+    state.products = productsRes.error ? [] : (productsRes.data || []);
     state.clients = buildClientsList(state.profiles, state.orders);
 
     setTab(state.tab || 'clients');
@@ -1008,7 +985,12 @@
       {
         id: 'prod-1', title: 'Real Madrid 26/27 Home', team: 'Real Madrid', rack_name: 'La Liga',
         fan_price: 999, player_price: 1499, img_front_url: 'images/rail__real-madrid-26-27-home__front.webp',
-        stock_by_size: { S: 6, M: 2, L: 9, XL: 1, XXL: 0 }
+        active: true
+      },
+      {
+        id: 'prod-2', title: 'Barcelona Home 25/26', team: 'Barcelona', rack_name: 'La Liga',
+        fan_price: 999, player_price: 1499, img_front_url: 'images/rail__barcelona__front.webp',
+        active: false
       }
     ];
 
@@ -1016,7 +998,7 @@
 
     const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
     setTxt('pjAdminAvatar', 'AB');
-    setTxt('pjAdminName', 'Abhijeet (Owner)');
+    setTxt('pjAdminName', 'Abhijeet');
     setTxt('pjAdminEmail', 'owner@pereirajerseys.in');
 
     const modal = document.getElementById('pjAdminModal');
@@ -1027,21 +1009,17 @@
 
   // ---------- EVENT WIRING ----------
   function bindEvents() {
-    // Sidebar + Mobile bottom nav tabs
     document.querySelectorAll('[data-pja-tab]').forEach(btn => {
       btn.addEventListener('click', () => setTab(btn.dataset.pjaTab));
     });
 
-    // Alert banner -> Needs Action
     document.getElementById('pjaAlertBtn')?.addEventListener('click', () => setTab('action'));
 
-    // Refresh button
     document.getElementById('pjaRefreshBtn')?.addEventListener('click', () => {
       if (state.mockMode) { renderActivePane(); toast('Refreshed'); }
       else render();
     });
 
-    // Close / Logout buttons
     document.getElementById('pjAdminCloseBtn')?.addEventListener('click', () => {
       if (getBridge().closeAllAuthModals) getBridge().closeAllAuthModals();
       else {
@@ -1053,7 +1031,6 @@
       if (getBridge().signOut) getBridge().signOut();
     });
 
-    // Clients search & filter
     document.getElementById('pjaClientSearch')?.addEventListener('input', e => {
       state.clientSearch = e.target.value || '';
       renderClientsPane();
@@ -1066,7 +1043,6 @@
       });
     });
 
-    // Orders search, filter & clear client filter
     document.getElementById('pjaOrderSearch')?.addEventListener('input', e => {
       state.orderSearch = e.target.value || '';
       renderOrdersPane();
@@ -1084,7 +1060,6 @@
       renderOrdersPane();
     });
 
-    // Payments search & filter
     document.getElementById('pjaPaymentSearch')?.addEventListener('input', e => {
       state.paymentSearch = e.target.value || '';
       renderPaymentsPane();
@@ -1096,7 +1071,6 @@
       });
     });
 
-    // Packing list Copy & Print
     document.getElementById('pjaCopyPackingBtn')?.addEventListener('click', () => {
       const pending = state.orders.filter(o => o.status === 'Paid' || o.status === 'Confirmed');
       const lines = ['PEREIRA JERSEYS — PACKING LIST (' + formatDate(new Date().toISOString()) + ')'];
@@ -1106,10 +1080,9 @@
         });
       });
       if (navigator.clipboard) navigator.clipboard.writeText(lines.join('\n')).catch(() => {});
-      toast('Packing list copied!');
+      toast('Packing list copied');
     });
 
-    // Ship Order Sheet
     const courierRow = document.getElementById('pjaCourierPresets');
     if (courierRow) {
       courierRow.innerHTML = COURIER_PRESETS.map(c => `<button type="button" class="pja-chip" data-courier-pick="${esc(c)}">${esc(c)}</button>`).join('');
@@ -1132,24 +1105,23 @@
       if (ok) openNotifySheet(order);
     });
 
-    // Notify Sheet
     document.getElementById('pjaNotifyCloseBtn')?.addEventListener('click', () => {
       document.getElementById('pjaNotifySheet')?.classList.remove('open');
     });
     document.getElementById('pjaNotifyCopyBtn')?.addEventListener('click', () => {
       const txt = document.getElementById('pjaNotifyPreview')?.textContent || '';
       if (navigator.clipboard && txt) navigator.clipboard.writeText(txt).catch(() => {});
-      toast('Message copied!');
+      toast('Message copied');
     });
 
-    // Add Jersey (1-Min) Form
+    // Minimal Add Jersey form (unlimited stock — no stock fields)
     document.getElementById('pjAdminAddJerseyForm')?.addEventListener('submit', async e => {
       e.preventDefault();
       const auth = getAuth();
       const bridge = getBridge();
       const title = (document.getElementById('pjCatTitle')?.value || '').trim();
       const team = (document.getElementById('pjCatTeam')?.value || '').trim();
-      const leagueVal = (document.getElementById('pjCatLeague')?.value || 'premier-league|Premier League').split('|');
+      const leagueVal = (document.getElementById('pjCatLeague')?.value || 'la-liga|La Liga').split('|');
       const fanPrice = Number(document.getElementById('pjCatPrice')?.value || 999);
       const frontFile = document.getElementById('pjCatImgFront')?.files?.[0];
       const detailFile = document.getElementById('pjCatImgDetail')?.files?.[0];
@@ -1157,13 +1129,8 @@
       const setMsg = (txt, ok) => {
         if (!msgEl) return;
         msgEl.textContent = txt;
-        msgEl.style.color = ok ? '#86EFAC' : '#FCA5A5';
+        msgEl.style.color = ok ? '#1B7F37' : '#FF3B30';
       };
-
-      const stockBySize = {};
-      SIZES.forEach(sz => {
-        stockBySize[sz] = Math.max(0, parseInt(document.getElementById('pjStock_' + sz)?.value || '0', 10) || 0);
-      });
 
       if (!title || !team || !frontFile) {
         setMsg('Enter jersey title, team name, and front photo.', false);
@@ -1178,41 +1145,42 @@
         if (!state.mockMode && auth.supabase && bridge.uploadProductImage) {
           const imgFrontUrl = await bridge.uploadProductImage(frontFile, `${slug}-front`);
           const imgBackUrl = detailFile ? await bridge.uploadProductImage(detailFile, `${slug}-back`) : imgFrontUrl;
-          const row = {
-            sku: slug, title, team, rack_id: leagueVal[0], rack_name: leagueVal[1],
-            kit_label: 'New Drop', fan_price: fanPrice, player_price: Math.max(fanPrice + 500, 1499),
-            img_front_url: imgFrontUrl, img_back_url: imgBackUrl, active: true,
-            stock_by_size: stockBySize
-          };
-          let { error } = await auth.supabase.from('products').insert(row);
-          if (error && /stock_by_size/i.test(error.message || '')) {
-            delete row.stock_by_size;
-            const retry = await auth.supabase.from('products').insert(row);
-            error = retry.error;
-          }
+          const { error } = await auth.supabase.from('products').insert({
+            sku: slug,
+            title,
+            team,
+            rack_id: leagueVal[0],
+            rack_name: leagueVal[1],
+            kit_label: 'New Drop',
+            fan_price: fanPrice,
+            player_price: Math.max(fanPrice + 500, 1499),
+            img_front_url: imgFrontUrl,
+            img_back_url: imgBackUrl,
+            active: true
+          });
           if (error) throw error;
           if (bridge.refreshStorefrontDrops) await bridge.refreshStorefrontDrops();
           await render();
         } else {
           state.products.unshift({
-            id: 'prod-' + Date.now(), title, team, rack_name: leagueVal[1],
-            fan_price: fanPrice, player_price: Math.max(fanPrice + 500, 1499),
+            id: 'prod-' + Date.now(),
+            title,
+            team,
+            rack_name: leagueVal[1],
+            fan_price: fanPrice,
+            player_price: Math.max(fanPrice + 500, 1499),
             img_front_url: 'images/rail__real-madrid-26-27-home__front.webp',
-            stock_by_size: stockBySize
+            active: true
           });
           renderProductsPane();
         }
         e.target.reset();
-        SIZES.forEach(sz => {
-          const inp = document.getElementById('pjStock_' + sz);
-          if (inp) inp.value = String(DEFAULT_STOCK[sz]);
-        });
-        setMsg(`✓ Added "${title}"`, true);
+        setMsg(`Added "${title}"`, true);
         toast(`Added ${title}`);
       } catch (err) {
         setMsg(bridge.friendlyError ? bridge.friendlyError(err, 'Could not add jersey.') : 'Could not add jersey.', false);
       } finally {
-        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '+ Add Jersey'; }
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Add Jersey'; }
       }
     });
   }

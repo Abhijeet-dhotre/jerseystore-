@@ -1,73 +1,101 @@
 /* =========================================================================
-   PEREIRA JERSEYS — OWNER ADMIN PANEL (BLACK & GOLD, MOBILE-FIRST 390x844+)
-   Zero backdrop-filter (preserves mobile email-crash fix), 16px inputs.
+   PEREIRA JERSEYS — OWNER ADMIN PANEL (APPLE iOS SETTINGS / WALLET UI)
+   Clean off-white grouped canvas, crisp hairline dividers, SF system stack,
+   one accent (#007AFF), 44px tap targets, 16px inputs, zero clutter.
    ========================================================================= */
 
 #pjAdminModal.pj-admin-shell {
+  --ios-bg: #F2F2F7;
+  --ios-surface: #FFFFFF;
+  --ios-sidebar: #F9F9FB;
+  --ios-fill: rgba(118, 118, 128, 0.12);
+  --ios-fill-subtle: rgba(118, 118, 128, 0.08);
+  --ios-sep: rgba(60, 60, 67, 0.12);
+  --ios-text: #000000;
+  --ios-text-2: #3C3C43;
+  --ios-text-3: #8E8E93;
+  --ios-accent: #007AFF;
+  --ios-accent-tint: rgba(0, 122, 255, 0.12);
+  --ios-green: #34C759;
+  --ios-green-text: #1B7F37;
+  --ios-green-tint: rgba(52, 199, 89, 0.13);
+  --ios-orange: #FF9500;
+  --ios-orange-text: #A85700;
+  --ios-orange-tint: rgba(255, 149, 0, 0.13);
+  --ios-indigo: #5856D6;
+  --ios-indigo-tint: rgba(88, 86, 214, 0.12);
+  --ios-red: #FF3B30;
+  --ios-red-tint: rgba(255, 59, 48, 0.12);
+
   position: fixed;
   inset: 0;
   z-index: 2200;
   padding: 0;
-  background: #090B0F;
-  color: #F4F1E8;
+  background: var(--ios-bg);
+  color: var(--ios-text);
   display: none;
   align-items: stretch;
   justify-content: stretch;
   overflow: hidden;
-  font-family: var(--font-sans, 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04";
 }
 
 #pjAdminModal.pj-admin-shell.open {
   display: flex;
 }
 
+#pjAdminModal.pj-admin-shell *,
+#pjAdminModal.pj-admin-shell *::before,
+#pjAdminModal.pj-admin-shell *::after {
+  box-sizing: border-box;
+}
+
 .pja-layout {
   display: flex;
   width: 100%;
   height: 100%;
-  background: #090B0F;
-  color: #F4F1E8;
+  background: var(--ios-bg);
+  color: var(--ios-text);
   overflow: hidden;
 }
 
-/* ---------- DESKTOP SIDEBAR ---------- */
+/* ---------- DESKTOP iPadOS / macOS SIDEBAR ---------- */
 .pja-sidebar {
-  width: 248px;
+  width: 260px;
   flex-shrink: 0;
-  background: #0E1117;
-  border-right: 1px solid rgba(201, 162, 75, 0.22);
+  background: var(--ios-sidebar);
+  border-right: 1px solid var(--ios-sep);
   display: flex;
   flex-direction: column;
-  padding: 20px 14px 16px;
+  padding: 20px 12px 16px;
   gap: 16px;
 }
 
 .pja-brand {
-  padding: 4px 10px 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 6px 12px 14px;
+  border-bottom: 1px solid var(--ios-sep);
 }
 
 .pja-brand-title {
-  font-family: var(--font-serif, 'Space Grotesk', sans-serif);
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: #F4F1E8;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ios-text);
 }
 
 .pja-brand-sub {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #C9A24B;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ios-text-3);
   margin-top: 2px;
 }
 
 .pja-nav {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
   flex: 1;
 }
 
@@ -76,38 +104,39 @@
   align-items: center;
   gap: 11px;
   width: 100%;
-  padding: 12px 13px;
+  min-height: 44px;
+  padding: 10px 12px;
   border-radius: 12px;
-  border: 1px solid transparent;
+  border: none;
   background: transparent;
-  color: #B6B1A6;
-  font-size: 14px;
-  font-weight: 700;
+  color: var(--ios-text-2);
+  font-size: 15px;
+  font-weight: 500;
   cursor: pointer;
   text-align: left;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
 .pja-nav-btn svg {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
   stroke: currentColor;
   fill: none;
-  stroke-width: 2;
+  stroke-width: 1.75;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .pja-nav-btn:hover {
-  background: rgba(255, 255, 255, 0.05);
-  color: #F4F1E8;
+  background: var(--ios-fill-subtle);
+  color: var(--ios-text);
 }
 
 .pja-nav-btn.active {
-  background: rgba(201, 162, 75, 0.16);
-  border-color: rgba(201, 162, 75, 0.45);
-  color: #E7C97B;
+  background: var(--ios-accent-tint);
+  color: var(--ios-accent);
+  font-weight: 600;
 }
 
 .pja-nav-badge {
@@ -116,10 +145,11 @@
   height: 22px;
   padding: 0 7px;
   border-radius: 999px;
-  background: #DC2626;
+  background: var(--ios-red);
   color: #FFFFFF;
-  font-size: 11px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -130,8 +160,8 @@
 }
 
 .pja-sidebar-foot {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding-top: 14px;
+  border-top: 1px solid var(--ios-sep);
+  padding-top: 12px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -141,16 +171,16 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 6px 8px;
+  padding: 4px 8px;
 }
 
 .pja-owner-avatar {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #D9B664, #9E7726);
-  color: #090B0F;
-  font-weight: 800;
+  background: var(--ios-accent-tint);
+  color: var(--ios-accent);
+  font-weight: 700;
   font-size: 13px;
   display: flex;
   align-items: center;
@@ -159,17 +189,17 @@
 }
 
 .pja-owner-name {
-  font-size: 13px;
-  font-weight: 700;
-  color: #F4F1E8;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ios-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .pja-owner-email {
-  font-size: 11px;
-  color: #9A958A;
+  font-size: 12px;
+  color: var(--ios-text-3);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -190,54 +220,61 @@
   overflow: hidden;
 }
 
+/* Frosted Glass iOS Top Bar */
 .pja-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 24px;
-  background: #0E1117;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 14px 28px;
+  background: rgba(249, 249, 251, 0.85);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--ios-sep);
   flex-shrink: 0;
+  z-index: 10;
 }
 
 .pja-topbar-title {
-  font-family: var(--font-serif, 'Space Grotesk', sans-serif);
-  font-size: 20px;
-  font-weight: 800;
-  color: #F4F1E8;
-  letter-spacing: -0.01em;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ios-text);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
 }
 
 .pja-topbar-sub {
-  font-size: 12px;
-  color: #9A958A;
-  margin-top: 1px;
+  font-size: 13px;
+  color: var(--ios-text-3);
+  margin-top: 2px;
 }
 
 .pja-topbar-right {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .pja-scroll {
   flex: 1;
   overflow-y: auto;
+  overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
-  padding: 18px 24px 36px;
+  padding: 20px 28px 40px;
 }
 
-/* ---------- NEW ORDER ALERT BANNER ---------- */
+/* ---------- SUBTLE iOS NOTIFICATION BANNER ---------- */
 .pja-alert-banner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   padding: 12px 16px;
-  border-radius: 14px;
-  background: linear-gradient(90deg, rgba(201, 162, 75, 0.2), rgba(220, 38, 38, 0.16));
-  border: 1px solid rgba(201, 162, 75, 0.5);
+  border-radius: 16px;
+  background: var(--ios-surface);
+  border: 1px solid var(--ios-sep);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
   margin-bottom: 18px;
 }
 
@@ -249,17 +286,16 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 13.5px;
-  font-weight: 700;
-  color: #F8E6B8;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ios-text);
 }
 
 .pja-pulse-dot {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   border-radius: 999px;
-  background: #F59E0B;
-  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.25);
+  background: var(--ios-accent);
   flex-shrink: 0;
 }
 
@@ -272,68 +308,76 @@
   display: block;
 }
 
-/* ---------- BUTTONS ---------- */
+/* ---------- BUTTONS (44px TAP TARGETS, FLAT iOS STYLE) ---------- */
 .pja-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 10px 15px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: #1A1F2B;
-  color: #F4F1E8;
-  font-size: 13px;
-  font-weight: 700;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: none;
+  background: var(--ios-fill);
+  color: var(--ios-text);
+  font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
   text-decoration: none;
   white-space: nowrap;
-  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  transition: opacity 0.14s ease, background 0.14s ease, transform 0.1s ease;
 }
 
 .pja-btn:active {
   transform: scale(0.98);
+  opacity: 0.82;
 }
 
-.pja-btn.gold {
-  background: linear-gradient(180deg, #DFBE6F 0%, #C2983E 100%);
-  color: #090B0F;
-  border-color: #E7C97B;
+.pja-btn.primary {
+  background: var(--ios-accent);
+  color: #FFFFFF;
 }
 
-.pja-btn.gold:hover {
-  background: linear-gradient(180deg, #E8CA80 0%, #CCA145 100%);
+.pja-btn.primary:hover {
+  background: #0066D6;
+}
+
+.pja-btn.tinted {
+  background: var(--ios-accent-tint);
+  color: var(--ios-accent);
 }
 
 .pja-btn.whatsapp {
-  background: #14532D;
-  border-color: #22C55E;
-  color: #DCFCE7;
+  background: var(--ios-green-tint);
+  color: var(--ios-green-text);
 }
 
 .pja-btn.whatsapp:hover {
-  background: #166534;
+  background: rgba(52, 199, 89, 0.2);
 }
 
 .pja-btn.danger {
-  background: rgba(220, 38, 38, 0.15);
-  border-color: rgba(239, 68, 68, 0.45);
-  color: #FCA5A5;
+  background: var(--ios-red-tint);
+  color: var(--ios-red);
 }
 
 .pja-btn.ghost {
   background: transparent;
-  border-color: rgba(255, 255, 255, 0.18);
-  color: #D7D2C6;
+  color: var(--ios-accent);
+}
+
+.pja-btn.ghost:hover {
+  background: var(--ios-accent-tint);
 }
 
 .pja-btn.sm {
-  padding: 7px 11px;
-  font-size: 12px;
-  border-radius: 8px;
+  min-height: 36px;
+  padding: 0 13px;
+  font-size: 13.5px;
+  border-radius: 10px;
 }
 
-/* ---------- CONTROLS / SEARCH / FILTER BAR ---------- */
+/* ---------- iOS SEARCH BAR & FILTER PILLS ---------- */
 .pja-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -342,51 +386,74 @@
   margin-bottom: 16px;
 }
 
-.pja-search {
+.pja-search-wrap {
+  position: relative;
   flex: 1;
   min-width: 220px;
+}
+
+.pja-search-icon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  stroke: var(--ios-text-3);
+  fill: none;
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.pja-search {
+  width: 100%;
   height: 44px;
-  padding: 0 14px;
-  border-radius: 11px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: #12151C;
-  color: #F4F1E8;
-  font-size: 16px; /* prevents iOS Safari zoom/crash */
+  padding: 0 14px 0 38px;
+  border-radius: 12px;
+  border: none;
+  background: var(--ios-fill);
+  color: var(--ios-text);
+  font-size: 16px; /* prevents iOS zoom */
   outline: none;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
 }
 
 .pja-search:focus {
-  border-color: #C9A24B;
+  background: var(--ios-surface);
+  box-shadow: 0 0 0 2px var(--ios-accent);
 }
 
 .pja-search::placeholder {
-  color: #7E7A70;
+  color: var(--ios-text-3);
 }
 
 .pja-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 6px;
 }
 
 .pja-chip {
-  padding: 8px 13px;
+  min-height: 36px;
+  padding: 0 14px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: #12151C;
-  color: #C8C3B8;
-  font-size: 12.5px;
-  font-weight: 700;
+  border: 1px solid var(--ios-sep);
+  background: var(--ios-surface);
+  color: var(--ios-text-2);
+  font-size: 13.5px;
+  font-weight: 500;
   cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
 
 .pja-chip.active {
-  background: #C9A24B;
-  border-color: #E7C97B;
-  color: #090B0F;
+  background: var(--ios-accent);
+  border-color: var(--ios-accent);
+  color: #FFFFFF;
+  font-weight: 600;
 }
 
-/* ---------- SUMMARY KPI STRIP ---------- */
+/* ---------- APPLE WALLET STYLE KPI STRIP ---------- */
 .pja-kpi-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -395,61 +462,61 @@
 }
 
 .pja-kpi {
-  background: #12151C;
-  border: 1px solid rgba(201, 162, 75, 0.24);
-  border-radius: 14px;
-  padding: 14px 16px;
+  background: var(--ios-surface);
+  border-radius: 18px;
+  padding: 16px 18px;
+  border: 1px solid rgba(60, 60, 67, 0.08);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .pja-kpi-label {
-  font-size: 11.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #9A958A;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ios-text-3);
+  letter-spacing: 0.01em;
 }
 
 .pja-kpi-val {
-  font-family: var(--font-serif, 'Space Grotesk', sans-serif);
-  font-size: 24px;
-  font-weight: 800;
-  color: #F4F1E8;
-  margin-top: 4px;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ios-text);
+  margin-top: 6px;
 }
 
-.pja-kpi-val.gold { color: #E7C97B; }
-.pja-kpi-val.amber { color: #FBBF24; }
-.pja-kpi-val.green { color: #4ADE80; }
+.pja-kpi-val.green { color: var(--ios-green-text); }
+.pja-kpi-val.amber { color: var(--ios-orange-text); }
+.pja-kpi-val.accent { color: var(--ios-accent); }
 
-/* ---------- TABLES (DESKTOP) ---------- */
+/* ---------- GROUPED INSET TABLES (DESKTOP) ---------- */
 .pja-table-wrap {
-  background: #12151C;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 16px;
+  background: var(--ios-surface);
+  border: 1px solid rgba(60, 60, 67, 0.08);
+  border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   overflow: hidden;
 }
 
 .pja-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13.5px;
+  font-size: 14px;
 }
 
 .pja-table thead th {
   text-align: left;
-  padding: 13px 14px;
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #C9A24B;
-  background: #161A24;
-  border-bottom: 1px solid rgba(201, 162, 75, 0.22);
+  padding: 12px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ios-text-3);
+  background: #FAFAFC;
+  border-bottom: 1px solid var(--ios-sep);
   white-space: nowrap;
 }
 
 .pja-table tbody tr {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--ios-sep);
   transition: background 0.12s ease;
 }
 
@@ -462,19 +529,20 @@
 }
 
 .pja-table tbody tr.pja-clickable:hover {
-  background: rgba(201, 162, 75, 0.08);
+  background: #F7F7FA;
 }
 
 .pja-table td {
-  padding: 13px 14px;
+  padding: 14px 16px;
   vertical-align: middle;
-  color: #EAE6DC;
+  color: var(--ios-text);
+  font-variant-numeric: tabular-nums;
 }
 
 .pja-client-name {
-  font-weight: 800;
-  color: #FFFFFF;
-  font-size: 14px;
+  font-weight: 600;
+  color: var(--ios-text);
+  font-size: 15px;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -482,74 +550,90 @@
 }
 
 .pja-subtext {
-  font-size: 12px;
-  color: #9A958A;
+  font-size: 13px;
+  color: var(--ios-text-3);
   margin-top: 2px;
+}
+
+.pja-chevron {
+  display: none;
+  color: #C7C7CC;
+  font-size: 19px;
+  font-weight: 600;
+  margin-left: auto;
+}
+
+.pja-phone-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.pja-addr-text {
+  max-width: 240px;
+  display: inline-block;
 }
 
 /* ---------- BADGES & STATUS PILLS ---------- */
 .pja-repeat-badge {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
   padding: 2px 8px;
   border-radius: 999px;
-  background: rgba(201, 162, 75, 0.22);
-  border: 1px solid rgba(201, 162, 75, 0.55);
-  color: #F4D585;
-  font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: 0.03em;
+  background: var(--ios-accent-tint);
+  color: var(--ios-accent);
+  font-size: 11px;
+  font-weight: 600;
 }
 
 .pja-status {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
   padding: 4px 10px;
   border-radius: 999px;
-  font-size: 11.5px;
-  font-weight: 800;
+  font-size: 12px;
+  font-weight: 600;
   white-space: nowrap;
 }
 
 .pja-status-Awaiting-payment,
 .pja-status-Pending {
-  background: rgba(245, 158, 11, 0.16);
-  border: 1px solid rgba(245, 158, 11, 0.5);
-  color: #FCD34D;
+  background: var(--ios-orange-tint);
+  color: var(--ios-orange-text);
 }
 
 .pja-status-Paid {
-  background: rgba(56, 189, 248, 0.16);
-  border: 1px solid rgba(56, 189, 248, 0.5);
-  color: #7DD3FC;
+  background: var(--ios-accent-tint);
+  color: var(--ios-accent);
 }
 
 .pja-status-Confirmed {
-  background: rgba(168, 85, 247, 0.18);
-  border: 1px solid rgba(168, 85, 247, 0.55);
-  color: #D8B4FE;
+  background: var(--ios-indigo-tint);
+  color: var(--ios-indigo);
 }
 
 .pja-status-Shipped {
-  background: rgba(201, 162, 75, 0.2);
-  border: 1px solid rgba(201, 162, 75, 0.6);
-  color: #F4D585;
+  background: var(--ios-accent-tint);
+  color: #0056B3;
 }
 
 .pja-status-Delivered,
-.pja-status-PayPaid {
-  background: rgba(34, 197, 94, 0.16);
-  border: 1px solid rgba(34, 197, 94, 0.5);
-  color: #86EFAC;
+.pja-status-PayPaid,
+.pja-status-Visible {
+  background: var(--ios-green-tint);
+  color: var(--ios-green-text);
 }
 
 .pja-status-Cancelled,
 .pja-status-Failed {
-  background: rgba(239, 68, 68, 0.16);
-  border: 1px solid rgba(239, 68, 68, 0.5);
-  color: #FCA5A5;
+  background: var(--ios-red-tint);
+  color: var(--ios-red);
+}
+
+.pja-status-Hidden {
+  background: var(--ios-fill);
+  color: var(--ios-text-3);
 }
 
 /* ---------- CLIENT FILTER BANNER ON ORDERS TAB ---------- */
@@ -561,8 +645,8 @@
   gap: 10px;
   padding: 12px 16px;
   border-radius: 14px;
-  background: #171B25;
-  border: 1px solid rgba(201, 162, 75, 0.45);
+  background: var(--ios-accent-tint);
+  color: var(--ios-accent);
   margin-bottom: 16px;
 }
 
@@ -570,7 +654,7 @@
   display: none;
 }
 
-/* ---------- ORDER CARDS WITH JERSEY PHOTOS ---------- */
+/* ---------- GROUPED ORDER CARDS WITH JERSEY PHOTOS ---------- */
 .pja-orders-stack {
   display: flex;
   flex-direction: column;
@@ -578,18 +662,18 @@
 }
 
 .pja-order-card {
-  background: #12151C;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
-  padding: 16px;
+  background: var(--ios-surface);
+  border: 1px solid rgba(60, 60, 67, 0.08);
+  border-radius: 18px;
+  padding: 16px 18px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
 .pja-order-card.highlight {
-  border-color: #C9A24B;
-  box-shadow: 0 0 0 2px rgba(201, 162, 75, 0.25);
+  box-shadow: 0 0 0 2px var(--ios-accent);
 }
 
 .pja-order-head {
@@ -599,25 +683,25 @@
   justify-content: space-between;
   gap: 10px;
   padding-bottom: 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--ios-sep);
 }
 
 .pja-order-ref {
-  font-family: var(--font-serif, 'Space Grotesk', sans-serif);
   font-size: 15px;
-  font-weight: 800;
-  color: #E7C97B;
+  font-weight: 700;
+  color: var(--ios-text);
+  font-variant-numeric: tabular-nums;
 }
 
 .pja-order-amount {
-  font-family: var(--font-serif, 'Space Grotesk', sans-serif);
   font-size: 18px;
-  font-weight: 800;
-  color: #FFFFFF;
+  font-weight: 700;
+  color: var(--ios-text);
+  font-variant-numeric: tabular-nums;
   text-align: right;
 }
 
-/* Status progress bar */
+/* Clean iOS status stepper */
 .pja-flow {
   display: flex;
   align-items: center;
@@ -626,30 +710,27 @@
 }
 
 .pja-flow-step {
-  font-size: 11px;
-  font-weight: 800;
-  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
   border-radius: 999px;
-  background: #1B202C;
-  color: #7D786E;
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--ios-fill-subtle);
+  color: var(--ios-text-3);
 }
 
 .pja-flow-step.done {
-  background: rgba(34, 197, 94, 0.14);
-  border-color: rgba(34, 197, 94, 0.4);
-  color: #86EFAC;
+  background: var(--ios-green-tint);
+  color: var(--ios-green-text);
 }
 
 .pja-flow-step.current {
-  background: rgba(201, 162, 75, 0.22);
-  border-color: #C9A24B;
-  color: #F4D585;
+  background: var(--ios-accent);
+  color: #FFFFFF;
 }
 
 .pja-flow-arrow {
-  color: #5C584F;
-  font-size: 11px;
+  color: #C7C7CC;
+  font-size: 12px;
 }
 
 /* Order items with jersey photos */
@@ -663,31 +744,29 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px;
-  border-radius: 12px;
-  background: #181C26;
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--ios-bg);
 }
 
 .pja-item-photo {
-  width: 64px;
-  height: 76px;
-  border-radius: 10px;
+  width: 60px;
+  height: 72px;
+  border-radius: 12px;
   object-fit: cover;
-  background: #0D1118;
-  border: 1px solid rgba(201, 162, 75, 0.3);
+  background: #E5E5EA;
+  border: 1px solid rgba(60, 60, 67, 0.08);
   flex-shrink: 0;
 }
 
 .pja-item-photo-fallback {
-  width: 64px;
-  height: 76px;
-  border-radius: 10px;
-  background: linear-gradient(145deg, #1F2636, #11151E);
-  border: 1px solid rgba(201, 162, 75, 0.35);
-  color: #E7C97B;
-  font-weight: 800;
-  font-size: 16px;
+  width: 60px;
+  height: 72px;
+  border-radius: 12px;
+  background: #E5E5EA;
+  color: var(--ios-text-2);
+  font-weight: 700;
+  font-size: 15px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -700,9 +779,9 @@
 }
 
 .pja-item-title {
-  font-size: 14.5px;
-  font-weight: 800;
-  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ios-text);
 }
 
 .pja-item-tags {
@@ -713,36 +792,33 @@
 }
 
 .pja-tag {
-  font-size: 11.5px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 500;
   padding: 3px 8px;
-  border-radius: 6px;
-  background: #232938;
-  color: #DDD8CC;
+  border-radius: 7px;
+  background: var(--ios-surface);
+  color: var(--ios-text-2);
+  border: 1px solid rgba(60, 60, 67, 0.1);
 }
 
-.pja-tag.gold {
-  background: rgba(201, 162, 75, 0.2);
-  color: #F4D585;
-  border: 1px solid rgba(201, 162, 75, 0.4);
-}
-
-.pja-tag.player {
-  background: rgba(56, 189, 248, 0.16);
-  color: #7DD3FC;
+.pja-tag.accent {
+  background: var(--ios-accent-tint);
+  color: var(--ios-accent);
+  border-color: transparent;
+  font-weight: 600;
 }
 
 .pja-tracking-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
-  padding: 9px 12px;
-  border-radius: 10px;
-  background: rgba(201, 162, 75, 0.11);
-  border: 1px solid rgba(201, 162, 75, 0.35);
-  font-size: 12.5px;
-  color: #F4D585;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--ios-accent-tint);
+  font-size: 13px;
+  color: var(--ios-accent);
 }
 
 .pja-order-foot {
@@ -751,8 +827,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding-top: 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 10px;
+  border-top: 1px solid var(--ios-sep);
 }
 
 .pja-order-actions {
@@ -768,52 +844,55 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin: 22px 0 12px;
+  margin: 24px 0 10px;
 }
 
 .pja-section-title {
-  font-family: var(--font-serif, 'Space Grotesk', sans-serif);
-  font-size: 16px;
-  font-weight: 800;
-  color: #E7C97B;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ios-text-3);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
+  padding-left: 4px;
 }
 
 .pja-pack-card {
-  background: #12151C;
-  border: 1px solid rgba(201, 162, 75, 0.28);
-  border-radius: 16px;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  background: var(--ios-surface);
+  border: 1px solid rgba(60, 60, 67, 0.08);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .pja-pack-row {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px;
-  border-radius: 10px;
-  background: #181C26;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--ios-sep);
+  cursor: pointer;
+}
+
+.pja-pack-row:last-child {
+  border-bottom: none;
 }
 
 .pja-pack-check {
   width: 22px;
   height: 22px;
-  accent-color: #C9A24B;
+  accent-color: var(--ios-accent);
   flex-shrink: 0;
   cursor: pointer;
 }
 
-/* ---------- PRODUCTS (MINIMAL 1-MIN ADD + STOCK BY SIZE) ---------- */
+/* ---------- PRODUCTS (MINIMAL, UNLIMITED STOCK, iOS SWITCH) ---------- */
 .pja-card-box {
-  background: #12151C;
-  border: 1px solid rgba(201, 162, 75, 0.25);
-  border-radius: 16px;
-  padding: 16px;
-  margin-bottom: 18px;
+  background: var(--ios-surface);
+  border: 1px solid rgba(60, 60, 67, 0.08);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  margin-bottom: 20px;
 }
 
 .pja-form-grid {
@@ -825,66 +904,41 @@
 .pja-field {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
 }
 
 .pja-field label {
-  font-size: 12px;
-  font-weight: 700;
-  color: #C8C3B8;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ios-text-2);
 }
 
 .pja-input,
 .pja-select {
   width: 100%;
   min-height: 44px;
-  padding: 9px 12px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: #0B0E14;
-  color: #F4F1E8;
-  font-size: 16px; /* prevents iOS zoom/crash */
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--ios-sep);
+  background: var(--ios-bg);
+  color: var(--ios-text);
+  font-size: 16px; /* prevents iOS zoom */
   outline: none;
+  transition: background 0.14s ease, border-color 0.14s ease;
 }
 
 .pja-input:focus,
 .pja-select:focus {
-  border-color: #C9A24B;
+  background: var(--ios-surface);
+  border-color: var(--ios-accent);
 }
 
-.pja-stock-inputs {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 4px;
-}
-
-.pja-stock-cell {
-  background: #0B0E14;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 10px;
-  padding: 6px;
-  text-align: center;
-}
-
-.pja-stock-cell span {
-  display: block;
-  font-size: 11px;
-  font-weight: 800;
-  color: #C9A24B;
-  margin-bottom: 4px;
-}
-
-.pja-stock-cell input {
-  width: 100%;
-  text-align: center;
-  background: #151923;
-  color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 6px;
-  padding: 6px 4px;
-  font-size: 16px;
-  font-weight: 700;
+.pja-prod-list {
+  background: var(--ios-surface);
+  border: 1px solid rgba(60, 60, 67, 0.08);
+  border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
 }
 
 .pja-prod-row {
@@ -893,84 +947,95 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px;
-  border-radius: 14px;
-  background: #12151C;
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--ios-sep);
 }
 
-.pja-size-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 8px;
+.pja-prod-row:last-child {
+  border-bottom: none;
 }
 
-.pja-size-pill {
+.pja-prod-row.is-hidden {
+  opacity: 0.62;
+}
+
+/* Native Apple iOS Toggle Switch */
+.pja-ios-switch {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 8px;
-  border-radius: 8px;
-  background: #1B202C;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: 12px;
-  font-weight: 800;
-  color: #E5E1D6;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+  user-select: none;
 }
 
-.pja-size-pill.low {
-  background: rgba(220, 38, 38, 0.2);
-  border-color: #EF4444;
-  color: #FCA5A5;
+.pja-ios-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
 }
 
-.pja-size-pill.out {
-  background: rgba(153, 27, 27, 0.45);
-  border-color: #DC2626;
-  color: #FECACA;
+.pja-ios-track {
+  width: 51px;
+  height: 31px;
+  border-radius: 999px;
+  background: #E9E9EA;
+  position: relative;
+  transition: background 0.2s ease;
+  flex-shrink: 0;
 }
 
-.pja-size-pill input {
-  width: 42px;
-  background: #0B0E14;
-  color: inherit;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 5px;
-  padding: 2px 4px;
-  text-align: center;
-  font-size: 14px;
-  font-weight: 800;
+.pja-ios-track::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pja-ios-switch input:checked + .pja-ios-track {
+  background: var(--ios-green);
+}
+
+.pja-ios-switch input:checked + .pja-ios-track::after {
+  transform: translateX(20px);
 }
 
 /* ---------- EMPTY STATES ---------- */
 .pja-empty {
   text-align: center;
-  padding: 36px 20px;
-  border-radius: 16px;
-  background: #12151C;
-  border: 1px dashed rgba(201, 162, 75, 0.3);
-  color: #A6A196;
+  padding: 40px 20px;
+  border-radius: 18px;
+  background: var(--ios-surface);
+  border: 1px solid rgba(60, 60, 67, 0.08);
+  color: var(--ios-text-3);
 }
 
 .pja-empty-title {
   font-size: 16px;
-  font-weight: 800;
-  color: #F4F1E8;
-  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--ios-text);
+  margin-bottom: 4px;
 }
 
 .pja-empty-sub {
-  font-size: 13px;
-  color: #9A958A;
+  font-size: 14px;
+  color: var(--ios-text-3);
 }
 
-/* ---------- SUB-SHEET (SHIP ORDER / SEND NOTIFICATION) ---------- */
+/* ---------- iOS MODAL SHEETS (SHIP ORDER / NOTIFY) ---------- */
 .pja-sheet-backdrop {
   position: fixed;
   inset: 0;
   z-index: 2400;
-  background: rgba(0, 0, 0, 0.78);
+  background: rgba(0, 0, 0, 0.36);
   display: none;
   align-items: center;
   justify-content: center;
@@ -983,32 +1048,31 @@
 
 .pja-sheet {
   width: 100%;
-  max-width: 460px;
-  background: #12151C;
-  border: 1px solid rgba(201, 162, 75, 0.45);
-  border-radius: 18px;
+  max-width: 440px;
+  background: var(--ios-surface);
+  border-radius: 20px;
   padding: 20px;
-  color: #F4F1E8;
+  color: var(--ios-text);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
 .pja-sheet-title {
-  font-family: var(--font-serif, 'Space Grotesk', sans-serif);
   font-size: 18px;
-  font-weight: 800;
-  color: #E7C97B;
+  font-weight: 700;
+  color: var(--ios-text);
+  letter-spacing: -0.015em;
 }
 
 .pja-msg-preview {
-  background: #0B0E14;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
-  padding: 12px;
-  font-size: 13px;
+  background: var(--ios-bg);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 14px;
   line-height: 1.5;
-  color: #E5E1D6;
+  color: var(--ios-text-2);
   white-space: pre-wrap;
   max-height: 180px;
   overflow-y: auto;
@@ -1019,40 +1083,50 @@
   display: none;
 }
 
-/* ---------- RESPONSIVE MOBILE (390x844 TARGET) ---------- */
+/* ---------- RESPONSIVE MOBILE (390x844 iPhone PERFECT) ---------- */
 @media (max-width: 899px) {
   .pja-sidebar {
     display: none;
   }
 
   .pja-topbar {
-    padding: 12px 14px;
+    padding: 12px 16px;
   }
 
   .pja-topbar-title {
-    font-size: 17px;
+    font-size: 24px;
+  }
+
+  .pja-topbar-sub {
+    display: none;
   }
 
   .pja-scroll {
-    padding: 14px 12px 92px;
+    padding: 14px 16px 96px;
   }
 
   .pja-kpi-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 
   .pja-kpi:last-child {
     grid-column: span 2;
   }
 
+  .pja-kpi-val {
+    font-size: 22px;
+  }
+
   .pja-form-grid {
     grid-template-columns: 1fr;
   }
 
-  /* Responsive big readable cards for Clients & Payments tables on 390px phone */
+  /* Tables transform into iOS Settings grouped inset cards on phone */
   .pja-table-wrap {
     background: transparent;
     border: none;
+    box-shadow: none;
   }
 
   .pja-table thead {
@@ -1074,20 +1148,21 @@
   }
 
   .pja-table tbody tr {
-    background: #12151C;
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    border-radius: 14px;
-    padding: 12px 14px;
+    background: var(--ios-surface);
+    border: 1px solid rgba(60, 60, 67, 0.08);
+    border-radius: 16px;
+    padding: 4px 16px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   }
 
   .pja-table td {
-    padding: 5px 0;
+    padding: 10px 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    font-size: 13.5px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    gap: 12px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--ios-sep);
   }
 
   .pja-table td:last-child {
@@ -1096,20 +1171,22 @@
 
   .pja-table td::before {
     content: attr(data-label);
-    font-size: 11px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #9A958A;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ios-text-3);
     flex-shrink: 0;
   }
 
   .pja-table td[data-label="Client"],
   .pja-table td[data-label="Customer"] {
-    display: block;
-    padding-bottom: 8px;
-    border-bottom: 1px solid rgba(201, 162, 75, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
   }
+
+  .pja-chevron { display: inline-block; }
+  .pja-addr-text { text-align: right; }
 
   .pja-table td[data-label="Client"]::before,
   .pja-table td[data-label="Customer"]::before {
@@ -1124,8 +1201,10 @@
     z-index: 2250;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    background: #0E1117;
-    border-top: 1px solid rgba(201, 162, 75, 0.28);
+    background: rgba(249, 249, 251, 0.88);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-top: 1px solid var(--ios-sep);
     padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
   }
 
@@ -1136,41 +1215,43 @@
     align-items: center;
     justify-content: center;
     gap: 3px;
-    padding: 6px 2px;
+    min-height: 44px;
+    padding: 4px 2px;
     background: transparent;
     border: none;
-    color: #9A958A;
+    color: var(--ios-text-3);
     font-size: 10.5px;
-    font-weight: 700;
+    font-weight: 500;
     cursor: pointer;
   }
 
   .pja-bnav-btn svg {
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
     stroke: currentColor;
     fill: none;
-    stroke-width: 2;
+    stroke-width: 1.75;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
 
   .pja-bnav-btn.active {
-    color: #E7C97B;
+    color: var(--ios-accent);
+    font-weight: 600;
   }
 
   .pja-bnav-badge {
     position: absolute;
     top: 2px;
-    right: 12%;
+    right: 14%;
     min-width: 17px;
     height: 17px;
-    padding: 0 4px;
+    padding: 0 5px;
     border-radius: 999px;
-    background: #DC2626;
+    background: var(--ios-red);
     color: #FFFFFF;
     font-size: 10px;
-    font-weight: 800;
+    font-weight: 700;
     display: inline-flex;
     align-items: center;
     justify-content: center;
