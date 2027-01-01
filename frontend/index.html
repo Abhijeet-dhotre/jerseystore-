@@ -33,7 +33,7 @@
   <link rel="preload" as="image" href="images/rail__real-madrid-26-27-away__front.webp" />
   <link rel="preload" as="image" href="images/rail__barcelona__front.webp" />
 <link rel="preload" as="script" fetchpriority="high" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" />
-  <link rel="stylesheet" href="css/style.css?v=20270102j" />
+  <link rel="stylesheet" href="css/style.css?v=20270102k" />
   <link rel="stylesheet" href="css/admin.css" />
 </head>
 <body>
@@ -1268,7 +1268,7 @@
 
   <!-- External SDKs (deferred so UI never blocks) -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script defer src="js/app.js?v=20270102j"></script>
+  <script defer src="js/app.js?v=20270102k"></script>
   <script defer src="js/rail3d.js"></script>
   <script>
     // Lazy-load non-critical storefront services after first 3D frame path
@@ -2000,6 +2000,25 @@ document.addEventListener('click',function(e){
   var modal=document.getElementById('pjAdminModal');
   if(modal){modal.classList.remove('open');modal.classList.remove('active');modal.style.display='none';}
   document.body.style.overflow='';document.body.classList.remove('sp-open');
+  window.scrollTo(0,0);
+},true);
+</script>
+
+<style>
+.pja-brand{padding:6px 4px 18px!important;margin-bottom:10px!important;border-bottom:1px solid #ececf1}
+.pja-brand .brand-logo{display:inline-flex!important;flex-direction:column;align-items:flex-start}
+.pja-brand .brand-logo-sub{align-self:center}
+.pja-brand-sub{margin-top:10px!important}
+</style>
+<script>
+document.addEventListener('click',function(e){
+  var logo=e.target.closest('#pjaBrandLogo');
+  if(!logo)return;
+  e.preventDefault();e.stopPropagation();
+  var modal=document.getElementById('pjAdminModal');
+  if(modal){modal.style.display='';modal.classList.remove('open');}
+  document.body.classList.remove('pj-modal-open');
+  document.body.style.overflow='';
   window.scrollTo(0,0);
 },true);
 </script>
