@@ -6284,7 +6284,7 @@ body.sp-open{overflow:hidden !important}
 #seasonBackBtn{position:absolute;top:14px;left:40px;z-index:2}
 .sp-back-btn{background:#111;color:#fff;border:0;padding:11px 22px;cursor:pointer;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-family:var(--font-sans)}
 @media(max-width:900px){
-#seasonBackBtn{left:16px;top:12px;padding:8px 16px;font-size:12px;background:#fff;color:#111;border:1.5px solid #111;border-radius:999px;letter-spacing:.06em}
+#seasonBackBtn{display:none !important}
 #seasonPreview{top:calc(var(--mobile-header-h,58px) + env(safe-area-inset-top,0px));padding:16px 16px 50px}
 .sp-title{font-size:26px;margin:4px 0 16px}
 .sp-layout{display:block}
@@ -6310,11 +6310,6 @@ body.sp-open{overflow:hidden !important}
 .sp-search-wrap input{border:none;outline:none;font:inherit;font-size:14px;width:100%;background:transparent;color:#111}
 #spSearchBtn{display:none}
 @media(max-width:900px){
-.sp-search-wrap{display:none}
-#spSearchBtn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #111;background:#fff;color:#111;border-radius:999px;padding:9px 16px;font:inherit;font-size:13px;font-weight:700;letter-spacing:.04em;cursor:pointer}
-#spSearchBtn svg{width:17px;height:17px;fill:none;stroke:#111;stroke-width:2;stroke-linecap:round}
-#spSearchBtn.on{background:#111;color:#fff}
-#spSearchBtn.on svg{stroke:#fff}
-.sp-filters{display:none}
-#seasonPreview.sp-search-open .sp-filters{display:block}
+.sp-search-wrap{display:flex;min-width:0;flex:1}
+.sp-top{flex-wrap:nowrap}
 }
