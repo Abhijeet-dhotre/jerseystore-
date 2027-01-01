@@ -5686,9 +5686,7 @@
       position: fixed;
       inset: 0;
       z-index: 9500;
-      background: rgba(11, 16, 24, 0.62);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(11, 16, 24, 0.78);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -5802,7 +5800,7 @@
       border: 1.5px solid #DDD6C5;
       background: #FFFFFF;
       color: #141414;
-      font-size: 14px;
+      font-size: 16px;
       font-family: inherit;
       outline: none;
       transition: border-color 0.15s ease;
@@ -6845,7 +6843,7 @@
       <form id="pjLoginForm" novalidate>
         <div class="pj-field">
           <label for="pjLoginEmail">Email Address</label>
-          <input type="email" class="pj-input" id="pjLoginEmail" placeholder="you@example.com" autocomplete="email" required />
+          <input type="email" class="pj-input" id="pjLoginEmail" name="username" placeholder="you@example.com" autocomplete="username" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" required />
         </div>
         <div class="pj-field">
           <label for="pjLoginPassword">Password</label>
@@ -6867,7 +6865,7 @@
         </div>
         <div class="pj-field">
           <label for="pjRegEmail">Email Address</label>
-          <input type="email" class="pj-input" id="pjRegEmail" placeholder="aarav@example.com" autocomplete="email" required />
+          <input type="email" class="pj-input" id="pjRegEmail" name="email" placeholder="aarav@example.com" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" required />
         </div>
         <div class="pj-field">
           <label for="pjRegPhone">WhatsApp / Mobile</label>
@@ -8810,7 +8808,7 @@
         // Pause WebGL + cloth physics when tab is hidden, scrolled below hero, or showing a 2D photo
         const mobBuyOpen = document.body.classList.contains('mob-buy-open');
         const mobPhotoActive = mobBuyOpen && document.getElementById('mbpPhotoLayer')?.classList.contains('active');
-        if (document.hidden || railScene.classList.contains('photo-mode') || mobPhotoActive || (!heroStageVisible && !mobBuyOpen)) {
+        if (document.hidden || railScene.classList.contains('photo-mode') || mobPhotoActive || document.querySelector('.pj-modal-backdrop.open') || (!heroStageVisible && !mobBuyOpen)) {
           return;
         }
 
@@ -10683,6 +10681,8 @@
       });
 
       window.addEventListener('keydown', (e) => {
+        const __t = e.target;
+        if (e.key !== 'Escape' && __t && (__t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(__t.tagName || ''))) return;
         if (mobileMenuModal && mobileMenuModal.classList.contains('open')) {
           if (e.key === 'Escape') { closeMobileMenu(); return; }
         }
