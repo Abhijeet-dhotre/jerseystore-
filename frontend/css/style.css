@@ -6284,9 +6284,9 @@ body.sp-open{overflow:hidden !important}
 #seasonBackBtn{position:absolute;top:14px;left:40px;z-index:2}
 .sp-back-btn{background:#111;color:#fff;border:0;padding:11px 22px;cursor:pointer;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-family:var(--font-sans)}
 @media(max-width:900px){
-#seasonBackBtn{display:inline-flex !important;align-items:center;justify-content:center;width:42px;height:42px;padding:0;left:16px;top:10px;background:#111;color:#fff;border:none;border-radius:50%;font-size:0;line-height:1;box-shadow:0 6px 16px rgba(17,19,23,.22);cursor:pointer}
-#seasonBackBtn:active{transform:scale(.94)}
-#seasonBackBtn::before{content:'\2190';font-size:20px;font-weight:700;color:#fff}
+#seasonBackBtn{display:inline-flex !important;align-items:center;justify-content:center;width:40px;height:40px;padding:0;left:10px;top:8px;background:transparent;color:#111;border:none;border-radius:0;box-shadow:none;font-size:0;line-height:1;cursor:pointer}
+#seasonBackBtn:active{opacity:.55}
+#seasonBackBtn::before{content:'\2190';font-size:26px;font-weight:700;color:#111}
 #seasonPreview{top:calc(var(--mobile-header-h,58px) + env(safe-area-inset-top,0px));padding:16px 16px 50px}
 .sp-title{font-size:26px;margin:4px 0 16px}
 .sp-layout{display:block}
