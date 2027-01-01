@@ -722,7 +722,7 @@
                 <strong style="font-size:15px;color:#000000;">${esc(p.title)}</strong>
                 <span class="pja-status ${isVisible ? 'pja-status-Visible' : 'pja-status-Hidden'}">${isVisible ? 'Visible' : 'Hidden'}</span>
               </div>
-              <div class="pja-subtext">${esc(p.rack_name || 'Drop')} · Fan ${formatINR(p.fan_price || 999)} · Player ${formatINR(p.player_price || 1499)}</div>
+              <div class="pja-subtext">${esc(p.rack_name || 'Drop')} · Master Half ${formatINR(p.fan_price || 899)} · Master Full ${formatINR(p.player_price || 999)}${p.categories && p.categories.length ? ' · ' + p.categories.join(', ') : ''}</div>
             </div>
           </div>
           <div style="display:flex;align-items:center;gap:12px;">
@@ -1122,7 +1122,7 @@
       const title = (document.getElementById('pjCatTitle')?.value || '').trim();
       const team = (document.getElementById('pjCatTeam')?.value || '').trim();
       const leagueVal = (document.getElementById('pjCatLeague')?.value || 'la-liga|La Liga').split('|');
-      const fanPrice = Number(document.getElementById('pjCatPrice')?.value || 999);
+      const fanPrice = Number(document.getElementById('pjCatPrice')?.value || 899);
       const frontFile = document.getElementById('pjCatImgFront')?.files?.[0];
       const detailFile = document.getElementById('pjCatImgDetail')?.files?.[0];
       const msgEl = document.getElementById('pjCatMsg');
@@ -1158,7 +1158,7 @@
             rack_name: leagueVal[1],
             kit_label: 'New Drop',
             fan_price: fanPrice,
-            player_price: Math.max(fanPrice + 500, 1499),
+            player_price: fanPrice + 100,
             categories,
             img_front_url: imgFrontUrl,
             img_back_url: imgBackUrl,
@@ -1174,7 +1174,7 @@
             team,
             rack_name: leagueVal[1],
             fan_price: fanPrice,
-            player_price: Math.max(fanPrice + 500, 1499),
+            player_price: fanPrice + 100,
             categories,
             img_front_url: 'images/rail__real-madrid-26-27-home__front.webp',
             active: true
