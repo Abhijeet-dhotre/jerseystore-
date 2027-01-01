@@ -1291,7 +1291,8 @@
     </aside>
     <div>
       <div class="sp-top"><span id="spCount">26 products</span>
-      <label>Sort by <select id="spSort"><option value="featured">Featured</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="name">Alphabetically, A-Z</option></select></label></div>
+      <div class="sp-search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"></circle><line x1="20.5" y1="20.5" x2="16.4" y2="16.4"></line></svg><input id="spSearch" type="search" placeholder="Search jerseys or clubs..." aria-label="Search jerseys or clubs"></div>
+      <button type="button" id="spSearchBtn" aria-label="Search clubs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"></circle><line x1="20.5" y1="20.5" x2="16.4" y2="16.4"></line></svg><span>Search clubs</span></button></div>
       <p id="spEmpty" style="display:none;font-size:16px;font-weight:600;color:#555;padding:40px 0">Not available right now.</p>
       <div class="sp-grid" id="spGrid"><article class="sp-card" data-team="Argentina" data-price="899" data-name="ARGENTINA FIFA WORLD CUP 2026 PLAYER VERSION">
       <div class="sp-img"><img class="sp-front" src="images/bestseller__argentina-fifa-world-cup-2026__front.webp" alt="ARGENTINA FIFA WORLD CUP 2026 PLAYER VERSION" loading="lazy"><img class="sp-back" src="images/bestseller__argentina-fifa-world-cup-2026__back.webp" alt="" loading="lazy"></div>
@@ -1357,9 +1358,11 @@
   function apply(){
     var active=sec.querySelector('.sp-badge-item.on');
     var team=active?active.dataset.team:null;
+    var qEl=document.getElementById('spSearch');
+    var q=qEl?qEl.value.trim().toLowerCase():'';
     var n=0;
     [].forEach.call(grid.querySelectorAll('.sp-card'),function(card){
-      var show=!team||card.dataset.team===team;
+      var show=(!team||card.dataset.team===team)&&(!q||card.dataset.name.toLowerCase().indexOf(q)>-1||card.dataset.team.toLowerCase().indexOf(q)>-1);
       card.hidden=!show; if(show)n++;
     });
     document.getElementById('spCount').textContent=n+' products';var e=document.getElementById('spEmpty');if(e)e.style.display=n?'none':'block';
@@ -1370,12 +1373,12 @@
     if(!wasOn){b.classList.add('on');b.setAttribute('aria-pressed','true');}
     apply();
   });});
-  document.getElementById('spSort').addEventListener('change',function(e){
-    var cards=[].slice.call(grid.children), v=e.target.value;
-    if(v==='name')cards.sort(function(a,b){return a.dataset.name.localeCompare(b.dataset.name);});
-    if(v==='low')cards.sort(function(a,b){return a.dataset.price-b.dataset.price;});
-    if(v==='high')cards.sort(function(a,b){return b.dataset.price-a.dataset.price;});
-    cards.forEach(function(c){grid.appendChild(c);});
+  var spSearch=document.getElementById('spSearch');
+  if(spSearch)spSearch.addEventListener('input',apply);
+  var spSearchBtn=document.getElementById('spSearchBtn');
+  if(spSearchBtn)spSearchBtn.addEventListener('click',function(){
+    sec.classList.toggle('sp-search-open');
+    spSearchBtn.classList.toggle('on',sec.classList.contains('sp-search-open'));
   });
   window.openSeasonPreview=function(){
     ['mobileMenuModal','findTeamModal','bagModal'].forEach(function(id){var m=document.getElementById(id);if(m)m.classList.remove('open');});
