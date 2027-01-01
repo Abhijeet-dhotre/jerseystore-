@@ -1,0 +1,43 @@
+name: Unzip Admin iOS
+on:
+  push:
+    paths:
+      - pereira-jerseys-admin-ios.zip
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract allowed files and commit
+        run: |
+          set -euo pipefail
+          unzip -l pereira-jerseys-admin-ios.zip
+          rm -rf /tmp/unzip
+          mkdir -p /tmp/unzip
+          unzip -o pereira-jerseys-admin-ios.zip -d /tmp/unzip
+          find /tmp/unzip -type f | sort
+          python3 <<'PY'
+          import pathlib, shutil
+          root = pathlib.Path('/tmp/unzip')
+          targets = ['frontend/index.html', 'frontend/css/admin.css', 'frontend/js/admin.js']
+          files = [p for p in root.rglob('*') if p.is_file() and '__MACOSX' not in p.parts]
+          for t in targets:
+              exact = [p for p in files if p.relative_to(root).as_posix() == t or p.relative_to(root).as_posix().endswith('/' + t)]
+              cand = exact or [p for p in files if p.name == pathlib.Path(t).name]
+              if len(cand) != 1:
+                  raise SystemExit(f'Expected exactly 1 match for {t}, found {cand}')
+              dest = pathlib.Path(t)
+              dest.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copyfile(cand[0], dest)
+              print(t, '<-', cand[0])
+          PY
+          rm pereira-jerseys-admin-ios.zip
+          rm .github/workflows/unzip-admin-ios.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add frontend/index.html frontend/css/admin.css frontend/js/admin.js pereira-jerseys-admin-ios.zip .github/workflows/unzip-admin-ios.yml
+          git status --short
+          git commit -m 'Admin iOS premium UI, remove stock unlimited'
+          git push
