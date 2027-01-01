@@ -33,7 +33,7 @@
   <link rel="preload" as="image" href="images/rail__real-madrid-26-27-away__front.webp" />
   <link rel="preload" as="image" href="images/rail__barcelona__front.webp" />
 <link rel="preload" as="script" fetchpriority="high" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" />
-  <link rel="stylesheet" href="css/style.css?v=20270102y" />
+  <link rel="stylesheet" href="css/style.css?v=20270102z" />
   <link rel="stylesheet" href="css/admin.css" />
 </head>
 <body>
@@ -1268,7 +1268,7 @@
 
   <!-- External SDKs (deferred so UI never blocks) -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script defer src="js/app.js?v=20270102y"></script>
+  <script defer src="js/app.js?v=20270102z"></script>
   <script defer src="js/rail3d.js"></script>
   <script>
     // Lazy-load non-critical storefront services after first 3D frame path
@@ -2397,6 +2397,31 @@ document.addEventListener('click',function(e){
     }
   }
   fixBtn();setInterval(fixBtn,1000);
+})();
+</script>
+
+<style>
+#openAuthBtn.is-signed-in{
+  width:40px!important;height:40px!important;min-width:40px!important;padding:0!important;
+  border-radius:50%!important;background:#111!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  border:2px solid #C9A24B!important;box-shadow:none!important;
+}
+#openAuthBtn.is-signed-in #authHeaderLabel,
+#openAuthBtn.is-signed-in #authHeaderIcon{display:none!important}
+#openAuthBtn.is-signed-in #authHeaderAvatar{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:100%!important;border-radius:50%!important;background:transparent!important;
+  color:#fff!important;font-family:var(--font-sans)!important;font-size:16px!important;font-weight:800!important;
+}
+</style>
+<script>
+(function(){
+  function fixBtn(){
+    var av=document.getElementById('authHeaderAvatar');
+    if(av&&av.textContent.trim().length>1)av.textContent=av.textContent.trim()[0].toUpperCase();
+  }
+  fixBtn();setInterval(fixBtn,800);
 })();
 </script>
 </body>
