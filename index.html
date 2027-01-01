@@ -6854,7 +6854,7 @@
         </div>
         <div class="pj-msg" id="pjLoginMsg"></div>
         <button type="submit" class="pj-btn" id="pjLoginSubmit">Sign In</button>
-        <button type="button" class="pj-btn ghost" id="pjForgotBtn" style="margin-top:8px;">Forgot password?</button>
+        <button type="button" class="pj-btn ghost" id="pjForgotBtn" style="margin-top:8px;">Forgot password?</button><button type="button" class="pj-btn ghost pj-google-btn" data-google-login style="margin-top:10px;">Continue with Google</button>
       </form>
 
       <!-- REGISTER FORM (CLIENT ROLE ONLY) -->
@@ -6879,7 +6879,7 @@
           </div>
         </div>
         <div class="pj-msg" id="pjRegMsg"></div>
-        <button type="submit" class="pj-btn" id="pjRegSubmit">Create Client Account</button>
+        <button type="submit" class="pj-btn" id="pjRegSubmit">Create Client Account</button><button type="button" class="pj-btn ghost pj-google-btn" data-google-login style="margin-top:10px;">Continue with Google</button>
       </form>
 </div>
 </div>
@@ -12080,7 +12080,7 @@
           const meta = currentUser.user_metadata || {};
           const insertRes = await sb.from('profiles').insert({
             id: currentUser.id,
-            full_name: meta.full_name || '',
+            full_name: meta.full_name || meta.name || '',
             phone: meta.phone || ''
           }).select('*').maybeSingle();
           if (!insertRes.error) currentProfile = insertRes.data;
@@ -12089,7 +12089,7 @@
         prefillCheckoutFromSession();
       }
 
-      loginForm?.addEventListener('submit', async (e) => {
+      document.querySelectorAll('[data-google-login]').forEach(function(b){b.addEventListener('click',async function(){if(!sb){alert('Login service could not load. Please refresh and try again.');return;}b.disabled=true;var r=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin+window.location.pathname}});if(r.error){b.disabled=false;alert('Google sign-in failed: '+r.error.message);}});}); loginForm?.addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!sb) { setMsg('pjLoginMsg', 'Login service could not load. Please refresh and try again.'); return; }
         const email = (document.getElementById('pjLoginEmail')?.value || '').trim().toLowerCase();
@@ -12152,7 +12152,7 @@
           });
           if (error) throw error;
           if (!data.session) {
-            setMsg('pjRegMsg', 'Account created. Please confirm your email, then sign in.', true);
+            setMsg('pjRegMsg', 'Account created. Please check your email and click the verification link, then sign in.', true);
             switchAuthMode('login');
             const eEl = document.getElementById('pjLoginEmail');
             if (eEl) eEl.value = email;
@@ -12564,5 +12564,5 @@
     </script>
 
     <div class="avv-toast" id="avvToast" role="status" aria-live="polite"></div>
-</body>
+<footer id="privacy" style="position:relative;z-index:5;padding:24px;text-align:center;font-size:13px;line-height:1.6;"><h2>Pereira Jerseys Privacy Policy</h2><p>We use your account name, email, phone, delivery address and order details only to process orders, provide support and manage your account. If you sign in with Google, Google shares your name and email address with us for account creation and sign-in. We do not sell your personal information. For privacy questions or account deletion, contact abhijeetdhotre2365@gmail.com.</p></footer></body>
 </html>
