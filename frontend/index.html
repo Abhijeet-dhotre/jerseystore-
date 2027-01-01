@@ -33,7 +33,7 @@
   <link rel="preload" as="image" href="images/rail__real-madrid-26-27-away__front.webp" />
   <link rel="preload" as="image" href="images/rail__barcelona__front.webp" />
 <link rel="preload" as="script" fetchpriority="high" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" />
-  <link rel="stylesheet" href="css/style.css?v=20270101k" />
+  <link rel="stylesheet" href="css/style.css?v=20270101l" />
   <link rel="stylesheet" href="css/admin.css" />
 </head>
 <body>
@@ -1266,7 +1266,7 @@
 
   <!-- External SDKs (deferred so UI never blocks) -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script defer src="js/app.js?v=20270101k"></script>
+  <script defer src="js/app.js?v=20270101l"></script>
   <script defer src="js/rail3d.js"></script>
   <script>
     // Lazy-load non-critical storefront services after first 3D frame path
@@ -1394,8 +1394,8 @@
     s.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();apply();s.blur();}});
     s.addEventListener('focus',function(){
       if(window.innerWidth<=900){setTimeout(function(){
-        var wrap=s.closest('.sp-search-wrap');
-        if(wrap){var y=wrap.getBoundingClientRect().top-sec.getBoundingClientRect().top+sec.scrollTop-64;sec.scrollTo({top:Math.max(0,y),behavior:'smooth'});}
+        var topRow=s.closest('.sp-top');
+        if(topRow){var y=0,el=topRow;while(el&&el!==sec){y+=el.offsetTop;el=el.offsetParent;}sec.scrollTo({top:Math.max(0,y-64),behavior:'smooth'});}
       },250);}
     });
   }
@@ -1438,8 +1438,8 @@
     spSearch.addEventListener('focus',function(){
       if(window.innerWidth<=900){
         setTimeout(function(){
-          var wrap=spSearch.closest('.sp-search-wrap');
-          if(wrap){var y=wrap.getBoundingClientRect().top-sec.getBoundingClientRect().top+sec.scrollTop-64;sec.scrollTo({top:Math.max(0,y),behavior:'smooth'});}
+          var topRow=spSearch.closest('.sp-top');
+          if(topRow){var y=0,el=topRow;while(el&&el!==sec){y+=el.offsetTop;el=el.offsetParent;}sec.scrollTo({top:Math.max(0,y-64),behavior:'smooth'});}
         },250);
       }
     });
