@@ -6317,7 +6317,7 @@ body.sp-open{overflow:hidden !important}
 .sp-top{flex-wrap:nowrap}
 }
 
-@media(max-width:900px){.sp-grid{min-height:55vh}.sp-top{position:sticky;top:0;background:#fff;z-index:4;padding:8px 0}}
+@media(max-width:900px){.sp-grid{min-height:55vh}.sp-top{position:sticky;top:-16px;background:#fff;z-index:6;padding:12px 0 10px;margin-top:0;box-shadow:0 10px 18px -12px rgba(17,19,23,.25)}}
 button,input,select,textarea{font-family:var(--font-sans)}
 #bagModal,#findTeamModal,#pjAuthModal,#pjClientModal,#pjAdminModal,#pjRecoveryModal,#mobileMenuModal{font-family:var(--font-sans)}
 #bagModal h2,#bagModal h3,#findTeamModal h2,#pjAuthModal h2,#pjClientModal h2,#pjAdminModal h2,#pjRecoveryModal h2{font-family:var(--font-serif);letter-spacing:-0.015em}
