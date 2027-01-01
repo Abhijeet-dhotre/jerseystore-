@@ -21,26 +21,15 @@
   <meta name="twitter:image" content="https://jerseystore.axrabhijeet.workers.dev/images/bestseller__real-madrid-26-27-home__front.webp" />
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-  <!-- Critical 3D Path Preloads -->
-  <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin fetchpriority="high" />
-  <link rel="preload" as="script" href="js/app.min.js" fetchpriority="high" />
-  <link rel="preload" as="script" href="js/rail3d.min.js" fetchpriority="high" />
-  <link rel="preload" as="image" type="image/webp" href="images/rail__real-madrid-26-27-home__front.webp" fetchpriority="high" />
-  <link rel="preload" as="image" type="image/webp" href="images/rail__real-madrid-away__front.webp" />
-  <link rel="preload" as="image" type="image/webp" href="images/rail__real-madrid-26-27-away__front.webp" />
-  <link rel="preload" as="image" type="image/webp" href="images/rail__barcelona__front.webp" />
-
-  <!-- Inline Critical Hero CSS (instant first paint) -->
-  <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;background:#0B1E2C;color:#F3EFE3;-webkit-font-smoothing:antialiased;overflow-x:hidden}.site-header{position:fixed;top:0;left:0;right:0;z-index:50}.announcement-bar{background:#0B1E2C;color:#F3EFE3;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:7px 12px;border-bottom:1px solid rgba(255,255,255,.08)}.nav-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 24px}.brand-logo{font-family:'Anton',Impact,sans-serif;font-size:21px;letter-spacing:.08em;color:inherit;text-decoration:none}.hero-stage{position:relative;width:100%;height:100dvh;min-height:600px;overflow:hidden;background:#0B1E2C;display:flex;flex-direction:column}.hero-bg-layer{position:absolute;inset:0;z-index:0;background:#0B1E2C}.rail-scene{position:relative;flex:1;width:100%;min-height:0;z-index:2;overflow:hidden}#jersey-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:3}.giant-word{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:'Anton',Impact,sans-serif;font-size:clamp(96px,22vw,280px);line-height:.88;letter-spacing:.02em;color:#C9A24B;opacity:.22;pointer-events:none;user-select:none;white-space:nowrap;z-index:1}.mbp-sticky-bar,.pj-modal-backdrop,.modal-backdrop,.mob-qa-backdrop,.size-chart-modal{display:none}.pj-modal-backdrop.open,.modal-backdrop.open,.mob-qa-backdrop.open,.size-chart-modal.open{display:flex}</style>
-
-  <!-- Non-blocking Full Stylesheet & Fonts -->
-  <link rel="preload" href="css/style.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="css/style.min.css" /></noscript>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" fetchpriority="high" href="images/rail__real-madrid-26-27-home__front.jpg" />
+  <link rel="preload" as="image" href="images/rail__real-madrid-away__front.jpg" />
+  <link rel="preload" as="image" href="images/rail__real-madrid-26-27-away__front.jpg" />
+  <link rel="preload" as="image" href="images/rail__barcelona__front.jpg" />
+<link rel="preload" as="script" fetchpriority="high" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
 
@@ -114,7 +103,7 @@
       </div>
 
       <canvas id="jersey-canvas"></canvas>
-        <div class="rail-2d-fallback" id="rail2dFallback" aria-hidden="true"><img id="rail2dFallbackImg" src="" alt="Jersey preview" /></div>
+        <div class="rail-2d-fallback" id="rail2dFallback" aria-hidden="true"><img id="rail2dFallbackImg" src="images/rail__real-madrid-26-27-home__front.jpg" fetchpriority="high" alt="Jersey preview" /></div>
 
       <button type="button" class="rack-edge-arrow left" id="prevRackBtn" aria-label="Previous rack">
         <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
@@ -147,7 +136,7 @@
           <span class="swing-tag-hole" id="swingTagHole" aria-hidden="true"></span>
           <div class="swing-tag-body">
             <div class="tag-header">
-              <h2 class="tag-team-title" id="tagTeamTitle">Liverpool</h2>
+              <h2 class="tag-team-title" id="tagTeamTitle">Real Madrid 26/27 Home</h2>
               <div class="tag-kit-subtitle" id="tagKitCount">2025/26 Home kit</div>
             </div>
 
@@ -211,7 +200,7 @@
 
       <div class="bottom-controls" id="bottomControls">
         <div class="bottom-left">
-          <div class="team-name-display" id="teamNameDisplay">Liverpool</div>
+          <div class="team-name-display" id="teamNameDisplay">Real Madrid 26/27 Home</div>
           <div class="team-meta-display" id="teamMetaDisplay">4 kits from ₹999</div>
         </div>
 
@@ -1049,56 +1038,25 @@
     </div>
   </footer>
 
-  <!-- CRITICAL 3D PATH ONLY (Zero Supabase/Razorpay blocking) -->
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin></script>
-  <script defer src="js/app.min.js"></script>
-  <script defer src="js/rail3d.min.js"></script>
-
-  <!-- Lazy-load Supabase + Checkout + Auth after load/idle (or immediately on Account/Bag click) -->
+  <!-- External SDKs (deferred so UI never blocks) -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/rail3d.js"></script>
   <script>
-    (function () {
-      var loaded = false;
-      function loadScript(src, cb) {
-        var s = document.createElement('script');
-        s.src = src;
-        s.async = false;
-        if (cb) s.onload = cb;
-        document.body.appendChild(s);
-      }
-      function bootDeferredServices(callback) {
-        if (loaded) { if (callback) callback(); return; }
-        loaded = true;
-        loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', function () {
-          loadScript('js/checkout.min.js', function () {
-            loadScript('js/auth.min.js', function () {
-              if (callback) callback();
-            });
-          });
-        });
-      }
-      window.__PJ_ENSURE_SERVICES = bootDeferredServices;
-      // If user clicks Account or Bag before idle fires, boot services immediately
-      ['openAuthBtn', 'mmUnifiedAuthBtn', 'openBagBtn'].forEach(function (id) {
-        var el = document.getElementById(id);
-        if (el) el.addEventListener('click', function () {
-          if (!loaded) bootDeferredServices(function () {
-            if (id === 'openBagBtn') window.PereiraCheckout?.renderBagModal?.();
-            else window.PereiraAuth?.openAccount?.();
-          });
-        }, { once: true });
-      });
-      // Otherwise boot cleanly after window load + idle (or immediately if returning from OAuth/recovery)
-      var isAuthReturn = /access_token=|code=|type=recovery/.test(location.hash + location.search);
-      if (isAuthReturn) {
-        window.addEventListener('DOMContentLoaded', function () { bootDeferredServices(); });
-      } else {
-        window.addEventListener('load', function () {
-          (window.requestIdleCallback || function (fn) { setTimeout(fn, 250); })(function () {
-            bootDeferredServices();
-          }, { timeout: 1200 });
-        });
-      }
-    })();
+    // Lazy-load non-critical storefront services after first 3D frame path
+    window.addEventListener('load', function () {
+      var load = function () {
+        var seq = ['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', 'js/checkout.js', 'js/auth.js'];
+        (function next(i) {
+          if (i >= seq.length) return;
+          var sc = document.createElement('script');
+          sc.src = seq[i];
+          sc.onload = sc.onerror = function () { next(i + 1); };
+          document.body.appendChild(sc);
+        })(0);
+      };
+      if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 1500 }); else setTimeout(load, 300);
+    });
   </script>
 </body>
 </html>
