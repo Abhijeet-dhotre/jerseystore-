@@ -337,8 +337,17 @@
     }
 
     if (typeof window.Razorpay === 'undefined') {
-      showCheckoutMessage('Razorpay checkout script is still loading or blocked. Please disable ad-blockers and retry.');
-      return;
+      try {
+        await new Promise(function (resolve, reject) {
+          var sc = document.createElement('script');
+          sc.src = 'https://checkout.razorpay.com/v1/checkout.js';
+          sc.onload = resolve; sc.onerror = reject;
+          document.body.appendChild(sc);
+        });
+      } catch (e) {
+        showCheckoutMessage('Razorpay checkout script is blocked. Please disable ad-blockers and retry.');
+        return;
+      }
     }
 
     const itemsPayload = state.bag.map(it => ({
