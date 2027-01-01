@@ -206,11 +206,11 @@
           label: 'La Liga',
           defaultIndex: 0,
           teams: [
-            { name: 'Real Madrid 26/27 Home', word: 'MADRID', textureKey: 'real_madrid_home', bg: '#0B1E2C', wordColor: '#C9A24B', textMode: 'cream', jerseyColor: '#F4F4F2', swatchColor: '#F4F4F2', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 26/27', color: '#F4F4F2', price: 999 }] },
-            { name: 'Real Madrid Away', word: 'MADRID', textureKey: 'real_madrid_away', bg: '#F3EFE3', wordColor: '#1B2A4A', textMode: 'ink', jerseyColor: '#1B2A4A', swatchColor: '#1B2A4A', kitsCount: 1, basePrice: 999, kits: [{ label: 'Away 25/26', color: '#1B2A4A', price: 999 }] },
-            { name: 'Real Madrid 26/27 Away', word: 'MADRID', textureKey: 'real_madrid_third', bg: '#F3EFE3', wordColor: '#0E4D45', textMode: 'ink', jerseyColor: '#0E4D45', swatchColor: '#0E4D45', kitsCount: 1, basePrice: 999, kits: [{ label: 'Away 26/27', color: '#0E4D45', price: 999 }] },
-            { name: 'Barcelona', word: 'BARCELONA', textureKey: 'barcelona', bg: '#0A205E', wordColor: '#C8102E', textMode: 'cream', jerseyColor: '#15326B', swatchColor: '#15326B', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#15326B', price: 999 }] },
-            { name: 'Real Madrid Special', word: 'MADRID', textureKey: 'real_madrid_pink', bg: '#160A10', wordColor: '#C21E56', textMode: 'cream', jerseyColor: '#B0214D', swatchColor: '#B0214D', kitsCount: 1, basePrice: 999, kits: [{ label: 'Special Edition 25/26', color: '#B0214D', price: 999 }] }
+            { name: 'Real Madrid 26/27 Home', word: 'MADRID', textureKey: 'real_madrid_home', bg: '#0B1E2C', wordColor: '#C9A24B', textMode: 'cream', jerseyColor: '#F4F4F2', swatchColor: '#F4F4F2', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 26/27', color: '#F4F4F2', price: 899 }] },
+            { name: 'Real Madrid Away', word: 'MADRID', textureKey: 'real_madrid_away', bg: '#FFFFFF', wordColor: '#1B2A4A', textMode: 'ink', jerseyColor: '#1B2A4A', swatchColor: '#1B2A4A', kitsCount: 1, basePrice: 999, kits: [{ label: 'Away 25/26', color: '#1B2A4A', price: 899 }] },
+            { name: 'Real Madrid 26/27 Away', word: 'MADRID', textureKey: 'real_madrid_third', bg: '#FFFFFF', wordColor: '#0E4D45', textMode: 'ink', jerseyColor: '#0E4D45', swatchColor: '#0E4D45', kitsCount: 1, basePrice: 999, kits: [{ label: 'Away 26/27', color: '#0E4D45', price: 899 }] },
+            { name: 'Barcelona', word: 'BARCELONA', textureKey: 'barcelona', bg: '#0A205E', wordColor: '#C8102E', textMode: 'cream', jerseyColor: '#15326B', swatchColor: '#15326B', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#15326B', price: 899 }] },
+            { name: 'Real Madrid Special', word: 'MADRID', textureKey: 'real_madrid_pink', bg: '#160A10', wordColor: '#C21E56', textMode: 'cream', jerseyColor: '#B0214D', swatchColor: '#B0214D', kitsCount: 1, basePrice: 999, kits: [{ label: 'Special Edition 25/26', color: '#B0214D', price: 899 }] }
           ]
         },
         {
@@ -218,12 +218,12 @@
           label: 'Premier League',
           defaultIndex: 2,
           teams: [
-            { name: 'Manchester United 26/27 Home', word: 'UNITED', textureKey: 'man_utd', bg: '#0D0D0F', wordColor: '#DA291C', textMode: 'cream', jerseyColor: '#DA291C', swatchColor: '#DA291C', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 26/27', color: '#DA291C', price: 999 }] },
-            { name: 'Manchester City 26/27 Home', word: 'CITY', textureKey: 'man_city', bg: '#0B1E2C', wordColor: '#6CABDD', textMode: 'cream', jerseyColor: '#6CABDD', swatchColor: '#6CABDD', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 26/27', color: '#6CABDD', price: 999 }] },
-            { name: 'Arsenal', word: 'ARSENAL', textureKey: 'arsenal', bg: '#F3EFE3', wordColor: '#EF0107', textMode: 'ink', jerseyColor: '#D91920', swatchColor: '#D91920', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 26/27', color: '#D91920', price: 999 }] },
-            { name: 'Liverpool', word: 'LIVERPOOL', textureKey: 'liverpool', bg: '#F3EFE3', wordColor: '#C8102E', textMode: 'ink', jerseyColor: '#C8102E', swatchColor: '#C8102E', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 26/27', color: '#C8102E', price: 999 }] },
-            { name: 'Chelsea', word: 'CHELSEA', textureKey: 'chelsea', bg: '#0B1E2C', wordColor: '#034694', textMode: 'cream', jerseyColor: '#034694', swatchColor: '#034694', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#034694', price: 999 }] },
-            { name: 'Aston Villa', word: 'VILLA', textureKey: 'aston_villa', bg: '#F3EFE3', wordColor: '#670E36', textMode: 'ink', jerseyColor: '#670E36', swatchColor: '#670E36', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#670E36', price: 999 }] }
+            { name: 'Manchester United 26/27 Home', word: 'UNITED', textureKey: 'man_utd', bg: '#0D0D0F', wordColor: '#DA291C', textMode: 'cream', jerseyColor: '#DA291C', swatchColor: '#DA291C', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 26/27', color: '#DA291C', price: 899 }] },
+            { name: 'Manchester City 26/27 Home', word: 'CITY', textureKey: 'man_city', bg: '#0B1E2C', wordColor: '#6CABDD', textMode: 'cream', jerseyColor: '#6CABDD', swatchColor: '#6CABDD', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 26/27', color: '#6CABDD', price: 899 }] },
+            { name: 'Arsenal', word: 'ARSENAL', textureKey: 'arsenal', bg: '#FFFFFF', wordColor: '#EF0107', textMode: 'ink', jerseyColor: '#D91920', swatchColor: '#D91920', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 26/27', color: '#D91920', price: 899 }] },
+            { name: 'Liverpool', word: 'LIVERPOOL', textureKey: 'liverpool', bg: '#FFFFFF', wordColor: '#C8102E', textMode: 'ink', jerseyColor: '#C8102E', swatchColor: '#C8102E', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 26/27', color: '#C8102E', price: 899 }] },
+            { name: 'Chelsea', word: 'CHELSEA', textureKey: 'chelsea', bg: '#0B1E2C', wordColor: '#034694', textMode: 'cream', jerseyColor: '#034694', swatchColor: '#034694', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#034694', price: 899 }] },
+            { name: 'Aston Villa', word: 'VILLA', textureKey: 'aston_villa', bg: '#FFFFFF', wordColor: '#670E36', textMode: 'ink', jerseyColor: '#670E36', swatchColor: '#670E36', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#670E36', price: 899 }] }
           ]
         },
         {
@@ -231,12 +231,12 @@
           label: 'Serie A',
           defaultIndex: 0,
           teams: [
-            { name: 'AC Milan', word: 'MILAN', textureKey: 'ac_milan', bg: '#0D0D0F', wordColor: '#FB090B', textMode: 'cream', jerseyColor: '#9E1B20', swatchColor: '#9E1B20', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 26/27', color: '#9E1B20', price: 999 }] },
-            { name: 'Inter Milan', word: 'INTER', textureKey: 'inter_milan', bg: '#0B1E2C', wordColor: '#1B56B8', textMode: 'cream', jerseyColor: '#010E80', swatchColor: '#010E80', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#010E80', price: 999 }] },
-            { name: 'Juventus', word: 'JUVE', textureKey: 'juventus', bg: '#0D0D0F', wordColor: '#EAE6DC', textMode: 'cream', jerseyColor: '#1A1A1A', swatchColor: '#1A1A1A', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#1A1A1A', price: 999 }] },
-            { name: 'AS Roma', word: 'ROMA', textureKey: 'as_roma', bg: '#F3EFE3', wordColor: '#8E1F2F', textMode: 'ink', jerseyColor: '#8E1F2F', swatchColor: '#8E1F2F', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#8E1F2F', price: 999 }] },
-            { name: 'Napoli', word: 'NAPOLI', textureKey: 'napoli', bg: '#0B1E2C', wordColor: '#12A0D7', textMode: 'cream', jerseyColor: '#12A0D7', swatchColor: '#12A0D7', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#12A0D7', price: 999 }] },
-            { name: 'Como 1907 26/27 Home', word: 'COMO', textureKey: 'como', bg: '#F3EFE3', wordColor: '#0055A4', textMode: 'ink', jerseyColor: '#0055A4', swatchColor: '#0055A4', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 26/27', color: '#0055A4', price: 999 }] }
+            { name: 'AC Milan', word: 'MILAN', textureKey: 'ac_milan', bg: '#0D0D0F', wordColor: '#FB090B', textMode: 'cream', jerseyColor: '#9E1B20', swatchColor: '#9E1B20', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 26/27', color: '#9E1B20', price: 899 }] },
+            { name: 'Inter Milan', word: 'INTER', textureKey: 'inter_milan', bg: '#0B1E2C', wordColor: '#1B56B8', textMode: 'cream', jerseyColor: '#010E80', swatchColor: '#010E80', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#010E80', price: 899 }] },
+            { name: 'Juventus', word: 'JUVE', textureKey: 'juventus', bg: '#0D0D0F', wordColor: '#EAE6DC', textMode: 'cream', jerseyColor: '#1A1A1A', swatchColor: '#1A1A1A', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#1A1A1A', price: 899 }] },
+            { name: 'AS Roma', word: 'ROMA', textureKey: 'as_roma', bg: '#FFFFFF', wordColor: '#8E1F2F', textMode: 'ink', jerseyColor: '#8E1F2F', swatchColor: '#8E1F2F', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#8E1F2F', price: 899 }] },
+            { name: 'Napoli', word: 'NAPOLI', textureKey: 'napoli', bg: '#0B1E2C', wordColor: '#12A0D7', textMode: 'cream', jerseyColor: '#12A0D7', swatchColor: '#12A0D7', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#12A0D7', price: 899 }] },
+            { name: 'Como 1907 26/27 Home', word: 'COMO', textureKey: 'como', bg: '#FFFFFF', wordColor: '#0055A4', textMode: 'ink', jerseyColor: '#0055A4', swatchColor: '#0055A4', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 26/27', color: '#0055A4', price: 899 }] }
           ]
         },
         {
@@ -244,11 +244,11 @@
           label: 'Europe',
           defaultIndex: 0,
           teams: [
-            { name: 'Bayern Munich 26/27 Home', word: 'BAYERN', textureKey: 'bayern', bg: '#F3EFE3', wordColor: '#DC052D', textMode: 'ink', jerseyColor: '#DC052D', swatchColor: '#DC052D', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 26/27', color: '#DC052D', price: 999 }] },
-            { name: 'Borussia Dortmund', word: 'BVB', textureKey: 'dortmund', bg: '#0D0D0F', wordColor: '#FDE100', textMode: 'cream', jerseyColor: '#FDE100', swatchColor: '#FDE100', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#FDE100', price: 999 }] },
-            { name: 'PSG', word: 'PARIS', textureKey: 'psg', bg: '#F3EFE3', wordColor: '#004170', textMode: 'ink', jerseyColor: '#0B234A', swatchColor: '#0B234A', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#0B234A', price: 999 }] },
-            { name: 'Ajax', word: 'AJAX', textureKey: 'ajax', bg: '#F3EFE3', wordColor: '#D2122E', textMode: 'ink', jerseyColor: '#D2122E', swatchColor: '#D2122E', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#D2122E', price: 999 }] },
-            { name: 'Celtic', word: 'CELTIC', textureKey: 'celtic', bg: '#F3EFE3', wordColor: '#018749', textMode: 'ink', jerseyColor: '#018749', swatchColor: '#018749', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#018749', price: 999 }] }
+            { name: 'Bayern Munich 26/27 Home', word: 'BAYERN', textureKey: 'bayern', bg: '#FFFFFF', wordColor: '#DC052D', textMode: 'ink', jerseyColor: '#DC052D', swatchColor: '#DC052D', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 26/27', color: '#DC052D', price: 899 }] },
+            { name: 'Borussia Dortmund', word: 'BVB', textureKey: 'dortmund', bg: '#0D0D0F', wordColor: '#FDE100', textMode: 'cream', jerseyColor: '#FDE100', swatchColor: '#FDE100', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#FDE100', price: 899 }] },
+            { name: 'PSG', word: 'PARIS', textureKey: 'psg', bg: '#FFFFFF', wordColor: '#004170', textMode: 'ink', jerseyColor: '#0B234A', swatchColor: '#0B234A', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#0B234A', price: 899 }] },
+            { name: 'Ajax', word: 'AJAX', textureKey: 'ajax', bg: '#FFFFFF', wordColor: '#D2122E', textMode: 'ink', jerseyColor: '#D2122E', swatchColor: '#D2122E', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#D2122E', price: 899 }] },
+            { name: 'Celtic', word: 'CELTIC', textureKey: 'celtic', bg: '#FFFFFF', wordColor: '#018749', textMode: 'ink', jerseyColor: '#018749', swatchColor: '#018749', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#018749', price: 899 }] }
           ]
         },
         {
@@ -256,11 +256,11 @@
           label: 'World & Cult',
           defaultIndex: 0,
           teams: [
-            { name: 'Al Nassr', word: 'NASSR', textureKey: 'al_nassr', bg: '#0B1E2C', wordColor: '#F7D117', textMode: 'cream', jerseyColor: '#F7D117', swatchColor: '#F7D117', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#F7D117', price: 999 }] },
-            { name: 'Inter Miami Home', word: 'MIAMI', textureKey: 'inter_miami_home', bg: '#0D0D0F', wordColor: '#F59BB3', textMode: 'cream', jerseyColor: '#F59BB3', swatchColor: '#F59BB3', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#F59BB3', price: 999 }] },
-            { name: 'Inter Miami Away', word: 'MIAMI', textureKey: 'inter_miami_away', bg: '#0B0B0D', wordColor: '#F472B6', textMode: 'cream', jerseyColor: '#141416', swatchColor: '#141416', kitsCount: 1, basePrice: 999, kits: [{ label: 'Away 25/26', color: '#141416', price: 999 }] },
-            { name: 'Boca Juniors', word: 'BOCA', textureKey: 'boca', bg: '#0B1E2C', wordColor: '#F3B229', textMode: 'cream', jerseyColor: '#0033A0', swatchColor: '#0033A0', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#0033A0', price: 999 }] },
-            { name: 'Venezia', word: 'VENEZIA', textureKey: 'venezia', bg: '#0D0D0F', wordColor: '#E07A22', textMode: 'cream', jerseyColor: '#141414', swatchColor: '#141414', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#141414', price: 999 }] }
+            { name: 'Al Nassr', word: 'NASSR', textureKey: 'al_nassr', bg: '#0B1E2C', wordColor: '#F7D117', textMode: 'cream', jerseyColor: '#F7D117', swatchColor: '#F7D117', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#F7D117', price: 899 }] },
+            { name: 'Inter Miami Home', word: 'MIAMI', textureKey: 'inter_miami_home', bg: '#0D0D0F', wordColor: '#F59BB3', textMode: 'cream', jerseyColor: '#F59BB3', swatchColor: '#F59BB3', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#F59BB3', price: 899 }] },
+            { name: 'Inter Miami Away', word: 'MIAMI', textureKey: 'inter_miami_away', bg: '#0B0B0D', wordColor: '#F472B6', textMode: 'cream', jerseyColor: '#141416', swatchColor: '#141416', kitsCount: 1, basePrice: 999, kits: [{ label: 'Away 25/26', color: '#141416', price: 899 }] },
+            { name: 'Boca Juniors', word: 'BOCA', textureKey: 'boca', bg: '#0B1E2C', wordColor: '#F3B229', textMode: 'cream', jerseyColor: '#0033A0', swatchColor: '#0033A0', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#0033A0', price: 899 }] },
+            { name: 'Venezia', word: 'VENEZIA', textureKey: 'venezia', bg: '#0D0D0F', wordColor: '#E07A22', textMode: 'cream', jerseyColor: '#141414', swatchColor: '#141414', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#141414', price: 899 }] }
           ]
         },
         {
@@ -268,12 +268,12 @@
           label: 'National Teams',
           defaultIndex: 0,
           teams: [
-            { name: 'Argentina', word: 'ARGENTINA', textureKey: 'argentina', bg: '#F3EFE3', wordColor: '#2B8FD4', textMode: 'ink', jerseyColor: '#6CB4E8', swatchColor: '#6CB4E8', kitsCount: 1, basePrice: 999, kits: [{ label: 'FIFA World Cup 2026', color: '#6CB4E8', price: 999 }] },
-            { name: 'Portugal', word: 'PORTUGAL', textureKey: 'portugal', bg: '#0B2E22', wordColor: '#E31B23', textMode: 'cream', jerseyColor: '#C8102E', swatchColor: '#C8102E', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 2026', color: '#C8102E', price: 999 }] },
-            { name: 'Brazil', word: 'BRASIL', textureKey: 'brazil', bg: '#0B2E22', wordColor: '#FFDF00', textMode: 'cream', jerseyColor: '#F5D000', swatchColor: '#F5D000', kitsCount: 1, basePrice: 999, kits: [{ label: 'World Cup 2026 Home', color: '#F5D000', price: 999 }] },
-            { name: 'Spain', word: 'ESPANA', textureKey: 'spain', bg: '#0D0D0F', wordColor: '#F1BF00', textMode: 'cream', jerseyColor: '#AA151B', swatchColor: '#AA151B', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 2026', color: '#AA151B', price: 999 }] },
-            { name: 'France', word: 'FRANCE', textureKey: 'france', bg: '#0B1E2C', wordColor: '#2B6CB0', textMode: 'cream', jerseyColor: '#002395', swatchColor: '#002395', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 2026', color: '#002395', price: 999 }] },
-            { name: 'Japan', word: 'JAPAN', textureKey: 'japan', bg: '#0B1E2C', wordColor: '#3B82F6', textMode: 'cream', jerseyColor: '#0B2265', swatchColor: '#0B2265', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 2026', color: '#0B2265', price: 999 }] }
+            { name: 'Argentina', word: 'ARGENTINA', textureKey: 'argentina', bg: '#FFFFFF', wordColor: '#2B8FD4', textMode: 'ink', jerseyColor: '#6CB4E8', swatchColor: '#6CB4E8', kitsCount: 1, basePrice: 999, kits: [{ label: 'FIFA World Cup 2026', color: '#6CB4E8', price: 899 }] },
+            { name: 'Portugal', word: 'PORTUGAL', textureKey: 'portugal', bg: '#0B2E22', wordColor: '#E31B23', textMode: 'cream', jerseyColor: '#C8102E', swatchColor: '#C8102E', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 2026', color: '#C8102E', price: 899 }] },
+            { name: 'Brazil', word: 'BRASIL', textureKey: 'brazil', bg: '#0B2E22', wordColor: '#FFDF00', textMode: 'cream', jerseyColor: '#F5D000', swatchColor: '#F5D000', kitsCount: 1, basePrice: 999, kits: [{ label: 'World Cup 2026 Home', color: '#F5D000', price: 899 }] },
+            { name: 'Spain', word: 'ESPANA', textureKey: 'spain', bg: '#0D0D0F', wordColor: '#F1BF00', textMode: 'cream', jerseyColor: '#AA151B', swatchColor: '#AA151B', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 2026', color: '#AA151B', price: 899 }] },
+            { name: 'France', word: 'FRANCE', textureKey: 'france', bg: '#0B1E2C', wordColor: '#2B6CB0', textMode: 'cream', jerseyColor: '#002395', swatchColor: '#002395', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 2026', color: '#002395', price: 899 }] },
+            { name: 'Japan', word: 'JAPAN', textureKey: 'japan', bg: '#0B1E2C', wordColor: '#3B82F6', textMode: 'cream', jerseyColor: '#0B2265', swatchColor: '#0B2265', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 2026', color: '#0B2265', price: 899 }] }
           ]
         },
         {
@@ -281,8 +281,8 @@
           label: 'Indian Cricket',
           defaultIndex: 0,
           teams: [
-            { name: 'India Cricket ODI', word: 'INDIA', textureKey: 'india_odi', bg: '#071B33', wordColor: '#FF9933', textMode: 'cream', jerseyColor: '#1368CE', swatchColor: '#1368CE', kitsCount: 1, basePrice: 999, kits: [{ label: 'ODI 2025/26', color: '#1368CE', price: 999 }] },
-            { name: 'India Cricket Test', word: 'INDIA', textureKey: 'india_test', bg: '#0B1E2C', wordColor: '#1E40AF', textMode: 'cream', jerseyColor: '#F5F3EB', swatchColor: '#F5F3EB', kitsCount: 1, basePrice: 999, kits: [{ label: 'Test Whites', color: '#F5F3EB', price: 999 }] }
+            { name: 'India Cricket ODI', word: 'INDIA', textureKey: 'india_odi', bg: '#071B33', wordColor: '#FF9933', textMode: 'cream', jerseyColor: '#1368CE', swatchColor: '#1368CE', kitsCount: 1, basePrice: 999, kits: [{ label: 'ODI 2025/26', color: '#1368CE', price: 899 }] },
+            { name: 'India Cricket Test', word: 'INDIA', textureKey: 'india_test', bg: '#0B1E2C', wordColor: '#1E40AF', textMode: 'cream', jerseyColor: '#F5F3EB', swatchColor: '#F5F3EB', kitsCount: 1, basePrice: 999, kits: [{ label: 'Test Whites', color: '#F5F3EB', price: 899 }] }
           ]
         }
       ];
@@ -305,7 +305,7 @@
         teamIndex: 0, // Liverpool default on load
         detailOpen: false,
         selectedKitIndex: 0,
-        selectedVersion: 'fan',
+        selectedVersion: 'master-half',
         selectedSize: null,
         customPrintEnabled: false,
         customName: '',
@@ -459,7 +459,7 @@
       function applyTheme() {
         const team = getTeam();
         const isCreamText = team.textMode === 'cream';
-        const textColor = isCreamText ? '#F5EFE0' : '#111317';
+        const textColor = isCreamText ? '#FFFFFF' : '#111317';
         const borderColor = isCreamText ? 'rgba(245, 239, 224, 0.38)' : 'rgba(17, 19, 23, 0.28)';
 
         document.documentElement.style.setProperty('--theme-text', textColor);
@@ -497,7 +497,7 @@
       function renderRackTabs() {
         rackTabsContainer.innerHTML = '';
         const NAV = [
-          { label: 'Season 26-27 Kits', rackId: 'la-liga' },
+          { label: 'Season 26-27 Kits', seasonPreview: true },
           { label: 'Retro Jerseys', scrollId: 'bestSellersHeading' },
           { label: 'Full Sleeves', scrollId: 'newArrivalsHeading' },
           { label: 'International Kits', rackId: 'national-teams' },
@@ -512,7 +512,8 @@
           btn.setAttribute('role', 'tab');
           btn.setAttribute('aria-selected', String(idx >= 0 && idx === state.rackIndex));
           btn.addEventListener('click', () => {
-            if (idx >= 0) selectRack(idx);
+            if (item.seasonPreview) { if (window.openSeasonPreview) window.openSeasonPreview(); }
+            else if (idx >= 0) selectRack(idx);
             else { const t = document.getElementById(item.scrollId); if (t) t.scrollIntoView({ behavior: 'smooth' }); }
           });
           rackTabsContainer.appendChild(btn);
@@ -538,9 +539,13 @@
         });
       }
 
+      const VERSION_PRICES = [
+        { id: 'master-half', label: 'Master Half Sleeve', verLabel: 'Master Version Half Sleeve', price: 899 },
+        { id: 'master-full', label: 'Master Full Sleeve', verLabel: 'Master Version Full Sleeve', price: 899 }
+      ];
       function getDetailPrice(kit) {
-        const base = kit.price;
-        const versionExtra = state.selectedVersion === 'player' ? 500 : 0;
+        const base = (VERSION_PRICES.find(v => v.id === state.selectedVersion) || VERSION_PRICES[0]).price;
+        const versionExtra = 0;
         const printExtra = state.customPrintEnabled ? PRINT_EXTRA_PRICE : 0;
         const badgesExtra = (state.selectedBadges ? state.selectedBadges.length : 0) * BADGE_EXTRA_PRICE;
         return base + versionExtra + printExtra + badgesExtra;
@@ -612,10 +617,7 @@
         // Version chips: Fan vs Player
         if (versionChipsRow) {
           versionChipsRow.innerHTML = '';
-          const versions = [
-            { id: 'fan', label: 'Fan', price: kit.price },
-            { id: 'player', label: 'Player', price: kit.price + 500 }
-          ];
+          const versions = VERSION_PRICES;
           versions.forEach(v => {
             const btn = document.createElement('button');
             btn.type = 'button';
@@ -1028,7 +1030,7 @@
         state.active2DProduct = item;
         state.detailOpen = true;
         state.selectedKitIndex = 0;
-        state.selectedVersion = 'fan';
+        state.selectedVersion = 'master-half';
         state.selectedSize = null;
         resetCustomization();
         railScene.classList.add('detail-open');
@@ -1069,7 +1071,7 @@
         state.active2DProduct = null;
         state.detailOpen = true;
         state.selectedKitIndex = 0;
-        state.selectedVersion = 'fan';
+        state.selectedVersion = 'master-half';
         state.selectedSize = null;
         state.detailRotY = 0;
         railScene.classList.add('detail-open');
@@ -1447,7 +1449,7 @@
         const team = getActiveDetailTeam();
         const kit = team.kits[state.selectedKitIndex] || team.kits[0];
         const finalPrice = getDetailPrice(kit);
-        const verLabel = state.selectedVersion === 'player' ? 'Player Version' : 'Fan Version';
+        const verLabel = (VERSION_PRICES.find(v => v.id === state.selectedVersion) || VERSION_PRICES[0]).verLabel;
         const printLabel = state.customPrintEnabled
           ? [state.customName.trim(), state.customNumber.trim() ? '#' + state.customNumber.trim() : ''].filter(Boolean).join(' ')
           : '';
@@ -2103,14 +2105,14 @@ document.querySelectorAll('[data-close-modal]').forEach(btn => {
         const picks = [
           {
             title: 'Barcelona Home 25/26',
-            price: 999,
+            price: 899,
             rackId: 'la-liga',
             teamName: 'Barcelona',
             img: (EXTRA_PREVIEWS.barcelona && EXTRA_PREVIEWS.barcelona[0]) || ''
           },
           {
             title: 'Barcelona Third 25/26',
-            price: 999,
+            price: 899,
             is2DOnly: true,
             name: 'Barcelona Third',
             word: 'BARCELONA',
@@ -2126,21 +2128,21 @@ document.querySelectorAll('[data-close-modal]').forEach(btn => {
           },
           {
             title: 'Real Madrid 26/27 Home',
-            price: 999,
+            price: 899,
             rackId: 'la-liga',
             teamName: 'Real Madrid 26/27 Home',
             img: (EXTRA_PREVIEWS.real_madrid_home && EXTRA_PREVIEWS.real_madrid_home[0]) || ''
           },
           {
             title: 'France Home 24/25',
-            price: 999,
+            price: 899,
             rackId: 'national-teams',
             teamName: 'France',
             img: (EXTRA_PREVIEWS.france && EXTRA_PREVIEWS.france[0]) || ''
           },
           {
             title: 'Arsenal 26/27 Home',
-            price: 999,
+            price: 899,
             rackId: 'premier-league',
             teamName: 'Arsenal',
             img: (EXTRA_PREVIEWS.arsenal && EXTRA_PREVIEWS.arsenal[0]) || ''
@@ -2269,10 +2271,7 @@ document.querySelectorAll('[data-close-modal]').forEach(btn => {
         // Versions
         if (mbpVersionRow) {
           mbpVersionRow.innerHTML = '';
-          [
-            { id: 'fan', label: 'Fan', price: kit.price },
-            { id: 'player', label: 'Player', price: kit.price + 500 }
-          ].forEach(v => {
+          VERSION_PRICES.forEach(v => {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'mbp-ver-btn' + (state.selectedVersion === v.id ? ' selected' : '');
@@ -2344,7 +2343,7 @@ document.querySelectorAll('[data-close-modal]').forEach(btn => {
         const team = getActiveDetailTeam();
         const kit = team.kits[state.selectedKitIndex] || team.kits[0];
         const finalPrice = getDetailPrice(kit);
-        const verLabel = state.selectedVersion === 'player' ? 'Player Version' : 'Fan Version';
+        const verLabel = (VERSION_PRICES.find(v => v.id === state.selectedVersion) || VERSION_PRICES[0]).verLabel;
         const printLabel = state.customPrintEnabled
           ? [state.customName.trim(), state.customNumber.trim() ? '#' + state.customNumber.trim() : ''].filter(Boolean).join(' ')
           : '';
@@ -2713,41 +2712,41 @@ document.querySelectorAll('[data-close-modal]').forEach(btn => {
         }
 
         const BEST_SELLERS = [
-          { rackId: 'la-liga', team: 'Real Madrid 26/27 Home', logoKey: 'Real Madrid', title: 'Real Madrid 26/27 Home', price: 999, code: 'RMA', imgFront: EXTRA_PREVIEWS.real_madrid_home[0], imgBack: EXTRA_PREVIEWS.real_madrid_home[1], bgFront: '#111214', bgBack: '#111214' },
-          { rackId: 'national-teams', team: 'Argentina', logoKey: 'Argentina', title: 'Argentina FIFA World Cup 2026', price: 999, code: 'ARG', imgFront: EXTRA_PREVIEWS.argentina[0], imgBack: EXTRA_PREVIEWS.argentina[1], bgFront: '#090D18', bgBack: '#090D18' },
-          { is2DOnly: true, rackId: 'national-teams', rackName: 'National Teams', team: 'Messi Farewell Edition', kitLabel: 'Farewell Edition', kitColor: '#6CB4E8', logoKey: 'Argentina', title: 'Messi Farewell Edition', price: 999, code: 'ARG', bg: '#1B5A8C', word: 'MESSI', wordColor: '#E8C563', imgFront: EXTRA_PREVIEWS.messi_farewell[0], imgBack: EXTRA_PREVIEWS.messi_farewell[1], bgFront: '#1B5A8C', bgBack: '#1B5A8C' },
-          { rackId: 'national-teams', team: 'Portugal', logoKey: 'Portugal', title: 'Portugal Home 2026', price: 999, code: 'POR', imgFront: EXTRA_PREVIEWS.portugal[0], imgBack: EXTRA_PREVIEWS.portugal[1], bgFront: '#5A0810', bgBack: '#5A0810' },
-          { is2DOnly: true, rackId: 'national-teams', rackName: 'National Teams', team: 'Portugal Away 2026', kitLabel: 'Away 2026', kitColor: '#56A99C', logoKey: 'Portugal', title: 'Portugal Away 2026', price: 999, code: 'POR', bg: '#5A0810', word: 'PORTUGAL', wordColor: '#56A99C', imgFront: EXTRA_PREVIEWS.portugal_away[0], imgBack: EXTRA_PREVIEWS.portugal_away[1], bgFront: '#5A0810', bgBack: '#5A0810' },
-          { rackId: 'la-liga', team: 'Barcelona', logoKey: 'Barcelona', title: 'Barcelona Home 25/26', price: 999, code: 'FCB', imgFront: EXTRA_PREVIEWS.barcelona[0], imgBack: EXTRA_PREVIEWS.barcelona[1], bgFront: '#3C060B', bgBack: '#3C060B' },
-          { rackId: 'national-teams', team: 'France', logoKey: 'France', title: 'France Home 2026', price: 999, code: 'FRA', bgFront: 'radial-gradient(circle at 50% 42%, #17347A 0%, #060914 78%)', bgBack: 'radial-gradient(circle at 50% 38%, #24479C 0%, #070C1A 80%)' },
-          { rackId: 'indian-cricket', team: 'India Cricket ODI', logoKey: 'India', title: 'India Cricket ODI 25/26', price: 999, code: 'IND', bgFront: 'radial-gradient(circle at 50% 42%, #154B8A 0%, #050D1C 78%)', bgBack: 'radial-gradient(circle at 50% 38%, #1D5EA8 0%, #071224 80%)' }
+          { rackId: 'la-liga', team: 'Real Madrid 26/27 Home', logoKey: 'Real Madrid', title: 'Real Madrid 26/27 Home', price: 899, code: 'RMA', imgFront: EXTRA_PREVIEWS.real_madrid_home[0], imgBack: EXTRA_PREVIEWS.real_madrid_home[1], bgFront: '#111214', bgBack: '#111214' },
+          { rackId: 'national-teams', team: 'Argentina', logoKey: 'Argentina', title: 'Argentina FIFA World Cup 2026', price: 899, code: 'ARG', imgFront: EXTRA_PREVIEWS.argentina[0], imgBack: EXTRA_PREVIEWS.argentina[1], bgFront: '#090D18', bgBack: '#090D18' },
+          { is2DOnly: true, rackId: 'national-teams', rackName: 'National Teams', team: 'Messi Farewell Edition', kitLabel: 'Farewell Edition', kitColor: '#6CB4E8', logoKey: 'Argentina', title: 'Messi Farewell Edition', price: 899, code: 'ARG', bg: '#1B5A8C', word: 'MESSI', wordColor: '#E8C563', imgFront: EXTRA_PREVIEWS.messi_farewell[0], imgBack: EXTRA_PREVIEWS.messi_farewell[1], bgFront: '#1B5A8C', bgBack: '#1B5A8C' },
+          { rackId: 'national-teams', team: 'Portugal', logoKey: 'Portugal', title: 'Portugal Home 2026', price: 899, code: 'POR', imgFront: EXTRA_PREVIEWS.portugal[0], imgBack: EXTRA_PREVIEWS.portugal[1], bgFront: '#5A0810', bgBack: '#5A0810' },
+          { is2DOnly: true, rackId: 'national-teams', rackName: 'National Teams', team: 'Portugal Away 2026', kitLabel: 'Away 2026', kitColor: '#56A99C', logoKey: 'Portugal', title: 'Portugal Away 2026', price: 899, code: 'POR', bg: '#5A0810', word: 'PORTUGAL', wordColor: '#56A99C', imgFront: EXTRA_PREVIEWS.portugal_away[0], imgBack: EXTRA_PREVIEWS.portugal_away[1], bgFront: '#5A0810', bgBack: '#5A0810' },
+          { rackId: 'la-liga', team: 'Barcelona', logoKey: 'Barcelona', title: 'Barcelona Home 25/26', price: 899, code: 'FCB', imgFront: EXTRA_PREVIEWS.barcelona[0], imgBack: EXTRA_PREVIEWS.barcelona[1], bgFront: '#3C060B', bgBack: '#3C060B' },
+          { rackId: 'national-teams', team: 'France', logoKey: 'France', title: 'France Home 2026', price: 899, code: 'FRA', bgFront: 'radial-gradient(circle at 50% 42%, #17347A 0%, #060914 78%)', bgBack: 'radial-gradient(circle at 50% 38%, #24479C 0%, #070C1A 80%)' },
+          { rackId: 'indian-cricket', team: 'India Cricket ODI', logoKey: 'India', title: 'India Cricket ODI 25/26', price: 899, code: 'IND', bgFront: 'radial-gradient(circle at 50% 42%, #154B8A 0%, #050D1C 78%)', bgBack: 'radial-gradient(circle at 50% 38%, #1D5EA8 0%, #071224 80%)' }
         ];
 
         const NEW_ARRIVALS = [
-          { rackId: 'la-liga', team: 'Real Madrid 26/27 Home', logoKey: 'Real Madrid', title: 'Real Madrid 26/27 Home', price: 999, code: 'RMA', imgFront: EXTRA_PREVIEWS.real_madrid_home[0], imgBack: EXTRA_PREVIEWS.real_madrid_home[1], bgFront: '#111214', bgBack: '#111214' },
-          { rackId: 'la-liga', team: 'Real Madrid 26/27 Away', logoKey: 'Real Madrid', title: 'Real Madrid 26/27 Away', price: 999, code: 'RMA', imgFront: EXTRA_PREVIEWS.real_madrid_third[0], imgBack: EXTRA_PREVIEWS.real_madrid_third[1], bgFront: '#6E070B', bgBack: '#6E070B' },
-          { is2DOnly: true, rackId: 'la-liga', rackName: 'La Liga', team: 'Real Madrid 26/27 Third', kitLabel: 'Third 26/27', kitColor: '#8B1D36', logoKey: 'Real Madrid', title: 'Real Madrid 26/27 Third', price: 999, code: 'RMA', bg: '#2A0710', word: 'MADRID', wordColor: '#E5D3B3', imgFront: EXTRA_PREVIEWS.real_madrid_2627_third[0], imgBack: EXTRA_PREVIEWS.real_madrid_2627_third[1], bgFront: '#2A0710', bgBack: '#2A0710' },
-          { rackId: 'serie-a', team: 'Como 1907 26/27 Home', logoKey: 'Como', title: 'Como 1907 26/27 Home', price: 999, code: 'COM', imgFront: EXTRA_PREVIEWS.como[0], imgBack: EXTRA_PREVIEWS.como[1], bgFront: '#090D18', bgBack: '#090D18' },
-          { is2DOnly: true, rackId: 'serie-a', rackName: 'Serie A', team: 'Como 1907 26/27 Away', kitLabel: 'Away 26/27', kitColor: '#F4F4F2', logoKey: 'Como', title: 'Como 1907 26/27 Away', price: 999, code: 'COM', bg: '#6E070B', word: 'COMO', wordColor: '#F4F4F2', imgFront: EXTRA_PREVIEWS.como_2627_away[0], imgBack: EXTRA_PREVIEWS.como_2627_away[1], bgFront: '#6E070B', bgBack: '#6E070B' },
-          { rackId: 'premier-league', team: 'Manchester United 26/27 Home', logoKey: 'Manchester United', title: 'Manchester United 26/27 Home', price: 999, code: 'MUN', imgFront: EXTRA_PREVIEWS.man_utd[0], imgBack: EXTRA_PREVIEWS.man_utd[1], bgFront: '#2E0509', bgBack: '#2E0509' },
-          { is2DOnly: true, rackId: 'premier-league', rackName: 'Premier League', team: 'Manchester United 25/26 Away', kitLabel: 'Away 25/26', kitColor: '#F3EEE4', logoKey: 'Manchester United', title: 'Manchester United 25/26 Away', price: 999, code: 'MUN', bg: '#6E070B', word: 'UNITED', wordColor: '#F3EEE4', imgFront: EXTRA_PREVIEWS.man_utd_2526_away[0], imgBack: EXTRA_PREVIEWS.man_utd_2526_away[1], bgFront: '#6E070B', bgBack: '#6E070B' },
-          { is2DOnly: true, rackId: 'premier-league', rackName: 'Premier League', team: 'Manchester United 25/26 Third', kitLabel: 'Third 25/26', kitColor: '#1246B8', logoKey: 'Manchester United', title: 'Manchester United 25/26 Third', price: 999, code: 'MUN', bg: '#090D18', word: 'UNITED', wordColor: '#1246B8', imgFront: EXTRA_PREVIEWS.man_utd_2526_third[0], imgBack: EXTRA_PREVIEWS.man_utd_2526_third[1], bgFront: '#090D18', bgBack: '#090D18' },
-          { rackId: 'premier-league', team: 'Manchester City 26/27 Home', logoKey: 'Man City', title: 'Manchester City 26/27 Home', price: 999, code: 'MCI', imgFront: EXTRA_PREVIEWS.man_city[0], imgBack: EXTRA_PREVIEWS.man_city[1], bgFront: '#5A0810', bgBack: '#5A0810' },
-          { is2DOnly: true, rackId: 'premier-league', rackName: 'Premier League', team: 'Manchester City 26/27 Away', kitLabel: 'Away 26/27', kitColor: '#D6B97A', logoKey: 'Man City', title: 'Manchester City 26/27 Away', price: 999, code: 'MCI', bg: '#160A0B', word: 'CITY', wordColor: '#D6B97A', imgFront: EXTRA_PREVIEWS.man_city_2627_away[0], imgBack: EXTRA_PREVIEWS.man_city_2627_away[1], bgFront: '#160A0B', bgBack: '#160A0B' },
-          { rackId: 'europe', team: 'Bayern Munich 26/27 Home', logoKey: 'Bayern', title: 'Bayern Munich 26/27 Home', price: 999, code: 'FCB', imgFront: EXTRA_PREVIEWS.bayern[0], imgBack: EXTRA_PREVIEWS.bayern[1], bgFront: '#2E0509', bgBack: '#2E0509' },
-          { is2DOnly: true, rackId: 'europe', rackName: 'Europe', team: 'Bayern Munich 26/27 Away', kitLabel: 'Away 26/27', kitColor: '#F4F4F2', logoKey: 'Bayern', title: 'Bayern Munich 26/27 Away', price: 999, code: 'FCB', bg: '#090D18', word: 'BAYERN', wordColor: '#F4F4F2', imgFront: EXTRA_PREVIEWS.bayern_2627_away[0], imgBack: EXTRA_PREVIEWS.bayern_2627_away[1], bgFront: '#090D18', bgBack: '#090D18' },
-          { rackId: 'national-teams', team: 'Argentina', logoKey: 'Argentina', title: 'Argentina FIFA World Cup 2026', price: 999, code: 'ARG', imgFront: EXTRA_PREVIEWS.argentina[0], imgBack: EXTRA_PREVIEWS.argentina[1], bgFront: '#090D18', bgBack: '#090D18' },
-          { is2DOnly: true, rackId: 'national-teams', rackName: 'National Teams', team: 'Argentina Away 2026', kitLabel: 'FIFA World Cup 2026 Away', kitColor: '#1E6CE0', logoKey: 'Argentina', title: 'Argentina Away 2026', price: 999, code: 'ARG', bg: '#0A1A2E', word: 'ARGENTINA', wordColor: '#3B9EFF', imgFront: EXTRA_PREVIEWS.argentina_away_2026[0], imgBack: EXTRA_PREVIEWS.argentina_away_2026[1], bgFront: '#0A1A2E', bgBack: '#0A1A2E' },
-          { rackId: 'national-teams', team: 'Brazil', logoKey: 'Brazil', title: 'Brazil 2026 World Cup Home', price: 999, code: 'BRA', imgFront: EXTRA_PREVIEWS.brazil[0], imgBack: EXTRA_PREVIEWS.brazil[1], bgFront: '#0D2618', bgBack: '#0D2618' },
-          { is2DOnly: true, rackId: 'national-teams', rackName: 'National Teams', team: 'Brazil 2026 World Cup Away', kitLabel: 'World Cup 2026 Away', kitColor: '#1E4ED8', logoKey: 'Brazil', title: 'Brazil 2026 World Cup Away', price: 999, code: 'BRA', bg: '#0A162B', word: 'BRASIL', wordColor: '#38BDF8', imgFront: EXTRA_PREVIEWS.brazil_away_2026[0], imgBack: EXTRA_PREVIEWS.brazil_away_2026[1], bgFront: '#0A162B', bgBack: '#0A162B' },
-          { rackId: 'premier-league', team: 'Arsenal', logoKey: 'Arsenal', title: 'Arsenal 26/27 Home', price: 999, code: 'ARS', imgFront: EXTRA_PREVIEWS.arsenal[0], imgBack: EXTRA_PREVIEWS.arsenal[1], bgFront: '#090D18', bgBack: '#090D18' },
-          { is2DOnly: true, rackId: 'premier-league', rackName: 'Premier League', team: 'Arsenal 26/27 Away', kitLabel: 'Away 26/27', kitColor: '#0E1C36', logoKey: 'Arsenal', title: 'Arsenal 26/27 Away', price: 999, code: 'ARS', bg: '#0A1629', word: 'ARSENAL', wordColor: '#F4C430', imgFront: EXTRA_PREVIEWS.arsenal_away_2627[0], imgBack: EXTRA_PREVIEWS.arsenal_away_2627[1], bgFront: '#0A1629', bgBack: '#0A1629' },
-          { rackId: 'premier-league', team: 'Liverpool', logoKey: 'Liverpool', title: 'Liverpool FC 26/27 Home', price: 999, code: 'LIV', imgFront: EXTRA_PREVIEWS.liverpool[0], imgBack: EXTRA_PREVIEWS.liverpool[1], bgFront: '#5A0814', bgBack: '#5A0814' },
-          { is2DOnly: true, rackId: 'premier-league', rackName: 'Premier League', team: 'Liverpool FC 25/26 Away', kitLabel: 'Away 25/26', kitColor: '#F3EFEA', logoKey: 'Liverpool', title: 'Liverpool FC 25/26 Away', price: 999, code: 'LIV', word: 'LIVERPOOL', wordColor: '#B81D2B', imgFront: EXTRA_PREVIEWS.liverpool_away_2526[0], imgBack: EXTRA_PREVIEWS.liverpool_away_2526[1], bgFront: '#5A0814', bgBack: '#5A0814' },
-          { rackId: 'serie-a', team: 'AC Milan', logoKey: 'AC Milan', title: 'AC Milan 26/27 Home', price: 999, code: 'ACM', imgFront: EXTRA_PREVIEWS.ac_milan[0], imgBack: EXTRA_PREVIEWS.ac_milan[1], bgFront: '#12080A', bgBack: '#12080A' },
-          { is2DOnly: true, rackId: 'la-liga', rackName: 'La Liga', team: 'Barcelona Third', kitLabel: 'Third 25/26', kitColor: '#22B5BF', logoKey: 'Barcelona', title: 'Barcelona Third 25/26', price: 999, code: 'FCB', bg: '#061B4D', word: 'BARCELONA', wordColor: '#22B5BF', imgFront: EXTRA_PREVIEWS.barcelona_mint[0], imgBack: EXTRA_PREVIEWS.barcelona_mint[1], stageCutouts: EXTRA_PREVIEWS.barcelona_mint_cutout, bgFront: '#061B4D', bgBack: '#061B4D' },
-          { rackId: 'la-liga', team: 'Real Madrid Special', logoKey: 'Real Madrid', title: 'Real Madrid Special Edition', price: 999, code: 'RMA', bgFront: 'radial-gradient(circle at 50% 42%, #16336B 0%, #060C1A 78%)', bgBack: 'radial-gradient(circle at 50% 38%, #7D214C 0%, #10080E 80%)' },
-          { rackId: 'world-cult', team: 'Inter Miami Away', logoKey: 'Inter Miami', title: 'Inter Miami Away 25/26', price: 999, code: 'MIA', bgFront: 'radial-gradient(circle at 50% 42%, #1B3B5A 0%, #070C12 78%)', bgBack: 'radial-gradient(circle at 50% 38%, #78304D 0%, #0E080B 80%)' },
+          { rackId: 'la-liga', team: 'Real Madrid 26/27 Home', logoKey: 'Real Madrid', title: 'Real Madrid 26/27 Home', price: 899, code: 'RMA', imgFront: EXTRA_PREVIEWS.real_madrid_home[0], imgBack: EXTRA_PREVIEWS.real_madrid_home[1], bgFront: '#111214', bgBack: '#111214' },
+          { rackId: 'la-liga', team: 'Real Madrid 26/27 Away', logoKey: 'Real Madrid', title: 'Real Madrid 26/27 Away', price: 899, code: 'RMA', imgFront: EXTRA_PREVIEWS.real_madrid_third[0], imgBack: EXTRA_PREVIEWS.real_madrid_third[1], bgFront: '#6E070B', bgBack: '#6E070B' },
+          { is2DOnly: true, rackId: 'la-liga', rackName: 'La Liga', team: 'Real Madrid 26/27 Third', kitLabel: 'Third 26/27', kitColor: '#8B1D36', logoKey: 'Real Madrid', title: 'Real Madrid 26/27 Third', price: 899, code: 'RMA', bg: '#2A0710', word: 'MADRID', wordColor: '#E5D3B3', imgFront: EXTRA_PREVIEWS.real_madrid_2627_third[0], imgBack: EXTRA_PREVIEWS.real_madrid_2627_third[1], bgFront: '#2A0710', bgBack: '#2A0710' },
+          { rackId: 'serie-a', team: 'Como 1907 26/27 Home', logoKey: 'Como', title: 'Como 1907 26/27 Home', price: 899, code: 'COM', imgFront: EXTRA_PREVIEWS.como[0], imgBack: EXTRA_PREVIEWS.como[1], bgFront: '#090D18', bgBack: '#090D18' },
+          { is2DOnly: true, rackId: 'serie-a', rackName: 'Serie A', team: 'Como 1907 26/27 Away', kitLabel: 'Away 26/27', kitColor: '#F4F4F2', logoKey: 'Como', title: 'Como 1907 26/27 Away', price: 899, code: 'COM', bg: '#6E070B', word: 'COMO', wordColor: '#F4F4F2', imgFront: EXTRA_PREVIEWS.como_2627_away[0], imgBack: EXTRA_PREVIEWS.como_2627_away[1], bgFront: '#6E070B', bgBack: '#6E070B' },
+          { rackId: 'premier-league', team: 'Manchester United 26/27 Home', logoKey: 'Manchester United', title: 'Manchester United 26/27 Home', price: 899, code: 'MUN', imgFront: EXTRA_PREVIEWS.man_utd[0], imgBack: EXTRA_PREVIEWS.man_utd[1], bgFront: '#2E0509', bgBack: '#2E0509' },
+          { is2DOnly: true, rackId: 'premier-league', rackName: 'Premier League', team: 'Manchester United 25/26 Away', kitLabel: 'Away 25/26', kitColor: '#F3EEE4', logoKey: 'Manchester United', title: 'Manchester United 25/26 Away', price: 899, code: 'MUN', bg: '#6E070B', word: 'UNITED', wordColor: '#F3EEE4', imgFront: EXTRA_PREVIEWS.man_utd_2526_away[0], imgBack: EXTRA_PREVIEWS.man_utd_2526_away[1], bgFront: '#6E070B', bgBack: '#6E070B' },
+          { is2DOnly: true, rackId: 'premier-league', rackName: 'Premier League', team: 'Manchester United 25/26 Third', kitLabel: 'Third 25/26', kitColor: '#1246B8', logoKey: 'Manchester United', title: 'Manchester United 25/26 Third', price: 899, code: 'MUN', bg: '#090D18', word: 'UNITED', wordColor: '#1246B8', imgFront: EXTRA_PREVIEWS.man_utd_2526_third[0], imgBack: EXTRA_PREVIEWS.man_utd_2526_third[1], bgFront: '#090D18', bgBack: '#090D18' },
+          { rackId: 'premier-league', team: 'Manchester City 26/27 Home', logoKey: 'Man City', title: 'Manchester City 26/27 Home', price: 899, code: 'MCI', imgFront: EXTRA_PREVIEWS.man_city[0], imgBack: EXTRA_PREVIEWS.man_city[1], bgFront: '#5A0810', bgBack: '#5A0810' },
+          { is2DOnly: true, rackId: 'premier-league', rackName: 'Premier League', team: 'Manchester City 26/27 Away', kitLabel: 'Away 26/27', kitColor: '#D6B97A', logoKey: 'Man City', title: 'Manchester City 26/27 Away', price: 899, code: 'MCI', bg: '#160A0B', word: 'CITY', wordColor: '#D6B97A', imgFront: EXTRA_PREVIEWS.man_city_2627_away[0], imgBack: EXTRA_PREVIEWS.man_city_2627_away[1], bgFront: '#160A0B', bgBack: '#160A0B' },
+          { rackId: 'europe', team: 'Bayern Munich 26/27 Home', logoKey: 'Bayern', title: 'Bayern Munich 26/27 Home', price: 899, code: 'FCB', imgFront: EXTRA_PREVIEWS.bayern[0], imgBack: EXTRA_PREVIEWS.bayern[1], bgFront: '#2E0509', bgBack: '#2E0509' },
+          { is2DOnly: true, rackId: 'europe', rackName: 'Europe', team: 'Bayern Munich 26/27 Away', kitLabel: 'Away 26/27', kitColor: '#F4F4F2', logoKey: 'Bayern', title: 'Bayern Munich 26/27 Away', price: 899, code: 'FCB', bg: '#090D18', word: 'BAYERN', wordColor: '#F4F4F2', imgFront: EXTRA_PREVIEWS.bayern_2627_away[0], imgBack: EXTRA_PREVIEWS.bayern_2627_away[1], bgFront: '#090D18', bgBack: '#090D18' },
+          { rackId: 'national-teams', team: 'Argentina', logoKey: 'Argentina', title: 'Argentina FIFA World Cup 2026', price: 899, code: 'ARG', imgFront: EXTRA_PREVIEWS.argentina[0], imgBack: EXTRA_PREVIEWS.argentina[1], bgFront: '#090D18', bgBack: '#090D18' },
+          { is2DOnly: true, rackId: 'national-teams', rackName: 'National Teams', team: 'Argentina Away 2026', kitLabel: 'FIFA World Cup 2026 Away', kitColor: '#1E6CE0', logoKey: 'Argentina', title: 'Argentina Away 2026', price: 899, code: 'ARG', bg: '#0A1A2E', word: 'ARGENTINA', wordColor: '#3B9EFF', imgFront: EXTRA_PREVIEWS.argentina_away_2026[0], imgBack: EXTRA_PREVIEWS.argentina_away_2026[1], bgFront: '#0A1A2E', bgBack: '#0A1A2E' },
+          { rackId: 'national-teams', team: 'Brazil', logoKey: 'Brazil', title: 'Brazil 2026 World Cup Home', price: 899, code: 'BRA', imgFront: EXTRA_PREVIEWS.brazil[0], imgBack: EXTRA_PREVIEWS.brazil[1], bgFront: '#0D2618', bgBack: '#0D2618' },
+          { is2DOnly: true, rackId: 'national-teams', rackName: 'National Teams', team: 'Brazil 2026 World Cup Away', kitLabel: 'World Cup 2026 Away', kitColor: '#1E4ED8', logoKey: 'Brazil', title: 'Brazil 2026 World Cup Away', price: 899, code: 'BRA', bg: '#0A162B', word: 'BRASIL', wordColor: '#38BDF8', imgFront: EXTRA_PREVIEWS.brazil_away_2026[0], imgBack: EXTRA_PREVIEWS.brazil_away_2026[1], bgFront: '#0A162B', bgBack: '#0A162B' },
+          { rackId: 'premier-league', team: 'Arsenal', logoKey: 'Arsenal', title: 'Arsenal 26/27 Home', price: 899, code: 'ARS', imgFront: EXTRA_PREVIEWS.arsenal[0], imgBack: EXTRA_PREVIEWS.arsenal[1], bgFront: '#090D18', bgBack: '#090D18' },
+          { is2DOnly: true, rackId: 'premier-league', rackName: 'Premier League', team: 'Arsenal 26/27 Away', kitLabel: 'Away 26/27', kitColor: '#0E1C36', logoKey: 'Arsenal', title: 'Arsenal 26/27 Away', price: 899, code: 'ARS', bg: '#0A1629', word: 'ARSENAL', wordColor: '#F4C430', imgFront: EXTRA_PREVIEWS.arsenal_away_2627[0], imgBack: EXTRA_PREVIEWS.arsenal_away_2627[1], bgFront: '#0A1629', bgBack: '#0A1629' },
+          { rackId: 'premier-league', team: 'Liverpool', logoKey: 'Liverpool', title: 'Liverpool FC 26/27 Home', price: 899, code: 'LIV', imgFront: EXTRA_PREVIEWS.liverpool[0], imgBack: EXTRA_PREVIEWS.liverpool[1], bgFront: '#5A0814', bgBack: '#5A0814' },
+          { is2DOnly: true, rackId: 'premier-league', rackName: 'Premier League', team: 'Liverpool FC 25/26 Away', kitLabel: 'Away 25/26', kitColor: '#F3EFEA', logoKey: 'Liverpool', title: 'Liverpool FC 25/26 Away', price: 899, code: 'LIV', word: 'LIVERPOOL', wordColor: '#B81D2B', imgFront: EXTRA_PREVIEWS.liverpool_away_2526[0], imgBack: EXTRA_PREVIEWS.liverpool_away_2526[1], bgFront: '#5A0814', bgBack: '#5A0814' },
+          { rackId: 'serie-a', team: 'AC Milan', logoKey: 'AC Milan', title: 'AC Milan 26/27 Home', price: 899, code: 'ACM', imgFront: EXTRA_PREVIEWS.ac_milan[0], imgBack: EXTRA_PREVIEWS.ac_milan[1], bgFront: '#12080A', bgBack: '#12080A' },
+          { is2DOnly: true, rackId: 'la-liga', rackName: 'La Liga', team: 'Barcelona Third', kitLabel: 'Third 25/26', kitColor: '#22B5BF', logoKey: 'Barcelona', title: 'Barcelona Third 25/26', price: 899, code: 'FCB', bg: '#061B4D', word: 'BARCELONA', wordColor: '#22B5BF', imgFront: EXTRA_PREVIEWS.barcelona_mint[0], imgBack: EXTRA_PREVIEWS.barcelona_mint[1], stageCutouts: EXTRA_PREVIEWS.barcelona_mint_cutout, bgFront: '#061B4D', bgBack: '#061B4D' },
+          { rackId: 'la-liga', team: 'Real Madrid Special', logoKey: 'Real Madrid', title: 'Real Madrid Special Edition', price: 899, code: 'RMA', bgFront: 'radial-gradient(circle at 50% 42%, #16336B 0%, #060C1A 78%)', bgBack: 'radial-gradient(circle at 50% 38%, #7D214C 0%, #10080E 80%)' },
+          { rackId: 'world-cult', team: 'Inter Miami Away', logoKey: 'Inter Miami', title: 'Inter Miami Away 25/26', price: 899, code: 'MIA', bgFront: 'radial-gradient(circle at 50% 42%, #1B3B5A 0%, #070C12 78%)', bgBack: 'radial-gradient(circle at 50% 38%, #78304D 0%, #0E080B 80%)' },
         ];
 
         function jumpToShowcaseItem(item) {
@@ -2765,6 +2764,8 @@ document.querySelectorAll('[data-close-modal]').forEach(btn => {
           openDetail();
           computeTargets(true);
         }
+
+        window.__pereiraBuy = { jump: jumpToShowcaseItem, items: [...BEST_SELLERS, ...NEW_ARRIVALS], open2D: openDetail2D };
 
         function updateArrowVisibility(trackId) {
           const track = document.getElementById(trackId);
