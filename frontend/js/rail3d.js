@@ -1355,8 +1355,10 @@
         order.forEach((idx, pos) => {
           const team = rack.teams[idx];
           const alreadyCached = team.textureKey && loadedJerseyTextures[team.textureKey];
-          if (pos > 0 && !alreadyCached && !state.detailOpen) {
-            setTimeout(() => { if (getRack() === rack) applyOneTeam(team, idx); }, pos * 150);
+          const isMobileStagger = window.innerWidth <= 820 && !window.__pjStaggerDone;
+          if (pos > 0 && !alreadyCached && !state.detailOpen && isMobileStagger) {
+            if (jerseySlots[idx]) jerseySlots[idx].root.visible = false;
+            setTimeout(() => { window.__pjStaggerDone = true; if (getRack() === rack) { if (jerseySlots[idx]) jerseySlots[idx].root.visible = true; applyOneTeam(team, idx); } }, pos * 150);
             return;
           }
           applyOneTeam(team, idx);
