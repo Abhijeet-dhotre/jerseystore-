@@ -1312,7 +1312,7 @@
 
       const loadedJerseyTextures = {};
       const loadedBackTextures = {};
-      function loadCachedTex(cache, dict, key) {
+      function loadCachedTex(cache, dict, key, priority) {
         if (!key || !dict[key]) return null;
         if (cache[key]) return cache[key];
         const img = new Image();
@@ -1324,7 +1324,7 @@
         const entry = { map: tex, detail: defaultPhotoDetailTex, ready: false };
         img.onload = () => {
           tex.needsUpdate = true;
-          entry.detail = generatePhotoDetailTexture(img);
+          (window.requestIdleCallback || function(cb){ setTimeout(cb, 50); })(function(){ entry.detail = generatePhotoDetailTexture(img); jerseySlots.forEach((slot)=>{ if(slot.fabricMat.map===tex && slot.fabricMat.userData.jerseyUniforms) slot.fabricMat.userData.jerseyUniforms.uPhotoDetailMap.value=entry.detail; if(slot.backMat.map===tex && slot.backMat.userData.jerseyUniforms) slot.backMat.userData.jerseyUniforms.uPhotoDetailMap.value=entry.detail; }); }, { timeout: 800 });
           entry.ready = true;
           // Refresh any slots currently displaying this texture so embossed relief binds immediately
           jerseySlots.forEach((slot) => {
@@ -1336,6 +1336,8 @@
             }
           });
         };
+        img.decoding = 'async';
+        if ('fetchPriority' in img) img.fetchPriority = priority || 'auto';
         img.src = dict[key];
         cache[key] = entry;
         return entry;
@@ -1349,7 +1351,17 @@
         jerseySlots.forEach((slot, idx) => {
           slot.root.visible = idx < rack.teams.length;
         });
-        rack.teams.forEach((team, idx) => {
+        const order = rack.teams.map((_, i) => i).sort((a, b) => (a === state.teamIndex ? -1 : b === state.teamIndex ? 1 : a - b));
+        order.forEach((idx, pos) => {
+          const team = rack.teams[idx];
+          const alreadyCached = team.textureKey && loadedJerseyTextures[team.textureKey];
+          if (pos > 0 && !alreadyCached && !state.detailOpen) {
+            setTimeout(() => { if (getRack() === rack) applyOneTeam(team, idx); }, pos * 150);
+            return;
+          }
+          applyOneTeam(team, idx);
+        });
+        function applyOneTeam(team, idx) {
           const slot = jerseySlots[idx];
           if (!slot) return;
           const isKitOverride = (idx === state.teamIndex && state.detailOpen && state.selectedKitIndex > 0 && team.kits[state.selectedKitIndex]);
@@ -1358,8 +1370,8 @@
             : team.jerseyColor;
           setLinearColor(slot.baseLinearColor, activeHex);
 
-          const frontEntry = (!isKitOverride && team.textureKey) ? loadCachedTex(loadedJerseyTextures, JERSEY_TEXTURES, team.textureKey) : null;
-          const backEntry = (!isKitOverride && team.textureKey) ? loadCachedTex(loadedBackTextures, JERSEY_BACK_TEXTURES, team.textureKey) : null;
+          const frontEntry = (!isKitOverride && team.textureKey) ? loadCachedTex(loadedJerseyTextures, JERSEY_TEXTURES, team.textureKey, idx === state.teamIndex ? 'high' : 'low') : null;
+          const backEntry = (!isKitOverride && team.textureKey && (state.detailOpen || loadedBackTextures[team.textureKey])) ? loadCachedTex(loadedBackTextures, JERSEY_BACK_TEXTURES, team.textureKey, 'low') : null;
 
           const fUni = slot.fabricMat.userData.jerseyUniforms;
           if (frontEntry) {
@@ -1400,7 +1412,7 @@
             }
           }
           slot.backMat.needsUpdate = true;
-        });
+        }
       }
 
       function computeTargets(immediate = false) {
