@@ -206,12 +206,12 @@
           label: 'La Liga',
           defaultIndex: 0,
           teams: [
-            { name: 'Barcelona', word: 'BARCELONA', textureKey: 'barcelona', bg: '#0A205E', wordColor: '#C8102E', textMode: 'cream', jerseyColor: '#15326B', swatchColor: '#15326B', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#15326B', price: 899 }] },
+            { name: 'Real Madrid 26/27 Away', word: 'MADRID', textureKey: 'real_madrid_third', bg: '#FFFFFF', wordColor: '#0E4D45', textMode: 'ink', jerseyColor: '#0E4D45', swatchColor: '#0E4D45', kitsCount: 1, basePrice: 999, kits: [{ label: 'Away 26/27', color: '#0E4D45', price: 899 }] },
             { name: 'Bayern Munich 26/27 Home', word: 'BAYERN', textureKey: 'bayern', bg: '#FFFFFF', wordColor: '#DC052D', textMode: 'ink', jerseyColor: '#DC052D', swatchColor: '#DC052D', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 26/27', color: '#DC052D', price: 899 }] },
             { name: 'PSG', word: 'PARIS', textureKey: 'psg', bg: '#FFFFFF', wordColor: '#004170', textMode: 'ink', jerseyColor: '#0B234A', swatchColor: '#0B234A', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#0B234A', price: 899 }] },
             { name: 'AC Milan', word: 'MILAN', textureKey: 'ac_milan', bg: '#0D0D0F', wordColor: '#FB090B', textMode: 'cream', jerseyColor: '#9E1B20', swatchColor: '#9E1B20', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 26/27', color: '#9E1B20', price: 899 }] },
             { name: 'Chelsea', word: 'CHELSEA', textureKey: 'chelsea', bg: '#0B1E2C', wordColor: '#034694', textMode: 'cream', jerseyColor: '#034694', swatchColor: '#034694', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#034694', price: 899 }] },
-            { name: 'Real Madrid 26/27 Away', word: 'MADRID', textureKey: 'real_madrid_third', bg: '#FFFFFF', wordColor: '#0E4D45', textMode: 'ink', jerseyColor: '#0E4D45', swatchColor: '#0E4D45', kitsCount: 1, basePrice: 999, kits: [{ label: 'Away 26/27', color: '#0E4D45', price: 899 }] }
+            { name: 'Barcelona', word: 'BARCELONA', textureKey: 'barcelona', bg: '#0A205E', wordColor: '#C8102E', textMode: 'cream', jerseyColor: '#15326B', swatchColor: '#15326B', kitsCount: 1, basePrice: 999, kits: [{ label: 'Home 25/26', color: '#15326B', price: 899 }] }
           ]
         },
         {
