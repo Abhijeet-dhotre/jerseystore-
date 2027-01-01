@@ -500,7 +500,7 @@
           { label: 'Season 26-27 Kits', seasonPreview: true },
           { label: 'Retro Jerseys', scrollId: 'bestSellersHeading' },
           { label: 'Full Sleeves', scrollId: 'newArrivalsHeading' },
-          { label: 'International Kits', rackId: 'national-teams' },
+          { label: 'International Kits', intlPreview: true },
           { label: 'Clearance Sale', scrollId: 'newsstandSection' }
         ];
         NAV.forEach((item) => {
@@ -513,6 +513,7 @@
           btn.setAttribute('aria-selected', String(idx >= 0 && idx === state.rackIndex));
           btn.addEventListener('click', () => {
             if (item.seasonPreview) { if (window.openSeasonPreview) window.openSeasonPreview(); }
+            else if (item.intlPreview) { if (window.openIntlPreview) window.openIntlPreview(); }
             else if (idx >= 0) selectRack(idx);
             else { const t = document.getElementById(item.scrollId); if (t) t.scrollIntoView({ behavior: 'smooth' }); }
           });

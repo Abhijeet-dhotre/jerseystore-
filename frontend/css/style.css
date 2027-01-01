@@ -31,6 +31,7 @@
     body {
       overflow-x: hidden;
       width: 100%;
+      font-family: var(--font-sans);
     }
 
     /* =========================================================================
@@ -6317,3 +6318,14 @@ body.sp-open{overflow:hidden !important}
 }
 
 @media(max-width:900px){.sp-grid{min-height:55vh}.sp-top{position:sticky;top:0;background:#fff;z-index:4;padding:8px 0}}
+button,input,select,textarea{font-family:var(--font-sans)}
+#bagModal,#findTeamModal,#pjAuthModal,#pjClientModal,#pjAdminModal,#pjRecoveryModal,#mobileMenuModal{font-family:var(--font-sans)}
+#bagModal h2,#bagModal h3,#findTeamModal h2,#pjAuthModal h2,#pjClientModal h2,#pjAdminModal h2,#pjRecoveryModal h2{font-family:var(--font-serif);letter-spacing:-0.015em}
+#intlPreview{position:fixed;left:0;right:0;bottom:0;top:84px;z-index:9999;background:#fff;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;font-family:var(--font-sans);padding:14px 40px 70px;display:none}
+#intlPreview.open{display:block;animation:spIn .35s cubic-bezier(.22,1,.36,1)}
+#intlPreview.closing{display:block;animation:spOut .3s ease forwards}
+#intlBackBtn{position:absolute;top:14px;left:40px;z-index:2}
+@media(max-width:900px){
+#intlPreview{top:calc(var(--mobile-header-h,58px) + env(safe-area-inset-top,0px));padding:16px 16px 50px}
+#intlBackBtn{display:inline-flex !important;align-items:center;justify-content:center;width:44px;height:44px;padding:0;left:8px;top:6px;background:transparent;color:#111;border:none;border-radius:0;box-shadow:none;font-size:27px;font-weight:700;line-height:1;cursor:pointer;z-index:5}
+}
