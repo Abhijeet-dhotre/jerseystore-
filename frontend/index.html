@@ -33,7 +33,7 @@
   <link rel="preload" as="image" href="images/rail__real-madrid-26-27-away__front.webp" />
   <link rel="preload" as="image" href="images/rail__barcelona__front.webp" />
 <link rel="preload" as="script" fetchpriority="high" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" />
-  <link rel="stylesheet" href="css/style.css?v=20270102q" />
+  <link rel="stylesheet" href="css/style.css?v=20270102r" />
   <link rel="stylesheet" href="css/admin.css" />
 </head>
 <body>
@@ -1268,7 +1268,7 @@
 
   <!-- External SDKs (deferred so UI never blocks) -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script defer src="js/app.js?v=20270102q"></script>
+  <script defer src="js/app.js?v=20270102r"></script>
   <script defer src="js/rail3d.js"></script>
   <script>
     // Lazy-load non-critical storefront services after first 3D frame path
@@ -2126,6 +2126,7 @@ document.addEventListener('click',function(e){
     e.preventDefault();e.stopPropagation();
     var row=btn.closest('#pjaExistingList > *');
     var name=(row.dataset.title||'').trim();
+    if(!name){var t=(row.textContent||'').toUpperCase();document.querySelectorAll('#spGrid .sp-card,#intlGrid .sp-card').forEach(function(c){if(t.indexOf(c.dataset.name)>-1)name=c.dataset.name;});}
     var map={};
     document.querySelectorAll('#spGrid .sp-card,#intlGrid .sp-card').forEach(function(c){map[c.dataset.name]=c;});
     var card=map[name];
