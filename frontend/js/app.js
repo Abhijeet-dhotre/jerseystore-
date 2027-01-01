@@ -504,7 +504,8 @@
           { label: 'International Kits', intlPreview: true },
           { label: 'Clearance Sale', pagePreview: 'clearance' },
           { label: 'Fan Set', pagePreview: 'fanset' },
-          { label: 'Winter Collection', pagePreview: 'winter' }
+          { label: 'Winter Collection', pagePreview: 'winter' },
+          { label: 'Cricket', pagePreview: 'cricket' }
         ];
         NAV.forEach((item) => {
           const idx = item.rackId ? RACKS.findIndex(r => r.id === item.rackId) : -1;
