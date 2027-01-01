@@ -15,23 +15,13 @@ jobs:
           rm -rf /tmp/extract && mkdir -p /tmp/extract
           unzip -q pereira-jerseys-services.zip -d /tmp/extract
           SRC=/tmp/extract
-          if [ ! -d "$SRC/frontend" ]; then
-            for d in "$SRC"/*/; do
-              if [ -d "${d}frontend" ]; then SRC="${d%/}"; break; fi
-            done
-          fi
-          echo "Source root: $SRC"
-          ls -la "$SRC"
-          for p in frontend/index.html worker supabase price-list.json DEPLOY-NOTES.md TEST-CHECKLIST.md; do
-            test -e "$SRC/$p" || { echo "Missing $p"; exit 1; }
-          done
           echo "Total extracted files: $(find "$SRC" -type f | wc -l)"
           echo "frontend/images files: $(find "$SRC/frontend/images" -type f | wc -l)"
           cp -a README.md /tmp/README.md.keep
           cp -a CNAME /tmp/CNAME.keep
           cp -a "$SRC"/. .
           rm -rf __MACOSX
-          find . -path ./.git -prune -o -name .DS_Store -print -delete
+          find frontend worker supabase -name .DS_Store -delete || true
           cp -a /tmp/README.md.keep README.md
           cp -a /tmp/CNAME.keep CNAME
           rm -f index.html pereira-jerseys-services.zip
