@@ -1151,6 +1151,9 @@
         if (!state.mockMode && auth.supabase && bridge.uploadProductImage) {
           const imgFrontUrl = await bridge.uploadProductImage(frontFile, `${slug}-front`);
           const imgBackUrl = detailFile ? await bridge.uploadProductImage(detailFile, `${slug}-back`) : imgFrontUrl;
+          const previewFiles = Array.from(document.getElementById('pjCatPreviewImgs')?.files || []);
+          const previewUrls = [];
+          for (let i = 0; i < previewFiles.length; i++) previewUrls.push(await bridge.uploadProductImage(previewFiles[i], `${slug}-preview-${i+1}`));
           const { error } = await auth.supabase.from('products').insert({
             sku: slug,
             title,
@@ -1164,6 +1167,7 @@
             placement: placement === 'none' ? null : placement,
             img_front_url: imgFrontUrl,
             img_back_url: imgBackUrl,
+            preview_images: previewUrls,
             active: true
           });
           if (error) throw error;
