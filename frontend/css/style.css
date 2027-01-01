@@ -6352,3 +6352,15 @@ button,input,select,textarea{font-family:var(--font-sans)}
 #findTeamModal{transition:opacity .28s ease}
 #findTeamModal.srch-closing{opacity:0;pointer-events:none}
 #findTeamModal.srch-closing .modal-card,#findTeamModal.srch-closing .srch-modal-card{transform:translateY(14px) scale(.985);transition:transform .28s ease}
+
+/* Nav hover underline (desktop only) */
+@media(hover:hover) and (min-width:901px){
+.rack-tabs-scroll button{position:relative}
+.rack-tabs-scroll button::after{content:'';position:absolute;left:14px;right:14px;bottom:6px;height:2px;border-radius:2px;background:#C9A24B;transform:scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.22,1,.36,1)}
+.rack-tabs-scroll button:hover::after{transform:scaleX(1)}
+}
+@media(max-width:900px){
+.rack-tabs-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.rack-tabs-scroll::-webkit-scrollbar{display:none}
+.rack-tabs-scroll button{white-space:nowrap;flex:0 0 auto}
+}

@@ -502,7 +502,9 @@
           { label: 'Retro Jerseys', pagePreview: 'retro' },
           { label: 'Full Sleeves', pagePreview: 'full' },
           { label: 'International Kits', intlPreview: true },
-          { label: 'Clearance Sale', pagePreview: 'clearance' }
+          { label: 'Clearance Sale', pagePreview: 'clearance' },
+          { label: 'Fan Set', pagePreview: 'fanset' },
+          { label: 'Winter Collection', pagePreview: 'winter' }
         ];
         NAV.forEach((item) => {
           const idx = item.rackId ? RACKS.findIndex(r => r.id === item.rackId) : -1;
