@@ -307,6 +307,7 @@
     if (!sb) { setMsg('pjLoginMsg', 'Login service could not load. Please refresh.'); return; }
     const email = (document.getElementById('pjLoginEmail')?.value || '').trim().toLowerCase();
     const pw = document.getElementById('pjLoginPassword')?.value || '';
+    if (!email || !pw) { setMsg('pjLoginMsg', 'Please enter your email and password.'); return; }
     const btn = document.getElementById('pjLoginSubmit');
     if (btn) { btn.disabled = true; btn.textContent = 'Signing in...'; }
     try {
