@@ -1950,14 +1950,14 @@ document.querySelectorAll('[data-close-modal]').forEach(btn => {
             var terms=ALIAS[t.textureKey]||[t.name.toLowerCase().replace(/ 26\/27.*/,'').replace(/ home| away| third/g,'')];
             var best=null,bs=0;
             prods.forEach(function(pr){var title=(pr.title||'').toLowerCase(),team=(pr.team||'').toLowerCase();
-              if(/fan set|shorts|badge|full sleeve|retro/.test(title))return; var cats=pr.categories||[]; if(cats.indexOf('retro')>-1||cats.indexOf('full-sleeves')>-1)return;
+              if(/fan set|shorts|badge|full sleeve|retro|jacket|windbreaker|hoodie|training/.test(title))return; var cats=pr.categories||[]; if(cats.indexOf('retro')>-1||cats.indexOf('full-sleeves')>-1)return;
               var sc=0; terms.forEach(function(x){if(title.indexOf(x)>-1||team.indexOf(x)>-1)sc+=10;});
               if(!sc)return;
               if(title.indexOf(kit)>-1)sc+=5; else if(kit==='home'&&!/away|third/.test(title))sc+=2; else sc-=20;
               if(/26-27|26\/27/.test(name)&&/26-27/.test(title))sc+=3;
               if(/25-26|25\/26/.test(name)&&/25-26/.test(title))sc+=3;
               if(sc>bs){bs=sc;best=pr;}});
-            if(best&&bs>=12){window.__railRealPhotos[t.textureKey]=[best.img_front_url,best.img_back_url].concat(best.preview_images||[]).filter(Boolean);
+            if(best&&bs>=12){window.__railRealPhotos[t.textureKey]=[best.img_front_url,best.img_back_url].filter(Boolean);
               window.__railAudit.push({rail:t.name,matched:best.title,score:bs});}
             else window.__railAudit.push({rail:t.name,matched:null,score:bs});
           });});
