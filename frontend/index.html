@@ -33,7 +33,7 @@
   <link rel="preload" as="image" href="images/rail__real-madrid-26-27-away__front.webp" />
   <link rel="preload" as="image" href="images/rail__barcelona__front.webp" />
 <link rel="preload" as="script" fetchpriority="high" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" />
-  <link rel="stylesheet" href="css/style.css?v=20270104d" />
+  <link rel="stylesheet" href="css/style.css?v=20270104c" />
   <link rel="stylesheet" href="css/admin.css" />
 </head>
 <body>
@@ -440,7 +440,7 @@
       </div>
 
       <div class="mbp-section">
-        
+        <div class="mbp-label-row"><span class="mbp-label">Version</span></div>
         <div class="mbp-version-row" id="mbpVersionRow"></div>
       </div>
 
@@ -1268,7 +1268,7 @@
 
   <!-- External SDKs (deferred so UI never blocks) -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script defer src="js/app.js?v=20270104d"></script>
+  <script defer src="js/app.js?v=20270104c"></script>
   <script defer src="js/rail3d.js"></script>
   <script>
     // Lazy-load non-critical storefront services after first 3D frame path
@@ -2685,7 +2685,7 @@ for(var page=1;page<=5;page++){
  }
 }
 st.textContent='BULK DONE added '+added+' skipped '+skipped+' failed '+failed+' '+err;
-})();</script><style>#versionChipsRow,#mbpVersionRow{display:none!important}</style><script>(async function(){if(location.search.indexOf('fixteams=1')===-1)return;
+})();</script><style>#versionChipsRow{display:none!important}</style><script>(async function(){if(location.search.indexOf('fixteams=1')===-1)return;
 document.body.innerHTML='<h1 id="s">Fixing teams...</h1>';var st=document.getElementById('s');
 await new Promise(function(res){var i=setInterval(function(){if(window.PereiraAuth&&window.PereiraAuth.supabase){clearInterval(i);res()}},500)});
 var sb=window.PereiraAuth.supabase;
@@ -2710,6 +2710,15 @@ for(var p of rows){
  else seen[key]=p.id;
 }
 st.textContent='DEDUPE DONE deleted '+deleted+' interFixed '+fixed+' remaining '+(rows.length-deleted);
+})();</script><script>(async function(){if(location.search.indexOf('dedupe2=1')===-1)return;
+document.body.innerHTML='<h1 id="s">Removing duplicate jerseys...</h1>';var st=document.getElementById('s');
+await new Promise(function(res){var i=setInterval(function(){if(window.PereiraAuth&&window.PereiraAuth.supabase){clearInterval(i);res()}},500)});
+var sb=window.PereiraAuth.supabase;
+var rows=(await sb.from('products').select('*').order('created_at',{ascending:true})).data||[];
+function base(p){return p.title.toUpperCase().replace(/MASTER VERSION|PLAYER VERSION|FAN VERSION|FANS VERSION|F\/S|FULL SLEEVE|HALF SLEEVE/g,'').replace(/[^A-Z0-9]/g,'')+'|'+(p.categories||[]).join(',')}
+var seen={},deleted=0;
+for(var p of rows){var k=base(p);if(seen[k]){await sb.from('products').delete().eq('id',p.id);deleted++;st.textContent='Deleted duplicate '+deleted+': '+p.title}else seen[k]=p.id}
+st.textContent='DEDUPE2 DONE deleted '+deleted+' remaining '+(rows.length-deleted);
 })();</script></body>
 
 
