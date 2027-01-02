@@ -14,7 +14,7 @@
         card.addEventListener('click',function(){
           var buy=window.__pereiraBuy;if(!buy)return;
           var page=card.closest('.sp-page,#seasonPreview,#intlPreview');
-          function open(){window.scrollTo(0,0);buy.open2D({is2DOnly:true,rackName:'',team:r.team,kitLabel:r.title,kitColor:'#111827',title:r.title,price:r.fan_price||899,imgFront:r.img_front_url,imgBack:r.img_back_url||r.img_front_url,bg:'#0B1E2C',word:(r.team||'').toUpperCase(),wordColor:'#C9A24B'});}
+          function open(){window.scrollTo(0,0);buy.open2D({is2DOnly:true,rackName:'',team:r.team,kitLabel:r.title,kitColor:'#111827',title:r.title,price:r.fan_price||899,imgFront:r.img_front_url,imgBack:r.img_back_url||r.img_front_url,previewImages:r.preview_images||[],bg:'#0B1E2C',word:(r.team||'').toUpperCase(),wordColor:'#C9A24B'});}
           if(page&&page.classList.contains('open')){document.body.classList.remove('sp-open');document.body.style.overflow='';page.classList.add('closing');setTimeout(function(){page.classList.remove('open');page.classList.remove('closing');open();},300);}else open();
         });
         sec.appendChild(card);

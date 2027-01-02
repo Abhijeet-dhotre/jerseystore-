@@ -6367,8 +6367,3 @@ button,input,select,textarea{font-family:var(--font-sans)}
 .rack-tabs-scroll::-webkit-scrollbar{display:none}
 .rack-tabs-scroll button{white-space:nowrap;flex:0 0 auto}
 }
-
-/* thumb rail square fix */
-.preview-rail{overflow-y:auto!important;scrollbar-width:thin}
-.preview-thumb-btn,.preview-thumb-more{flex:0 0 auto!important;width:64px!important;height:64px!important;aspect-ratio:1/1;border-radius:14px!important}
-.preview-thumb-btn img{width:100%!important;height:100%!important;object-fit:cover;display:block}

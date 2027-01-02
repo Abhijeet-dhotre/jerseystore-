@@ -987,13 +987,18 @@
         });
       }
 
+      function getDetailPhotos() {
+        const team = getActiveDetailTeam();
+        const raw = state.active2DProduct
+          ? [state.active2DProduct.imgFront, state.active2DProduct.imgBack, ...(state.active2DProduct.previewImages || [])]
+          : ((team && team.textureKey && EXTRA_PREVIEWS[team.textureKey]) || []);
+        return [...new Set(raw.filter(Boolean))];
+      }
       function renderPreviewRail() {
         if (!previewRailEl) return;
         const is2D = Boolean(state.active2DProduct);
         const team = getActiveDetailTeam();
-        const imgs = is2D
-          ? [state.active2DProduct.imgFront, state.active2DProduct.imgBack, ...(state.active2DProduct.previewImages || [])].filter(Boolean)
-          : ((team && team.textureKey && EXTRA_PREVIEWS[team.textureKey]) || []);
+        const imgs = getDetailPhotos();
         activeDetailPhotos = imgs;
         const railKey = imgs[0] || '';
         if (previewRailEl.dataset.key !== railKey) { previewRailEl.dataset.key = railKey; delete previewRailEl.dataset.expanded; }
@@ -1075,6 +1080,23 @@
         renderDetailPanel();
         renderPreviewRail();
         if (typeof openMobileBuyViewIfNeeded === 'function') openMobileBuyViewIfNeeded();
+        // Global gallery enrichment: every entry path (section card, search,
+        // direct route, showcase) gets all Supabase preview photos, even if
+        // that caller only passed front/back.
+        if ((!item.previewImages || !item.previewImages.length) && item.title && window.PereiraAuth && window.PereiraAuth.supabase) {
+          const titleAtOpen = item.title;
+          window.PereiraAuth.supabase.from('products').select('preview_images,img_front_url,img_back_url')
+            .ilike('title', titleAtOpen).limit(1).then((res) => {
+              const row = res && res.data && res.data[0];
+              if (!row || state.active2DProduct !== item) return;
+              if (row.preview_images && row.preview_images.length) {
+                item.previewImages = row.preview_images;
+                renderPreviewRail();
+                if (typeof refreshMobileBuyView === 'function') refreshMobileBuyView();
+                else if (typeof openMobileBuyViewIfNeeded === 'function') openMobileBuyViewIfNeeded();
+              }
+            }).catch(() => {});
+        }
         computeTargets(false);
         requestAnimationFrame(() => { if (state.detailOpen) computeTargets(false); });
         if (!wasOpen) pushOverlayHistory('detail');
@@ -2107,7 +2129,7 @@ document.querySelectorAll('[data-close-modal]').forEach(btn => {
         const slides = [];
         if (is2D) {
           const cuts = state.active2DProduct.stageCutouts || [];
-          const imgs = [state.active2DProduct.imgFront, state.active2DProduct.imgBack, ...(state.active2DProduct.previewImages || [])].filter(Boolean);
+          const imgs = getDetailPhotos();
           imgs.forEach((srcUrl, i) => {
             slides.push({ type: 'photo', src: cuts[i] || srcUrl, lightboxSrc: srcUrl, cutout: Boolean(cuts[i]) });
           });
