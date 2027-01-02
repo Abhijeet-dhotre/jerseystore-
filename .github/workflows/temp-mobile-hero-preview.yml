@@ -1,0 +1,39 @@
+name: temp-mobile-hero-preview
+on:
+  push:
+    paths: ['.github/workflows/temp-mobile-hero-preview.yml', 'pereira-mobile-hero-preview-deploy.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip frontend overlay
+        run: |
+          set -eux
+          unzip -l pereira-mobile-hero-preview-deploy.zip | head -n 200
+          rm -rf /tmp/overlay && mkdir -p /tmp/overlay
+          unzip -o pereira-mobile-hero-preview-deploy.zip -d /tmp/overlay
+          find /tmp/overlay -maxdepth 3 -type f | head -n 200
+          SRC=""
+          if [ -d /tmp/overlay/frontend ]; then SRC=/tmp/overlay/frontend;
+          elif [ -f /tmp/overlay/index.html ]; then SRC=/tmp/overlay;
+          else
+            FOUND=$(find /tmp/overlay -maxdepth 3 -type d -name frontend | head -n 1)
+            if [ -n "$FOUND" ]; then SRC="$FOUND"; else FOUND=$(find /tmp/overlay -maxdepth 3 -name index.html | head -n 1); SRC=$(dirname "$FOUND"); fi
+          fi
+          echo "SRC=$SRC"
+          test -n "$SRC" && test -d "$SRC"
+          cp -a "$SRC"/. frontend/
+          rm -f frontend/_redirects _redirects
+          rm -f pereira-mobile-hero-preview-deploy.zip .github/workflows/temp-mobile-hero-preview.yml
+          grep -RIn "mobile-hero" frontend/index.html frontend/assets 2>/dev/null | head -n 50 || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          if git diff --cached --name-only | grep -E '^(worker/|wrangler|_redirects$|frontend/_redirects$)'; then echo "Forbidden path changed"; exit 1; fi
+          git commit -m "Deploy preview-gated mobile hero"
+          git push
