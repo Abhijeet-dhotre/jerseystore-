@@ -2684,8 +2684,9 @@
     }
     .preview-thumb-btn {
       position: relative;
-      width: 60px;
-      height: 78px;
+      flex: 0 0 auto;
+      width: 64px;
+      height: 64px;
       padding: 0;
       border-radius: 16px;
       border: 1.5px solid rgba(255, 255, 255, 0.32);
@@ -2712,8 +2713,10 @@
     }
     /* Amazon-style separate "5+" pill button at the bottom of the 4 thumbnails */
     .preview-more-pill {
-      width: 60px;
+      flex: 0 0 auto;
+      width: 64px;
       height: 64px;
+      cursor: pointer;
       padding: 0;
       border-radius: 16px;
       border: 1.5px solid rgba(255, 255, 255, 0.45);
@@ -3201,7 +3204,7 @@
         transform: translateX(0) scale(var(--preview-rail-scale, 1));
       }
       .preview-thumb-btn {
-        width: 38px;
+        width: 44px;
         height: 44px;
         border-radius: 10px;
         flex-shrink: 0;

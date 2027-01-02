@@ -995,6 +995,8 @@
           ? [state.active2DProduct.imgFront, state.active2DProduct.imgBack, ...(state.active2DProduct.previewImages || [])].filter(Boolean)
           : ((team && team.textureKey && EXTRA_PREVIEWS[team.textureKey]) || []);
         activeDetailPhotos = imgs;
+        const railKey = imgs[0] || '';
+        if (previewRailEl.dataset.key !== railKey) { previewRailEl.dataset.key = railKey; delete previewRailEl.dataset.expanded; }
         previewRailEl.innerHTML = '';
         if (!imgs.length) {
           setInlinePhotoMode(-1);
@@ -1018,8 +1020,10 @@
           previewRailEl.appendChild(btn3d);
         }
 
-        // Inline studio photo thumbnails
-        imgs.forEach((srcUrl, i) => {
+        // Amazon-style: 3 thumbnails + N+ tile, tap N+ expands all
+        const showAllThumbs = previewRailEl.dataset.expanded === '1';
+        const visibleImgs = showAllThumbs ? imgs : imgs.slice(0, 3);
+        visibleImgs.forEach((srcUrl, i) => {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'preview-thumb-btn';
@@ -1031,6 +1035,15 @@
           });
           previewRailEl.appendChild(btn);
         });
+        if (!showAllThumbs && imgs.length > 3) {
+          const more = document.createElement('button');
+          more.type = 'button';
+          more.className = 'preview-more-pill';
+          more.textContent = (imgs.length - 3) + '+';
+          more.setAttribute('aria-label', 'Show all ' + imgs.length + ' photos');
+          more.addEventListener('click', (e) => { e.stopPropagation(); previewRailEl.dataset.expanded = '1'; renderPreviewRail(); });
+          previewRailEl.appendChild(more);
+        }
 
         if (pcPhotosFirst) {
           const btn3d = document.createElement('button');
