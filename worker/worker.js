@@ -522,7 +522,7 @@ export default {
 
     // Serve static frontend files (index.html, css/, js/, images/, robots.txt, sitemap.xml)
     if (env.ASSETS) {
-      return env.ASSETS.fetch(request);
+      const buySlug = url.pathname.match(/^\/([^/]+)\/buy\/?$/)?.[1];       if (buySlug && !['season', 'retro', 'full-sleeves', 'international', 'clearance', 'fan-set', 'winter', 'cricket', 'admin', 'jersey', 'api', '_next'].includes(buySlug)) {         return env.ASSETS.fetch(new Request(new URL('/jersey/buy/', request.url), request));       }       return env.ASSETS.fetch(request);
     }
     return new Response('Static assets binding not configured.', { status: 404 });
   }
