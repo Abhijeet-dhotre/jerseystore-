@@ -992,7 +992,7 @@
         const is2D = Boolean(state.active2DProduct);
         const team = getActiveDetailTeam();
         const imgs = is2D
-          ? [state.active2DProduct.imgFront, state.active2DProduct.imgBack].filter(Boolean)
+          ? [state.active2DProduct.imgFront, state.active2DProduct.imgBack, ...(state.active2DProduct.previewImages || [])].filter(Boolean)
           : ((team && team.textureKey && EXTRA_PREVIEWS[team.textureKey]) || []);
         activeDetailPhotos = imgs;
         previewRailEl.innerHTML = '';
@@ -2094,7 +2094,7 @@ document.querySelectorAll('[data-close-modal]').forEach(btn => {
         const slides = [];
         if (is2D) {
           const cuts = state.active2DProduct.stageCutouts || [];
-          const imgs = [state.active2DProduct.imgFront, state.active2DProduct.imgBack].filter(Boolean);
+          const imgs = [state.active2DProduct.imgFront, state.active2DProduct.imgBack, ...(state.active2DProduct.previewImages || [])].filter(Boolean);
           imgs.forEach((srcUrl, i) => {
             slides.push({ type: 'photo', src: cuts[i] || srcUrl, lightboxSrc: srcUrl, cutout: Boolean(cuts[i]) });
           });
@@ -3062,8 +3062,8 @@ document.querySelectorAll('[data-close-modal]').forEach(btn => {
             <h3>Pricing &amp; Currency</h3>
             <ul>
               <li>All prices are listed in Indian Rupees (INR ₹) and include applicable taxes.</li>
-              <li>Fan Version jerseys are ₹999 and Player Version jerseys are ₹1,499 unless otherwise stated on a special drop.</li>
-              <li>Custom back name/number printing is ₹250 per jersey, and sleeve patches are ₹150 per patch.</li>
+              <li>Fan Version jerseys are ₹XXX and Player Version jerseys are ₹XXX unless otherwise stated on a special drop.</li>
+              <li>Custom back name/number printing is ₹XXX per jersey, and sleeve patches are ₹XXX per patch.</li>
               <li>All order totals and promo codes (such as <strong>PEREIRA10</strong> or <strong>FIRST100</strong>) are verified on our server before Razorpay checkout opens.</li>
             </ul>
             <h3>Order Confirmation</h3>
@@ -3078,22 +3078,24 @@ document.querySelectorAll('[data-close-modal]').forEach(btn => {
               <li>We currently ship across <strong>India</strong> via tracked courier partners.</li>
               <li>Standard dispatch takes 1–2 business days (2–3 business days for custom printed jerseys).</li>
               <li>Estimated delivery time is <strong>3–5 business days</strong> across metro and tier-1/2 cities.</li>
-              <li>Shipping is <strong>FREE</strong> on orders of ₹1,499 or more, and ₹99 for orders below ₹1,499.</li>
+              <li>Shipping is <strong>FREE</strong> on orders of ₹XXX or more, and ₹XXX for orders below ₹XXX.</li>
             </ul>
             <h3>International Enquiries</h3>
             <p>Online checkout is limited to Indian pincodes (INR). For international shipping quotes, contact us on <a href="https://wa.me/919876543210" target="_blank" rel="noopener">WhatsApp</a>.</p>
           `
         },
         returns: {
-          title: 'Returns & Size Exchange Policy',
+          title: 'Returns & Refund Policy',
           html: `
-            <h3>7-Day Size Exchange</h3>
+            <h3>3-Day Refund Claim + Unboxing Video</h3>
             <ul>
-              <li>Unworn, unwashed jerseys with original tags intact are eligible for a size exchange within <strong>7 days of delivery</strong>.</li>
-              <li><strong>Customised jerseys</strong> (custom name/number print or added sleeve patches) are made to order and are not eligible for return or size exchange unless received damaged or misprinted.</li>
+              <li>Refund claims are accepted only within <strong>3 days of delivery</strong>, with a <strong>proper unboxing video</strong> — one continuous recording, no cuts, from the sealed package to the product clearly visible.</li>
+              <li>Send your order ID + unboxing video via <a href="https://wa.me/919876543210" target="_blank" rel="noopener">WhatsApp</a> or <a href="mailto:dummy@gmail.com">dummy@gmail.com</a>. We review the video and inform you if the refund is approved.</li>
+              <li>Refund is processed only <strong>after the product is received back</strong> (unused, unwashed, tags intact) and verified, to your original payment method within <strong>10–15 days</strong>.</li>
+              <li>Return shipping is paid by the customer, except for wrong/damaged items sent by us.</li>
+              <li><strong>Customised jerseys</strong> (name/number print or badges) are non-refundable unless damaged, misprinted, or wrong.</li>
             </ul>
-            <h3>Defective or Wrong Item</h3>
-            <p>If you receive a damaged or incorrect jersey, share an unboxing photo/video within 48 hours of delivery via <a href="https://wa.me/919876543210" target="_blank" rel="noopener">WhatsApp</a> or <a href="mailto:abhijeetdhotre2365@gmail.com">abhijeetdhotre2365@gmail.com</a> for a free replacement or full refund.</p>
+            <p>Full policy: <a href="/refund">store.axrstore.me/refund</a></p>
           `
         },
         privacy: {
@@ -3103,7 +3105,7 @@ document.querySelectorAll('[data-close-modal]').forEach(btn => {
             <ul>
               <li>If you sign in with Google, Google shares your name and email address for authentication.</li>
               <li>Payments are processed exclusively through <strong>Razorpay</strong>; we never collect or store card numbers, CVV, or UPI credentials on our servers.</li>
-              <li>We do not sell your personal information. For privacy requests or account deletion, email <a href="mailto:abhijeetdhotre2365@gmail.com">abhijeetdhotre2365@gmail.com</a>.</li>
+              <li>We do not sell your personal information. For privacy requests or account deletion, email <a href="mailto:dummy@gmail.com">dummy@gmail.com</a>.</li>
             </ul>
           `
         }

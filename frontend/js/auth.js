@@ -593,6 +593,7 @@
       wordColor: '#C9A45C',
       imgFront: p.img_front_url,
       imgBack: p.img_back_url || p.img_front_url,
+      previewImages: p.preview_images || [],
       bgFront: '#141414',
       bgBack: '#141414'
     };

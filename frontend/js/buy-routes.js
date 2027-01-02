@@ -24,7 +24,7 @@
      buying view; the veil fades only once the buying view is visible.
      Direct load/reload of a buy route is covered by a server-rendered
      veil (components/original-site.tsx) until the buying view opens. */
-  var RESERVED={'season':1,'retro':1,'full-sleeves':1,'international':1,'clearance':1,'fan-set':1,'winter':1,'cricket':1,'admin':1,'buy':1};
+  var RESERVED={'season':1,'retro':1,'full-sleeves':1,'international':1,'clearance':1,'fan-set':1,'winter':1,'cricket':1,'admin':1,'buy':1,'terms':1,'privacy':1,'refund':1,'shipping':1,'contact':1};
   var SECTION_ROUTES={'season':1,'retro':1,'full-sleeves':1,'international':1,'clearance':1,'fan-set':1,'winter':1,'cricket':1,'admin':1};
   var CAT_ROUTE={'season-26-27':'season','international':'international','retro':'retro','full-sleeves':'full-sleeves','clearance':'clearance','fan-set':'fan-set','winter-collection':'winter','cricket':'cricket'};
 
@@ -263,7 +263,7 @@
         var r=entry.row;
         buy.open2D({is2DOnly:true,rackName:'',team:displayTeam(r.team),kitLabel:displayTitle(r.title,r.team),kitColor:'#111827',
           title:displayTitle(r.title,r.team),price:r.fan_price||899,imgFront:r.img_front_url,
-          imgBack:r.img_back_url||r.img_front_url,bg:'#0B1E2C',
+          imgBack:r.img_back_url||r.img_front_url,previewImages:r.preview_images||[],bg:'#0B1E2C',
           word:displayTeam(r.team).toUpperCase(),wordColor:'#C9A24B'});
       }else if(entry.source==='rack'&&entry.item&&buy.jumpRack){
         buy.jumpRack(entry.item);
