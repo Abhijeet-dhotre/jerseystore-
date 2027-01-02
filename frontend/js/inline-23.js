@@ -61,7 +61,7 @@
     var cats=Array.from(document.querySelectorAll('input[name="pjCatCategory"]:checked')).map(function(c){return c.value;});
     var placement=document.querySelector('input[name="pjCatPlacement"]:checked')?.value||'none';
     var leagueVal=(document.getElementById('pjCatLeague').value||'').split('|');
-    function done(msg){alert(msg);editing=null;var btn=document.querySelector('#pjAdminAddJerseyForm button[type="submit"]');if(btn)btn.textContent='Add Jersey';e.target.reset();setTimeout(function(){location.reload();},600);}
+    function done(msg){alert(msg);editing=null;var btn=document.querySelector('#pjAdminAddJerseyForm button[type="submit"]');if(btn)btn.textContent='Add Jersey';e.target.reset();try{history.replaceState(null,'','/admin/products');}catch(_){} if(window.PereiraAdmin&&window.PereiraAdmin.render)window.PereiraAdmin.render(); if(window.PereiraAuth&&window.PereiraAuth.refreshStorefrontDrops)window.PereiraAuth.refreshStorefrontDrops();}
     if(editing.type==='existing'){
       sb.from('jersey_overrides').upsert({name:editing.name,title:title.toUpperCase(),price:price,hidden:false,updated_at:new Date().toISOString()}).then(function(r){
         if(r.error)alert('Save failed: '+r.error.message);else done('Saved changes');

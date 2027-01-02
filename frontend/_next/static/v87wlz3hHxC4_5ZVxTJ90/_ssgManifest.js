@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002F[slug]\u002Fbuy","\u002F[slug]\u002Fteam\u002F[team]","\u002Fadmin\u002F[tab]","\u002Fsearch\u002Fteam\u002F[team]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()
