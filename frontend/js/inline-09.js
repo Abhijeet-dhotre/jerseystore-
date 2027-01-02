@@ -10,7 +10,7 @@
         if(sec.querySelector('[data-product-id="'+r.id+'"]'))return;
         var card=document.createElement('article');
         card.className='sp-card';card.dataset.team=window.__pjCanonTeam?window.__pjCanonTeam(r.team):r.team;card.dataset.rawTeam=r.team;card.dataset.price=r.fan_price||899;card.dataset.name=(r.title||'').toUpperCase();card.dataset.productId=r.id;card.style.cursor='pointer';
-        card.innerHTML='<div class="sp-img"><img src="'+r.img_front_url+'" alt=""><img src="'+(r.img_back_url||r.img_front_url)+'" alt=""></div><h3>'+(r.title||'').toUpperCase()+'</h3><p class="sp-price">₹'+(r.fan_price||899)+'</p>';
+        card.innerHTML='<div class="sp-img"><img class="sp-front" src="'+r.img_front_url+'" alt=""><img class="sp-back" src="'+(r.img_back_url||r.img_front_url)+'" alt=""></div><h3>'+(r.title||'').toUpperCase()+'</h3><p class="sp-price">₹'+(r.fan_price||899)+'</p>';
         card.addEventListener('click',function(){
           var buy=window.__pereiraBuy;if(!buy)return;
           var page=card.closest('.sp-page,#seasonPreview,#intlPreview');
