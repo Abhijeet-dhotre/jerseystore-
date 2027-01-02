@@ -288,6 +288,11 @@
         }
       ];
 
+      // Owner 2027-01-03: 3D rail only these 7 jerseys
+      (function(){var allow=['bayern','real_madrid_third','al_nassr','ac_milan','psg','chelsea','barcelona'];
+        var kept=[]; RACKS.forEach(function(r){r.teams.forEach(function(t){if(allow.indexOf(t.textureKey)>-1&&!kept.some(function(k){return k.textureKey===t.textureKey;}))kept.push(t);});});
+        kept.sort(function(a,b){return allow.indexOf(a.textureKey)-allow.indexOf(b.textureKey);});
+        RACKS.length=0; RACKS.push({id:'la-liga',label:'3D Rail',defaultIndex:0,teams:kept});})();
       const SIZES = ['S', 'M', 'L', 'XL', '2XL'];
       const PRINT_EXTRA_PRICE = 250;
       const BADGE_EXTRA_PRICE = 150;
@@ -1935,7 +1940,7 @@ document.querySelectorAll('[data-close-modal]').forEach(btn => {
             if(ord){RACKS.forEach(function(r){var list=ord[r.id];if(!list||!list.length)return;
               r.teams.sort(function(a,b){var ia=list.indexOf(a.textureKey+'|'+a.name),ib=list.indexOf(b.textureKey+'|'+b.name);return (ia<0?999:ia)-(ib<0?999:ib);});});
               selectRack(state.rackIndex,0);}}
-          var rp=await fetch(url+'/rest/v1/products?active=eq.true&select=title,team,img_front_url,img_back_url,preview_images&limit=1000',{headers:h});
+          var rp=await fetch(url+'/rest/v1/products?active=eq.true&select=title,team,categories,img_front_url,img_back_url,preview_images&limit=1000',{headers:h});
           if(!rp.ok)return; var prods=await rp.json();
           var ALIAS={psg:['psg','par'],man_utd:['manchester united','man united'],man_city:['manchester city','man city'],bayern:['bayern'],ac_milan:['ac milan','milan'],inter_milan:['inter'],real_madrid_home:['real madrid'],real_madrid_away:['real madrid'],real_madrid_third:['real madrid'],real_madrid_pink:['real madrid'],como:['como'],aston_villa:['aston villa'],al_nassr:['al nassr'],india_odi:['india'],india_test:['india'],inter_miami_home:['inter miami'],inter_miami_away:['inter miami'],dortmund:['dortmund'],as_roma:['roma'],boca:['boca'],venezia:['venezia'],celtic:['celtic'],ajax:['ajax'],napoli:['napoli'],juventus:['juventus']};
           window.__railRealPhotos={}; window.__railAudit=[];
@@ -1945,10 +1950,10 @@ document.querySelectorAll('[data-close-modal]').forEach(btn => {
             var terms=ALIAS[t.textureKey]||[t.name.toLowerCase().replace(/ 26\/27.*/,'').replace(/ home| away| third/g,'')];
             var best=null,bs=0;
             prods.forEach(function(pr){var title=(pr.title||'').toLowerCase(),team=(pr.team||'').toLowerCase();
-              if(/fan set|shorts|badge/.test(title))return;
+              if(/fan set|shorts|badge|full sleeve|retro/.test(title))return; var cats=pr.categories||[]; if(cats.indexOf('retro')>-1||cats.indexOf('full-sleeves')>-1)return;
               var sc=0; terms.forEach(function(x){if(title.indexOf(x)>-1||team.indexOf(x)>-1)sc+=10;});
               if(!sc)return;
-              if(title.indexOf(kit)>-1)sc+=5; else if(kit==='home'&&!/away|third/.test(title))sc+=2;
+              if(title.indexOf(kit)>-1)sc+=5; else if(kit==='home'&&!/away|third/.test(title))sc+=2; else sc-=20;
               if(/26-27|26\/27/.test(name)&&/26-27/.test(title))sc+=3;
               if(/25-26|25\/26/.test(name)&&/25-26/.test(title))sc+=3;
               if(sc>bs){bs=sc;best=pr;}});
