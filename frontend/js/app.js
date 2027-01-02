@@ -999,7 +999,10 @@
         const raw = state.active2DProduct
           ? [state.active2DProduct.imgFront, state.active2DProduct.imgBack, ...(state.active2DProduct.previewImages || [])]
           : [...((team && team.textureKey && EXTRA_PREVIEWS[team.textureKey]) || []), ...((team && window.__railRealPhotos && window.__railRealPhotos[team.textureKey]) || [])];
-        return [...new Set(raw.filter(Boolean))];
+        var out=[...new Set(raw.filter(Boolean))];
+        var ttl=((state.active2DProduct&&state.active2DProduct.title)||(team&&team.name)||'').toLowerCase();
+        if(ttl.indexOf('real madrid')>-1&&ttl.indexOf('away')>-1)out=out.slice(0,2);
+        return out;
       }
       function renderPreviewRail() {
         if (!previewRailEl) return;
