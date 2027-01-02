@@ -988,11 +988,12 @@
         });
       }
 
+      window.__pjRacks=RACKS; window.__pjRailTextures=JERSEY_TEXTURES;
       function getDetailPhotos() {
         const team = getActiveDetailTeam();
         const raw = state.active2DProduct
           ? [state.active2DProduct.imgFront, state.active2DProduct.imgBack, ...(state.active2DProduct.previewImages || [])]
-          : ((team && team.textureKey && EXTRA_PREVIEWS[team.textureKey]) || []);
+          : [...((team && team.textureKey && EXTRA_PREVIEWS[team.textureKey]) || []), ...((team && window.__railRealPhotos && window.__railRealPhotos[team.textureKey]) || [])];
         return [...new Set(raw.filter(Boolean))];
       }
       function renderPreviewRail() {
@@ -1925,6 +1926,39 @@ document.querySelectorAll('[data-close-modal]').forEach(btn => {
       renderSwatches();
       applyTheme();
       initThree();
+      (async function pjRailSync(){
+        try{
+          var url=window.__PJ_SUPABASE_URL,key=window.__PJ_SUPABASE_KEY; if(!url||!key)return;
+          var h={apikey:key,Authorization:'Bearer '+key};
+          var rs=await fetch(url+'/rest/v1/store_settings?id=eq.1&select=rail_order',{headers:h});
+          if(rs.ok){var rows=await rs.json();var ord=rows&&rows[0]&&rows[0].rail_order;
+            if(ord){RACKS.forEach(function(r){var list=ord[r.id];if(!list||!list.length)return;
+              r.teams.sort(function(a,b){var ia=list.indexOf(a.textureKey+'|'+a.name),ib=list.indexOf(b.textureKey+'|'+b.name);return (ia<0?999:ia)-(ib<0?999:ib);});});
+              selectRack(state.rackIndex,0);}}
+          var rp=await fetch(url+'/rest/v1/products?active=eq.true&select=title,team,img_front_url,img_back_url,preview_images&limit=1000',{headers:h});
+          if(!rp.ok)return; var prods=await rp.json();
+          var ALIAS={psg:['psg','par'],man_utd:['manchester united','man united'],man_city:['manchester city','man city'],bayern:['bayern'],ac_milan:['ac milan','milan'],inter_milan:['inter'],real_madrid_home:['real madrid'],real_madrid_away:['real madrid'],real_madrid_third:['real madrid'],real_madrid_pink:['real madrid'],como:['como'],aston_villa:['aston villa'],al_nassr:['al nassr'],india_odi:['india'],india_test:['india'],inter_miami_home:['inter miami'],inter_miami_away:['inter miami'],dortmund:['dortmund'],as_roma:['roma'],boca:['boca'],venezia:['venezia'],celtic:['celtic'],ajax:['ajax'],napoli:['napoli'],juventus:['juventus']};
+          window.__railRealPhotos={}; window.__railAudit=[];
+          RACKS.forEach(function(r){r.teams.forEach(function(t){
+            var name=(t.name+' '+(t.kits&&t.kits[0]?t.kits[0].label:'')).toLowerCase();
+            var kit=/away/.test(name)?'away':/third/.test(name)?'third':/test/.test(name)?'test':/odi/.test(name)?'odi':'home';
+            var terms=ALIAS[t.textureKey]||[t.name.toLowerCase().replace(/ 26\/27.*/,'').replace(/ home| away| third/g,'')];
+            var best=null,bs=0;
+            prods.forEach(function(pr){var title=(pr.title||'').toLowerCase(),team=(pr.team||'').toLowerCase();
+              if(/fan set|shorts|badge/.test(title))return;
+              var sc=0; terms.forEach(function(x){if(title.indexOf(x)>-1||team.indexOf(x)>-1)sc+=10;});
+              if(!sc)return;
+              if(title.indexOf(kit)>-1)sc+=5; else if(kit==='home'&&!/away|third/.test(title))sc+=2;
+              if(/26-27|26\/27/.test(name)&&/26-27/.test(title))sc+=3;
+              if(/25-26|25\/26/.test(name)&&/25-26/.test(title))sc+=3;
+              if(sc>bs){bs=sc;best=pr;}});
+            if(best&&bs>=12){window.__railRealPhotos[t.textureKey]=[best.img_front_url,best.img_back_url].concat(best.preview_images||[]).filter(Boolean);
+              window.__railAudit.push({rail:t.name,matched:best.title,score:bs});}
+            else window.__railAudit.push({rail:t.name,matched:null,score:bs});
+          });});
+          if(state.detailOpen)renderPreviewRail();
+        }catch(e){}
+      })();
       // =======================================================================
       // 8. SHOP BY FAVOURITE (Football Clubs & National Teams)
       // =======================================================================
