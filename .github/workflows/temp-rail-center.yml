@@ -1,0 +1,52 @@
+name: temp-rail-center
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/temp-rail-center.yml'
+      - 'pereira-rail-center-deploy.zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip frontend overlay and clean up
+        run: |
+          set -euo pipefail
+          test -f pereira-rail-center-deploy.zip
+          unzip -l pereira-rail-center-deploy.zip | head -n 200
+          rm -rf /tmp/overlay
+          mkdir -p /tmp/overlay
+          unzip -q -o pereira-rail-center-deploy.zip -d /tmp/overlay
+          find /tmp/overlay -name '_redirects' -delete
+          find /tmp/overlay -name '.DS_Store' -delete
+          rm -rf /tmp/overlay/__MACOSX
+          SRC=/tmp/overlay
+          if [ -d "$SRC/frontend" ]; then
+            SRC="$SRC/frontend"
+          elif [ ! -f "$SRC/index.html" ]; then
+            TOP="$(find "$SRC" -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+            COUNT="$(find "$SRC" -mindepth 1 -maxdepth 1 | wc -l)"
+            if [ "$COUNT" -eq 1 ] && [ -d "$TOP/frontend" ]; then
+              SRC="$TOP/frontend"
+            elif [ "$COUNT" -eq 1 ] && [ -f "$TOP/index.html" ]; then
+              SRC="$TOP"
+            fi
+          fi
+          echo "Overlay source: $SRC"
+          find "$SRC" -maxdepth 2 -print | head -n 100
+          mkdir -p frontend
+          rsync -a --exclude '_redirects' --exclude '/worker/' --exclude '/.github/' "$SRC"/ frontend/
+          rm -f frontend/_redirects _redirects
+          rm -f pereira-rail-center-deploy.zip .github/workflows/temp-rail-center.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A -- frontend pereira-rail-center-deploy.zip .github/workflows/temp-rail-center.yml
+          git status --short
+          git diff --cached --stat
+          if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
+          git commit -m 'Deploy rail centering frontend overlay'
+          git push
