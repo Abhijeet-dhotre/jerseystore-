@@ -1,0 +1,51 @@
+name: deploy-policy-gallery
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy-policy-gallery.yml'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Overlay frontend and patch worker
+        run: |
+          set -eux
+          set +o pipefail
+          unzip -l pereira-policy-gallery-deploy.zip | head -n 100
+          rm -rf /tmp/pkg && mkdir -p /tmp/pkg
+          unzip -q -o pereira-policy-gallery-deploy.zip -d /tmp/pkg
+          if [ -d /tmp/pkg/frontend ]; then SRC=/tmp/pkg/frontend; elif [ -f /tmp/pkg/index.html ]; then SRC=/tmp/pkg; else echo 'Unexpected zip layout'; find /tmp/pkg -maxdepth 3 | head -n 100; exit 1; fi
+          echo "Overlay source: $SRC"
+          ls "$SRC" | head -n 50
+          mkdir -p frontend
+          cp -a "$SRC"/. frontend/
+          rm -f frontend/_redirects
+          for r in terms privacy refund shipping contact; do test -f "frontend/$r/index.html" || { echo "Missing frontend/$r/index.html"; exit 1; }; done
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path('worker/worker.js')
+          s = p.read_text()
+          old = "const sections = ['fan-set', 'player-version', 'retro', 'season', 'admin', 'cart', 'checkout', 'account', 'product', 'search'];"
+          new = "const sections = ['fan-set', 'player-version', 'retro', 'season', 'admin', 'cart', 'checkout', 'account', 'product', 'search', 'terms', 'privacy', 'refund', 'shipping', 'contact'];"
+          if new in s:
+              print('worker already patched')
+          elif old in s:
+              p.write_text(s.replace(old, new))
+              print('worker patched')
+          else:
+              raise SystemExit('sections line not found')
+          PY
+          grep -n "const sections" worker/worker.js
+          rm -f pereira-policy-gallery-deploy.zip
+          rm -f .github/workflows/deploy-policy-gallery.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short | head -n 200
+          git commit -m 'Deploy policy routes and gallery preview fix'
+          git push origin main
