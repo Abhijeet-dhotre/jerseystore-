@@ -984,12 +984,12 @@
     state.products = [
       {
         id: 'prod-1', title: 'Real Madrid 26/27 Home', team: 'Real Madrid', rack_name: 'La Liga',
-        fan_price: 999, player_price: 1499, img_front_url: 'images/rail__real-madrid-26-27-home__front.webp',
+        fan_price: 999, player_price: 1499, img_front_url: '/images/rail__real-madrid-26-27-home__front.webp',
         active: true
       },
       {
         id: 'prod-2', title: 'Barcelona Home 25/26', team: 'Barcelona', rack_name: 'La Liga',
-        fan_price: 999, player_price: 1499, img_front_url: 'images/rail__barcelona__front.webp',
+        fan_price: 999, player_price: 1499, img_front_url: '/images/rail__barcelona__front.webp',
         active: false
       }
     ];
@@ -1182,7 +1182,7 @@
             fan_price: fanPrice,
             player_price: fanPrice + 100,
             categories,
-            img_front_url: 'images/rail__real-madrid-26-27-home__front.webp',
+            img_front_url: '/images/rail__real-madrid-26-27-home__front.webp',
             active: true
           });
           renderProductsPane();

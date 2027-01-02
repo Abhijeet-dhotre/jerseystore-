@@ -3,200 +3,200 @@
       // 1. RACKS & TEAMS DATA
       // =======================================================================
       const JERSEY_TEXTURES = {
-  "real_madrid_home": "images/rail__real-madrid-26-27-home__front.webp",
-  "real_madrid_away": "images/rail__real-madrid-away__front.webp",
-  "real_madrid_third": "images/rail__real-madrid-26-27-away__front.webp",
-  "como": "images/rail__como-1907-26-27-home__front.webp",
-  "man_utd": "images/rail__manchester-united-26-27-home__front.webp",
-  "man_city": "images/rail__manchester-city-26-27-home__front.webp",
-  "bayern": "images/rail__bayern-munich-26-27-home__front.webp",
-  "argentina": "images/rail__argentina__front.webp",
-  "portugal": "images/rail__portugal__front.webp",
-  "brazil": "images/rail__brazil__front.webp",
-  "arsenal": "images/rail__arsenal__front.webp",
-  "liverpool": "images/rail__liverpool__front.webp",
-  "ac_milan": "images/rail__ac-milan__front.webp",
-  "al_nassr": "images/rail__al-nassr__front.webp",
-  "aston_villa": "images/rail__aston-villa__front.webp",
-  "barcelona": "images/rail__barcelona__front.webp",
-  "spain": "images/rail__spain__front.webp",
-  "psg": "images/rail__psg__front.webp",
-  "india_odi": "images/rail__india-cricket-odi__front.webp",
-  "india_test": "images/rail__india-cricket-test__front.webp",
-  "chelsea": "images/rail__chelsea__front.webp",
-  "juventus": "images/rail__juventus__front.webp",
-  "inter_milan": "images/rail__inter-milan__front.webp",
-  "dortmund": "images/rail__borussia-dortmund__front.webp",
-  "as_roma": "images/rail__as-roma__front.webp",
-  "napoli": "images/rail__napoli__front.webp",
-  "ajax": "images/rail__ajax__front.webp",
-  "celtic": "images/rail__celtic__front.webp",
-  "boca": "images/rail__boca-juniors__front.webp",
-  "venezia": "images/rail__venezia__front.webp",
-  "france": "images/rail__france__front.webp",
-  "japan": "images/rail__japan__front.webp",
-  "inter_miami_home": "images/rail__inter-miami-home__front.webp",
-  "inter_miami_away": "images/rail__inter-miami-away__front.webp",
-  "real_madrid_pink": "images/rail__real-madrid-special__front.webp"
+  "real_madrid_home": "/images/rail__real-madrid-26-27-home__front.webp",
+  "real_madrid_away": "/images/rail__real-madrid-away__front.webp",
+  "real_madrid_third": "/images/rail__real-madrid-26-27-away__front.webp",
+  "como": "/images/rail__como-1907-26-27-home__front.webp",
+  "man_utd": "/images/rail__manchester-united-26-27-home__front.webp",
+  "man_city": "/images/rail__manchester-city-26-27-home__front.webp",
+  "bayern": "/images/rail__bayern-munich-26-27-home__front.webp",
+  "argentina": "/images/rail__argentina__front.webp",
+  "portugal": "/images/rail__portugal__front.webp",
+  "brazil": "/images/rail__brazil__front.webp",
+  "arsenal": "/images/rail__arsenal__front.webp",
+  "liverpool": "/images/rail__liverpool__front.webp",
+  "ac_milan": "/images/rail__ac-milan__front.webp",
+  "al_nassr": "/images/rail__al-nassr__front.webp",
+  "aston_villa": "/images/rail__aston-villa__front.webp",
+  "barcelona": "/images/rail__barcelona__front.webp",
+  "spain": "/images/rail__spain__front.webp",
+  "psg": "/images/rail__psg__front.webp",
+  "india_odi": "/images/rail__india-cricket-odi__front.webp",
+  "india_test": "/images/rail__india-cricket-test__front.webp",
+  "chelsea": "/images/rail__chelsea__front.webp",
+  "juventus": "/images/rail__juventus__front.webp",
+  "inter_milan": "/images/rail__inter-milan__front.webp",
+  "dortmund": "/images/rail__borussia-dortmund__front.webp",
+  "as_roma": "/images/rail__as-roma__front.webp",
+  "napoli": "/images/rail__napoli__front.webp",
+  "ajax": "/images/rail__ajax__front.webp",
+  "celtic": "/images/rail__celtic__front.webp",
+  "boca": "/images/rail__boca-juniors__front.webp",
+  "venezia": "/images/rail__venezia__front.webp",
+  "france": "/images/rail__france__front.webp",
+  "japan": "/images/rail__japan__front.webp",
+  "inter_miami_home": "/images/rail__inter-miami-home__front.webp",
+  "inter_miami_away": "/images/rail__inter-miami-away__front.webp",
+  "real_madrid_pink": "/images/rail__real-madrid-special__front.webp"
 };
 
       const JERSEY_BACK_TEXTURES = {
-  "real_madrid_home": "images/rail__real-madrid-26-27-home__back.webp",
-  "real_madrid_away": "images/rail__real-madrid-away__back.webp",
-  "real_madrid_third": "images/rail__real-madrid-26-27-away__back.webp",
-  "como": "images/rail__como-1907-26-27-home__back.webp",
-  "man_utd": "images/rail__manchester-united-26-27-home__back.webp",
-  "man_city": "images/rail__manchester-city-26-27-home__back.webp",
-  "bayern": "images/rail__bayern-munich-26-27-home__back.webp",
-  "argentina": "images/rail__argentina__back.webp",
-  "portugal": "images/rail__portugal__back.webp",
-  "brazil": "images/rail__brazil__back.webp",
-  "arsenal": "images/rail__arsenal__back.webp",
-  "liverpool": "images/rail__liverpool__back.webp",
-  "ac_milan": "images/rail__ac-milan__back.webp",
-  "al_nassr": "images/rail__al-nassr__back.webp",
-  "aston_villa": "images/rail__aston-villa__back.webp",
-  "barcelona": "images/rail__barcelona__back.webp",
-  "spain": "images/rail__spain__back.webp",
-  "psg": "images/rail__psg__back.webp",
-  "india_odi": "images/rail__india-cricket-odi__back.webp",
-  "india_test": "images/rail__india-cricket-test__back.webp",
-  "chelsea": "images/rail__chelsea__back.webp",
-  "juventus": "images/rail__juventus__back.webp",
-  "inter_milan": "images/rail__inter-milan__back.webp",
-  "dortmund": "images/rail__borussia-dortmund__back.webp",
-  "as_roma": "images/rail__as-roma__back.webp",
-  "napoli": "images/rail__napoli__back.webp",
-  "ajax": "images/rail__ajax__back.webp",
-  "celtic": "images/rail__celtic__back.webp",
-  "boca": "images/rail__boca-juniors__back.webp",
-  "venezia": "images/rail__venezia__back.webp",
-  "france": "images/rail__france__back.webp",
-  "japan": "images/rail__japan__back.webp",
-  "inter_miami_home": "images/rail__inter-miami-home__back.webp",
-  "inter_miami_away": "images/rail__inter-miami-away__back.webp",
-  "real_madrid_pink": "images/rail__real-madrid-special__back.webp"
+  "real_madrid_home": "/images/rail__real-madrid-26-27-home__back.webp",
+  "real_madrid_away": "/images/rail__real-madrid-away__back.webp",
+  "real_madrid_third": "/images/rail__real-madrid-26-27-away__back.webp",
+  "como": "/images/rail__como-1907-26-27-home__back.webp",
+  "man_utd": "/images/rail__manchester-united-26-27-home__back.webp",
+  "man_city": "/images/rail__manchester-city-26-27-home__back.webp",
+  "bayern": "/images/rail__bayern-munich-26-27-home__back.webp",
+  "argentina": "/images/rail__argentina__back.webp",
+  "portugal": "/images/rail__portugal__back.webp",
+  "brazil": "/images/rail__brazil__back.webp",
+  "arsenal": "/images/rail__arsenal__back.webp",
+  "liverpool": "/images/rail__liverpool__back.webp",
+  "ac_milan": "/images/rail__ac-milan__back.webp",
+  "al_nassr": "/images/rail__al-nassr__back.webp",
+  "aston_villa": "/images/rail__aston-villa__back.webp",
+  "barcelona": "/images/rail__barcelona__back.webp",
+  "spain": "/images/rail__spain__back.webp",
+  "psg": "/images/rail__psg__back.webp",
+  "india_odi": "/images/rail__india-cricket-odi__back.webp",
+  "india_test": "/images/rail__india-cricket-test__back.webp",
+  "chelsea": "/images/rail__chelsea__back.webp",
+  "juventus": "/images/rail__juventus__back.webp",
+  "inter_milan": "/images/rail__inter-milan__back.webp",
+  "dortmund": "/images/rail__borussia-dortmund__back.webp",
+  "as_roma": "/images/rail__as-roma__back.webp",
+  "napoli": "/images/rail__napoli__back.webp",
+  "ajax": "/images/rail__ajax__back.webp",
+  "celtic": "/images/rail__celtic__back.webp",
+  "boca": "/images/rail__boca-juniors__back.webp",
+  "venezia": "/images/rail__venezia__back.webp",
+  "france": "/images/rail__france__back.webp",
+  "japan": "/images/rail__japan__back.webp",
+  "inter_miami_home": "/images/rail__inter-miami-home__back.webp",
+  "inter_miami_away": "/images/rail__inter-miami-away__back.webp",
+  "real_madrid_pink": "/images/rail__real-madrid-special__back.webp"
 };
 
       const EXTRA_PREVIEWS = {
   "france": [
-    "images/rail-preview__france-home-2026__preview-1.webp",
-    "images/rail-preview__france-home-2026__preview-2.webp",
-    "images/rail-preview__france-home-2026__preview-3.webp",
-    "images/rail-preview__france-home-2026__preview-4.webp",
-    "images/rail-preview__france-home-2026__preview-5.webp",
-    "images/rail-preview__france-home-2026__preview-6.webp",
-    "images/rail-preview__france-home-2026__preview-7.webp",
-    "images/rail-preview__france-home-2026__preview-8.webp",
-    "images/rail-preview__france-home-2026__preview-9.webp"
+    "/images/rail-preview__france-home-2026__preview-1.webp",
+    "/images/rail-preview__france-home-2026__preview-2.webp",
+    "/images/rail-preview__france-home-2026__preview-3.webp",
+    "/images/rail-preview__france-home-2026__preview-4.webp",
+    "/images/rail-preview__france-home-2026__preview-5.webp",
+    "/images/rail-preview__france-home-2026__preview-6.webp",
+    "/images/rail-preview__france-home-2026__preview-7.webp",
+    "/images/rail-preview__france-home-2026__preview-8.webp",
+    "/images/rail-preview__france-home-2026__preview-9.webp"
   ],
   "barcelona": [
-    "images/bestseller__barcelona-home-25-26__front.webp",
-    "images/bestseller__barcelona-home-25-26__back.webp"
+    "/images/bestseller__barcelona-home-25-26__front.webp",
+    "/images/bestseller__barcelona-home-25-26__back.webp"
   ],
   "barcelona_mint": [
-    "images/new-arrival__barcelona-third-25-26__front.webp",
-    "images/new-arrival__barcelona-third-25-26__back.webp"
+    "/images/new-arrival__barcelona-third-25-26__front.webp",
+    "/images/new-arrival__barcelona-third-25-26__back.webp"
   ],
   "barcelona_mint_cutout": [
-    "images/new-arrival__barcelona-third-25-26__cutout-1.webp",
-    "images/new-arrival__barcelona-third-25-26__cutout-2.webp"
+    "/images/new-arrival__barcelona-third-25-26__cutout-1.webp",
+    "/images/new-arrival__barcelona-third-25-26__cutout-2.webp"
   ],
   "real_madrid_third": [
-    "images/new-arrival__real-madrid-26-27-away__front.webp",
-    "images/new-arrival__real-madrid-26-27-away__back.webp"
+    "/images/new-arrival__real-madrid-26-27-away__front.webp",
+    "/images/new-arrival__real-madrid-26-27-away__back.webp"
   ],
   "real_madrid_home": [
-    "images/bestseller__real-madrid-26-27-home__front.webp",
-    "images/bestseller__real-madrid-26-27-home__back.webp"
+    "/images/bestseller__real-madrid-26-27-home__front.webp",
+    "/images/bestseller__real-madrid-26-27-home__back.webp"
   ],
   "real_madrid_2627_third": [
-    "images/new-arrival__real-madrid-26-27-third__front.webp",
-    "images/new-arrival__real-madrid-26-27-third__back.webp"
+    "/images/new-arrival__real-madrid-26-27-third__front.webp",
+    "/images/new-arrival__real-madrid-26-27-third__back.webp"
   ],
   "como": [
-    "images/new-arrival__como-1907-26-27-home__front.webp",
-    "images/new-arrival__como-1907-26-27-home__back.webp"
+    "/images/new-arrival__como-1907-26-27-home__front.webp",
+    "/images/new-arrival__como-1907-26-27-home__back.webp"
   ],
   "como_2627_away": [
-    "images/new-arrival__como-1907-26-27-away__front.webp",
-    "images/new-arrival__como-1907-26-27-away__back.webp"
+    "/images/new-arrival__como-1907-26-27-away__front.webp",
+    "/images/new-arrival__como-1907-26-27-away__back.webp"
   ],
   "man_utd": [
-    "images/new-arrival__manchester-united-26-27-home__front.webp",
-    "images/new-arrival__manchester-united-26-27-home__back.webp"
+    "/images/new-arrival__manchester-united-26-27-home__front.webp",
+    "/images/new-arrival__manchester-united-26-27-home__back.webp"
   ],
   "man_utd_2526_away": [
-    "images/new-arrival__manchester-united-25-26-away__front.webp",
-    "images/new-arrival__manchester-united-25-26-away__back.webp"
+    "/images/new-arrival__manchester-united-25-26-away__front.webp",
+    "/images/new-arrival__manchester-united-25-26-away__back.webp"
   ],
   "man_utd_2526_third": [
-    "images/new-arrival__manchester-united-25-26-third__front.webp",
-    "images/new-arrival__manchester-united-25-26-third__back.webp"
+    "/images/new-arrival__manchester-united-25-26-third__front.webp",
+    "/images/new-arrival__manchester-united-25-26-third__back.webp"
   ],
   "man_city": [
-    "images/new-arrival__manchester-city-26-27-home__front.webp",
-    "images/new-arrival__manchester-city-26-27-home__back.webp"
+    "/images/new-arrival__manchester-city-26-27-home__front.webp",
+    "/images/new-arrival__manchester-city-26-27-home__back.webp"
   ],
   "man_city_2627_away": [
-    "images/new-arrival__manchester-city-26-27-away__front.webp",
-    "images/new-arrival__manchester-city-26-27-away__back.webp"
+    "/images/new-arrival__manchester-city-26-27-away__front.webp",
+    "/images/new-arrival__manchester-city-26-27-away__back.webp"
   ],
   "bayern": [
-    "images/new-arrival__bayern-munich-26-27-home__front.webp",
-    "images/new-arrival__bayern-munich-26-27-home__back.webp"
+    "/images/new-arrival__bayern-munich-26-27-home__front.webp",
+    "/images/new-arrival__bayern-munich-26-27-home__back.webp"
   ],
   "bayern_2627_away": [
-    "images/new-arrival__bayern-munich-26-27-away__front.webp",
-    "images/new-arrival__bayern-munich-26-27-away__back.webp"
+    "/images/new-arrival__bayern-munich-26-27-away__front.webp",
+    "/images/new-arrival__bayern-munich-26-27-away__back.webp"
   ],
   "argentina": [
-    "images/bestseller__argentina-fifa-world-cup-2026__front.webp",
-    "images/bestseller__argentina-fifa-world-cup-2026__back.webp"
+    "/images/bestseller__argentina-fifa-world-cup-2026__front.webp",
+    "/images/bestseller__argentina-fifa-world-cup-2026__back.webp"
   ],
   "messi_farewell": [
-    "images/bestseller__messi-farewell-edition__front.webp",
-    "images/bestseller__messi-farewell-edition__back.webp"
+    "/images/bestseller__messi-farewell-edition__front.webp",
+    "/images/bestseller__messi-farewell-edition__back.webp"
   ],
   "portugal_away": [
-    "images/bestseller__portugal-away-2026__front.webp",
-    "images/bestseller__portugal-away-2026__back.webp"
+    "/images/bestseller__portugal-away-2026__front.webp",
+    "/images/bestseller__portugal-away-2026__back.webp"
   ],
   "portugal": [
-    "images/bestseller__portugal-home-2026__front.webp",
-    "images/bestseller__portugal-home-2026__back.webp"
+    "/images/bestseller__portugal-home-2026__front.webp",
+    "/images/bestseller__portugal-home-2026__back.webp"
   ],
   "argentina_away_2026": [
-    "images/new-arrival__argentina-away-2026__front.webp",
-    "images/new-arrival__argentina-away-2026__back.webp"
+    "/images/new-arrival__argentina-away-2026__front.webp",
+    "/images/new-arrival__argentina-away-2026__back.webp"
   ],
   "brazil": [
-    "images/new-arrival__brazil-2026-world-cup-home__front.webp",
-    "images/new-arrival__brazil-2026-world-cup-home__back.webp"
+    "/images/new-arrival__brazil-2026-world-cup-home__front.webp",
+    "/images/new-arrival__brazil-2026-world-cup-home__back.webp"
   ],
   "brazil_away_2026": [
-    "images/new-arrival__brazil-2026-world-cup-away__front.webp",
-    "images/new-arrival__brazil-2026-world-cup-away__back.webp"
+    "/images/new-arrival__brazil-2026-world-cup-away__front.webp",
+    "/images/new-arrival__brazil-2026-world-cup-away__back.webp"
   ],
   "arsenal": [
-    "images/new-arrival__arsenal-26-27-home__front.webp",
-    "images/new-arrival__arsenal-26-27-home__back.webp"
+    "/images/new-arrival__arsenal-26-27-home__front.webp",
+    "/images/new-arrival__arsenal-26-27-home__back.webp"
   ],
   "arsenal_away_2627": [
-    "images/new-arrival__arsenal-26-27-away__front.webp",
-    "images/new-arrival__arsenal-26-27-away__back.webp"
+    "/images/new-arrival__arsenal-26-27-away__front.webp",
+    "/images/new-arrival__arsenal-26-27-away__back.webp"
   ],
   "liverpool": [
-    "images/new-arrival__liverpool-fc-26-27-home__front.webp",
-    "images/new-arrival__liverpool-fc-26-27-home__back.webp"
+    "/images/new-arrival__liverpool-fc-26-27-home__front.webp",
+    "/images/new-arrival__liverpool-fc-26-27-home__back.webp"
   ],
   "liverpool_away_2526": [
-    "images/new-arrival__liverpool-fc-25-26-away__front.webp",
-    "images/new-arrival__liverpool-fc-25-26-away__back.webp"
+    "/images/new-arrival__liverpool-fc-25-26-away__front.webp",
+    "/images/new-arrival__liverpool-fc-25-26-away__back.webp"
   ],
   "ac_milan": [
-    "images/new-arrival__ac-milan-26-27-home__front.webp",
-    "images/new-arrival__ac-milan-26-27-home__back.webp"
+    "/images/new-arrival__ac-milan-26-27-home__front.webp",
+    "/images/new-arrival__ac-milan-26-27-home__back.webp"
   ]
 };
 
@@ -706,7 +706,10 @@
           ? Math.max(0, Math.min(maxIdx, initialTeamIdx))
           : RACKS[wrapped].defaultIndex;
         state.selectedKitIndex = 0;
-        if (state.detailOpen) closeDetail();
+        // Buy routes: rack switch during jumpToShowcaseItem must not pop
+        // the /<slug>/buy history entry (closeDetail() would history.back()
+        // and skip the previous jersey on browser Back).
+        if (state.detailOpen) closeDetail(true);
         renderRackTabs();
         renderSwatches();
         applyRackColors();
@@ -1074,6 +1077,9 @@
       }
       function popOverlayHistoryIfTop(tag) {
         try {
+          // Buy routes: direct-load buy page has no in-app entry to pop;
+          // buy-routes.js routes to the jersey's section instead.
+          if (tag === 'detail' && window.__pjHandleDetailClose && window.__pjHandleDetailClose()) return;
           if (history.state && history.state.overlay === tag) {
             ignoringNextPop = true;
             history.back();
@@ -1888,40 +1894,48 @@ document.querySelectorAll('[data-close-modal]').forEach(btn => {
       // =======================================================================
       const badgeSets = {
     clubs: [
-      { name:"Real Madrid", logo:"images/logo__real-madrid__crest.svg", tall:1, size:68, dy:-8 },
-      { name:"Barcelona", logo:"images/logo__barcelona__crest.svg", size:69 },
-      { name:"Man Utd", logo:"images/logo__man-utd__crest.svg", size:69 },
-      { name:"Liverpool", logo:"images/logo__liverpool__crest.svg", tall:1, size:71 },
-      { name:"Arsenal", logo:"images/logo__arsenal__crest.svg", tall:1, size:68 },
-      { name:"Man City", logo:"images/logo__man-city__crest.svg", size:75 },
-      { name:"Chelsea", logo:"images/logo__chelsea__crest.svg", size:75 },
-      { name:"PSG", logo:"images/logo__psg__crest.svg", size:75 },
-      { name:"Bayern", logo:"images/logo__bayern__crest.svg", size:75 },
-      { name:"Inter Miami", logo:"images/logo__inter-miami__crest.svg", size:75 },
-      { name:"Al Nassr", logo:"images/logo__al-nassr__crest.svg", size:75 },
-      { name:"AC Milan", logo:"images/logo__ac-milan__crest.svg", tall:1, size:62, dy:-12 },
-      { name:"Inter", logo:"images/logo__inter__crest.svg", size:75 },
-      { name:"Juventus", logo:"images/logo__juventus__crest.svg", tall:1, size:61 },
-      { name:"Dortmund", logo:"images/logo__dortmund__crest.svg", size:75 },
-      { name:"Atletico Madrid", logo:"images/logo__atletico-madrid__crest.svg", tall:1, size:68 }
+      { name:"Real Madrid", logo:"/images/logo__real-madrid__crest.svg", tall:1, size:68, dy:-8 },
+      { name:"Barcelona", logo:"/images/logo__barcelona__crest.svg", size:69 },
+      { name:"Man Utd", logo:"/images/logo__man-utd__crest.svg", size:69 },
+      { name:"Liverpool", logo:"/images/logo__liverpool__crest.svg", tall:1, size:71 },
+      { name:"Arsenal", logo:"/images/logo__arsenal__crest.svg", tall:1, size:68 },
+      { name:"Man City", logo:"/images/logo__man-city__crest.svg", size:75 },
+      { name:"Chelsea", logo:"/images/logo__chelsea__crest.svg", size:75 },
+      { name:"PSG", logo:"/images/logo__psg__crest.svg", size:75 },
+      { name:"Bayern", logo:"/images/logo__bayern__crest.svg", size:75 },
+      { name:"Inter Miami", logo:"/images/logo__inter-miami__crest.svg", size:75 },
+      { name:"Al Nassr", logo:"/images/logo__al-nassr__crest.svg", size:75 },
+      { name:"AC Milan", logo:"/images/logo__ac-milan__crest.svg", tall:1, size:62, dy:-12 },
+      { name:"Inter", logo:"/images/logo__inter__crest.svg", size:75 },
+      { name:"Juventus", logo:"/images/logo__juventus__crest.svg", tall:1, size:61 },
+      { name:"Borussia Dortmund", logo:"/images/logo__dortmund__crest.png", size:75 },
+      { name:"Atletico Madrid", logo:"/images/logo__atletico-madrid__crest.svg", tall:1, size:68 },
+      { name:"Newcastle United", logo:"/images/logo__newcastle-united__crest.png", size:75 },
+      { name:"Ajax", logo:"/images/logo__ajax__crest.png", size:75 },
+      { name:"Como 1907", logo:"/images/logo__como-1907__crest.png", size:75 },
+      { name:"Aston Villa", logo:"/images/logo__aston-villa__crest.png", tall:1, size:68 },
+      { name:"AS Roma", logo:"/images/logo__as-roma__crest.png", tall:1, size:68 },
+      { name:"Napoli", logo:"/images/logo__napoli__crest.png", size:75 },
+      { name:"Everton", logo:"/images/logo__everton__crest.png", size:75 }
     ],
     nations: [
-      { name:"Argentina", logo:"images/nation-logo__argentina__crest.png", tall:1, size:69 },
-      { name:"Brazil", logo:"images/nation-logo__brazil__crest.png", tall:1, size:68 },
-      { name:"Portugal", logo:"images/nation-logo__portugal__crest.png", tall:1, size:68 },
-      { name:"France", logo:"images/nation-logo__france__crest.png", tall:1, size:70 },
-      { name:"England", logo:"images/nation-logo__england__crest.png", tall:1, size:69 },
-      { name:"Spain", logo:"images/nation-logo__spain__crest.png", tall:1, size:70 },
-      { name:"Germany", logo:"images/nation-logo__germany__crest.png", tall:1, size:67 },
-      { name:"Netherlands", logo:"images/nation-logo__netherlands__crest.png", tall:1, size:68 },
-      { name:"Belgium", logo:"images/nation-logo__belgium__crest.png", tall:1, size:70 },
-      { name:"Croatia", logo:"images/nation-logo__croatia__crest.png", tall:1, size:67 },
-      { name:"Uruguay", logo:"images/nation-logo__uruguay__crest.png", tall:1, size:69 },
-      { name:"Morocco", logo:"images/nation-logo__morocco__crest.png", tall:1, size:68 },
-      { name:"Japan", logo:"images/nation-logo__japan__crest.png", tall:1, size:68 },
-      { name:"South Korea", logo:"images/nation-logo__south-korea__crest.png", tall:1, size:70 },
-      { name:"USA", logo:"images/nation-logo__usa__crest.png", tall:1, size:68 },
-      { name:"Mexico", logo:"images/nation-logo__mexico__crest.png", tall:1, size:68 }
+      { name:"Argentina", logo:"/images/nation-logo__argentina__crest.png", tall:1, size:69 },
+      { name:"Brazil", logo:"/images/nation-logo__brazil__crest.png", tall:1, size:68 },
+      { name:"Portugal", logo:"/images/nation-logo__portugal__crest.png", tall:1, size:68 },
+      { name:"France", logo:"/images/nation-logo__france__crest.png", tall:1, size:70 },
+      { name:"England", logo:"/images/nation-logo__england__crest.png", tall:1, size:69 },
+      { name:"Spain", logo:"/images/nation-logo__spain__crest.png", tall:1, size:70 },
+      { name:"Germany", logo:"/images/nation-logo__germany__crest.png", tall:1, size:67 },
+      { name:"Netherlands", logo:"/images/nation-logo__netherlands__crest.png", tall:1, size:68 },
+      { name:"Belgium", logo:"/images/nation-logo__belgium__crest.png", tall:1, size:70 },
+      { name:"Croatia", logo:"/images/nation-logo__croatia__crest.png", tall:1, size:67 },
+      { name:"Uruguay", logo:"/images/nation-logo__uruguay__crest.png", tall:1, size:69 },
+      { name:"Morocco", logo:"/images/nation-logo__morocco__crest.png", tall:1, size:68 },
+      { name:"Japan", logo:"/images/nation-logo__japan__crest.png", tall:1, size:68 },
+      { name:"South Korea", logo:"/images/nation-logo__south-korea__crest.png", tall:1, size:70 },
+      { name:"USA", logo:"/images/nation-logo__usa__crest.png", tall:1, size:68 },
+      { name:"Mexico", logo:"/images/nation-logo__mexico__crest.png", tall:1, size:68 },
+      { name:"India", logo:"/images/nation-logo__india__crest.png", tall:1, size:68 }
     ]
       };
 
@@ -2793,9 +2807,18 @@ document.querySelectorAll('[data-close-modal]').forEach(btn => {
             openDetail2D(item);
             return;
           }
-          const rIdx = RACKS.findIndex(r => r.id === item.rackId);
+          let rIdx = RACKS.findIndex(r => r.id === item.rackId);
           if (rIdx < 0) return;
-          const tIdx = RACKS[rIdx].teams.findIndex(t => t.name === item.team);
+          let tIdx = RACKS[rIdx].teams.findIndex(t => t.name === item.team);
+          if (tIdx < 0) {
+            // Showcase team may live on another rack (e.g. Bayern Munich
+            // 26/27 Home is on la-liga, item says europe): find the actual
+            // team instead of opening the rack's first jersey.
+            for (let ri = 0; ri < RACKS.length; ri++) {
+              const ti = RACKS[ri].teams.findIndex(t => t.name === item.team);
+              if (ti >= 0) { rIdx = ri; tIdx = ti; break; }
+            }
+          }
           selectRack(rIdx, tIdx >= 0 ? tIdx : 0);
           if (!isMob) window.scrollTo(0, 0);
           window.__photosFirst = true;
@@ -2803,7 +2826,34 @@ document.querySelectorAll('[data-close-modal]').forEach(btn => {
           computeTargets(true);
         }
 
-        window.__pereiraBuy = { jump: jumpToShowcaseItem, items: [...BEST_SELLERS, ...NEW_ARRIVALS], open2D: openDetail2D };
+        function jumpToRackItem(item) {
+          let rIdx = RACKS.findIndex(r => r.id === item.rackId);
+          if (rIdx < 0) return;
+          let tIdx = RACKS[rIdx].teams.findIndex(t => t.name === item.team);
+          if (tIdx < 0) {
+            // Showcase team may live on another rack (e.g. Bayern Munich
+            // 26/27 Home is on la-liga, item says europe): find the actual
+            // team instead of opening the rack's first jersey.
+            for (let ri = 0; ri < RACKS.length; ri++) {
+              const ti = RACKS[ri].teams.findIndex(t => t.name === item.team);
+              if (ti >= 0) { rIdx = ri; tIdx = ti; break; }
+            }
+          }
+          selectRack(rIdx, tIdx >= 0 ? tIdx : 0);
+          window.scrollTo(0, 0);
+          window.__photosFirst = true;
+          openDetail();
+          computeTargets(true);
+        }
+        const rackItems = [];
+        RACKS.forEach(rack => rack.teams.forEach(team => {
+          const kit = (team.kits && team.kits[0]) || {};
+          const title = kit.label && team.name.toLowerCase().indexOf(kit.label.split(' ')[0].toLowerCase()) > -1
+            ? team.name : (team.name + ' ' + (kit.label || '')).trim();
+          const prev = EXTRA_PREVIEWS[team.textureKey] || [];
+          rackItems.push({ rackId: rack.id, team: team.name, title, price: kit.price || 899, imgFront: prev[0] || '', imgBack: prev[1] || prev[0] || '' });
+        }));
+        window.__pereiraBuy = { jump: jumpToShowcaseItem, jumpRack: jumpToRackItem, rackItems, items: [...BEST_SELLERS, ...NEW_ARRIVALS], open2D: openDetail2D, close: () => closeDetail(true), isOpen: () => state.detailOpen };
 
         function updateArrowVisibility(trackId) {
           const track = document.getElementById(trackId);

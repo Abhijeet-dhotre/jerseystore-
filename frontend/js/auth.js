@@ -5,8 +5,8 @@
 // - Admin Catalog & Drops persisted in Supabase `products` table + Storage.
 // =========================================================================
 (function initPereiraAuthSystem() {
-  const SUPABASE_URL = 'https://ksypbhjverrgpqcykila.supabase.co';
-  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_kBIwPViFSVC-QfB4MHNagw_FJLlxR29';
+  const SUPABASE_URL = window.__PJ_SUPABASE_URL || 'https://ksypbhjverrgpqcykila.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = window.__PJ_SUPABASE_KEY || '';
   const PRODUCT_BUCKET = 'product-images';
 
   const sb = window.supabase?.createClient
