@@ -1545,7 +1545,7 @@
             const step = (i === sel || i - 1 === sel) ? gapAdjacent : gapProfile;
             rawX.push(rawX[i - 1] + step);
           }
-          const midX = (count > 6 || m.isPhone) ? rawX[Math.min(sel, count - 1)] : (rawX[0] + rawX[count - 1]) * 0.5;
+          const midX = (count > 7 || m.isPhone) ? rawX[Math.min(sel, count - 1)] : (rawX[0] + rawX[count - 1]) * 0.5;
 
           jerseySlots.forEach((slot, i) => {
             const isSel = (i === sel);
