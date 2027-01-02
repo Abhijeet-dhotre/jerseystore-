@@ -1,0 +1,47 @@
+name: Deploy search fix (temporary)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - pereira-searchfix-deploy.zip
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip frontend overlay and commit
+        run: |
+          set -euo pipefail
+          test -f pereira-searchfix-deploy.zip
+          python3 <<'PY'
+          import sys, zipfile
+          with zipfile.ZipFile('pereira-searchfix-deploy.zip') as z:
+              names = z.namelist()
+              print('zip entries:', len(names))
+              print('\n'.join(names[:30]))
+              bad = [n for n in names if not n.startswith('frontend/') or '..' in n.split('/')]
+              if bad:
+                  print('Unexpected entries outside frontend/:', bad[:20]); sys.exit(1)
+              if 'frontend/_redirects' in names:
+                  print('frontend/_redirects must not be in zip'); sys.exit(1)
+              required = ['frontend/index.html', 'frontend/search/index.html', 'frontend/season/index.html', 'frontend/jersey/buy/index.html']
+              missing = [r for r in required if r not in names]
+              if missing:
+                  print('Missing required files:', missing); sys.exit(1)
+              z.extractall('.')
+          PY
+          rm -f frontend/_redirects
+          test ! -e frontend/_redirects
+          rm pereira-searchfix-deploy.zip .github/workflows/deploy-searchfix.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A frontend pereira-searchfix-deploy.zip .github/workflows/deploy-searchfix.yml
+          git status --short | head -n 100
+          test ! -e frontend/_redirects
+          git commit -m "Deploy search all fix live"
+          git push
