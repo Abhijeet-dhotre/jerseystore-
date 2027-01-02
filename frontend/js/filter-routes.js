@@ -219,7 +219,7 @@
     searchTeam=team?canon(team):null;
     var row=document.getElementById('pjSearchTeams');if(row)row.dataset.sig='';
     buildSearchPicker();
-    if(searchTeam)renderSearchTeamResults();
+    renderSearchResults();
   };
   function searchUrl(){
     var input=document.getElementById('teamSearchInput');
@@ -266,74 +266,138 @@
         searchTeam=on?null:team;
         row.dataset.sig='';
         buildSearchPicker();
+        searchNotice='';
         push(searchUrl(),{overlay:'search',pjFilter:searchUrl()});
-        renderSearchTeamResults();
+        renderSearchResults();
       });
       row.appendChild(b);
     });
   }
-  function teamProducts(team){
+  var searchNotice='';
+  /* ALL store products: live Supabase rows + 26 hardcoded static cards
+     (+ injected cards as fallback before __pjProducts lands), deduped
+     by title. Original app.js search only scanned hero RACKS teams
+     (one card per team, deduped by team name) — that is why
+     /search/?q=barcelona showed 1; inline-39 appended Supabase matches
+     600ms later without updating the count and only if products had
+     already loaded, so direct ?q= loads missed them entirely. */
+  function allProducts(){
     var out=[],seen={};
+    function add(title,team,raw,img,price){
+      if(!title)return;
+      var key=title.trim().toUpperCase();
+      if(seen[key])return;seen[key]=1;
+      out.push({title:title,team:canon(team),rawTeam:raw||team,img:img||'',price:price||899});
+    }
     (window.__pjProducts||[]).forEach(function(p){
-      if(canon(p.team)!==team)return;
-      if(seen[p.title])return;seen[p.title]=1;
-      out.push({title:p.title,img:p.img_front_url,price:p.fan_price||899,team:team});
+      add(p.title,p.team,p.team,p.img_front_url,p.fan_price||899);
     });
     document.querySelectorAll('.sp-card').forEach(function(c){
-      if(canon(c.dataset.team)!==team)return;
-      var title=c.dataset.name||'';
-      if(!title||seen[title])return;seen[title]=1;
       var img=c.querySelector('img');
-      out.push({title:title,img:img?img.getAttribute('src'):'',price:899,team:team});
+      add(c.dataset.name||'',c.dataset.team,c.dataset.rawTeam||c.dataset.team,
+          img?img.getAttribute('src'):'',Number(c.dataset.price)||899);
     });
     return out;
   }
+  function teamProducts(team){
+    return allProducts().filter(function(p){return p.team===team;});
+  }
+  var LEAGUE_TEAMS={
+    'La Liga':['Barcelona','Real Madrid','Atletico Madrid','Sevilla','Valencia','Villarreal','Real Betis','Athletic Bilbao','Real Sociedad','La'],
+    'Premier League':['Arsenal','Liverpool','Chelsea','Aston Villa','Man City','Man United','Newcastle United','Everton','Tottenham','West Ham','Leeds United','Brighton','Fulham','Wolves','Crystal Palace','Brentford','Nottingham Forest','Leicester City','Southampton','EPL'],
+    'Serie A':['AC Milan','Inter','Juventus','AS Roma','Napoli','Como 1907','Atalanta','Lazio','Fiorentina','Bologna','Torino','Udinese'],
+    'Europe':['Bayern Munich','Dortmund','PSG','Ajax','Celtic','Porto','Benfica','Sporting','Galatasaray','Fenerbahce','Besiktas','Marseille','Monaco','Lille','Lyon','RB Leipzig','Leverkusen','Stuttgart','Frankfurt','Rangers','UCL'],
+    'National Teams':['Argentina','Belgium','Brazil','Croatia','England','France','Germany','Japan','Mexico','Morocco','Netherlands','Portugal','South Korea','Spain','Uruguay','USA','Italy'],
+    'Indian Cricket':['India']
+  };
+  function leagueOf(p){
+    for(var league in LEAGUE_TEAMS)if(LEAGUE_TEAMS[league].indexOf(p.team)>-1)return league;
+    return 'World & Cult';
+  }
   var renderingTeam=false;
-  function renderSearchTeamResults(){
-    if(!searchTeam)return;
+  function renderSearchResults(){
     var box=document.getElementById('teamSearchResults');if(!box)return;
+    var modal=document.getElementById('findTeamModal');
+    if(!modal||!modal.classList.contains('open'))return;
     var input=document.getElementById('teamSearchInput');
     var q=input?input.value.trim().toLowerCase():'';
-    var items=teamProducts(searchTeam).filter(function(p){
-      return !q||p.title.toLowerCase().indexOf(q)>-1||searchTeam.toLowerCase().indexOf(q)>-1;
+    var pill=document.querySelector('#srchLeaguePills .srch-pill.active');
+    var league=pill?pill.textContent.trim():'All';
+    var items=allProducts().filter(function(p){
+      if(searchTeam&&p.team!==searchTeam)return false;
+      if(league&&league!=='All'&&leagueOf(p)!==league)return false;
+      if(!q)return true;
+      var hay=(p.title+' '+p.team+' '+(DISPLAY[p.team]||'')+' '+(p.rawTeam||'')).toLowerCase();
+      return hay.indexOf(q)>-1;
     });
     renderingTeam=true;
-    box.style.display='grid';
+    box.style.display=items.length?'grid':'block';
     box.innerHTML=items.length?items.map(function(p){
       return '<button type="button" class="srch-card" data-pj-title="'+esc(p.title)+'">'
-        +'<div class="srch-card-img-box"><img src="'+esc(p.img)+'" alt="'+esc(p.title)+'" loading="lazy"></div>'
+        +'<div class="srch-card-img-box"><img src="'+esc(p.img)+'" alt="'+esc(p.title)+'" loading="lazy">'
+        +'<span class="srch-card-league">'+esc(leagueOf(p))+'</span></div>'
         +'<div class="srch-card-info"><div class="srch-card-name">'+esc(p.title)+'</div>'
-        +'<div class="srch-card-sub"><span>'+esc(DISPLAY[searchTeam]||searchTeam)+'</span>'
+        +'<div class="srch-card-sub"><span>'+esc(DISPLAY[p.team]||p.team)+'</span>'
         +'<span class="srch-card-price">\u20B9'+Number(p.price).toLocaleString('en-IN')+'</span></div></div></button>';
     }).join('')
       :'<div class="srch-empty"><h4>No jerseys found</h4><p>Try clearing the search text or team filter.</p></div>';
     var cnt=document.getElementById('srchResultCount');
-    if(cnt)cnt.textContent=items.length+(items.length===1?' jersey':' jerseys');
+    if(cnt)cnt.textContent=(searchNotice?searchNotice+' — ':'')
+      +items.length+(items.length===1?' jersey':' jerseys');
+    var activeFilter=document.getElementById('srchActiveFilter');
+    if(activeFilter)activeFilter.textContent=searchTeam?(DISPLAY[searchTeam]||searchTeam)
+      :(league&&league!=='All'?league:'All Leagues');
     box.querySelectorAll('[data-pj-title]').forEach(function(card){
       card.addEventListener('click',function(){
         var title=card.dataset.pjTitle;
-        var modal=document.getElementById('findTeamModal');
         if(modal)modal.classList.remove('open');
         if(window.__pjBuyRoutes){
           var slug=window.__pjBuyRoutes.slugify(title);
           if(window.__pjBuyRoutes.navigate(slug))return;
         }
         if(window.__pereiraBuy&&window.__pereiraBuy.open2D){
-          var p=teamProducts(searchTeam).filter(function(x){return x.title===title;})[0];
+          var p=allProducts().filter(function(x){return x.title===title;})[0];
           window.__pereiraBuy.open2D(title,p?p.img:'');
         }
       });
     });
     setTimeout(function(){renderingTeam=false;},50);
   }
-  /* app.js re-renders results on typing; re-apply team filter after it */
+  window.__pjRenderSearch=renderSearchResults;
+  /* app.js re-renders rack-only results on typing/pills and inline-39
+     appends late matches; replace either with the all-products render */
   function watchSearchResults(){
     var box=document.getElementById('teamSearchResults');
     if(!box||box.dataset.pjWatched)return;
     box.dataset.pjWatched='1';
     new MutationObserver(function(){
-      if(searchTeam&&!renderingTeam)setTimeout(renderSearchTeamResults,30);
+      if(!renderingTeam)setTimeout(renderSearchResults,30);
     }).observe(box,{childList:true});
+  }
+  /* products load async (Supabase): re-render when catalogue changes
+     under an open search so direct ?q=/team loads settle complete */
+  var lastSearchSig='';
+  setInterval(function(){
+    var m=document.getElementById('findTeamModal');
+    if(!m||!m.classList.contains('open')){lastSearchSig='';return;}
+    var input=document.getElementById('teamSearchInput');
+    var pill=document.querySelector('#srchLeaguePills .srch-pill.active');
+    var sig=[(window.__pjProducts||[]).length,
+      document.querySelectorAll('.sp-card').length,
+      input?input.value:'',searchTeam||'',
+      pill?pill.textContent.trim():''].join('|');
+    if(sig!==lastSearchSig){lastSearchSig=sig;renderSearchResults();}
+  },500);
+  /* app.js only renders league pills in openFindModal (button-open);
+     direct /search loads had an empty pill row and ?league= no-opped */
+  function ensureLeaguePills(){
+    var row=document.getElementById('srchLeaguePills');
+    if(!row||row.querySelector('.srch-pill'))return;
+    ['All','La Liga','Premier League','Serie A','Europe','World & Cult','National Teams','Indian Cricket'].forEach(function(label,i){
+      var b=document.createElement('button');b.type='button';
+      b.className='srch-pill'+(i===0?' active':'');b.textContent=label;
+      row.appendChild(b);
+    });
   }
   function openSearchRoute(r,opts){
     opts=opts||{};
@@ -346,11 +410,10 @@
         return;
       }
       searchTeam=r.slug?teamFromSlug(r.slug):null;
-      if(r.slug&&!searchTeam){
-        /* unknown team: open unfiltered, say so in count line */
-        setTimeout(function(){var c=document.getElementById('srchResultCount');if(c)c.textContent='Team not found — showing all jerseys';},600);
-      }
+      searchNotice=(r.slug&&!searchTeam)?'Team not found — showing all jerseys':'';
+      lastSearchSig='';
       modal.classList.add('open');
+      ensureLeaguePills();
       buildSearchPicker();watchSearchResults();
       if(input.value!==(r.q||''))input.value=r.q||'';
       input.dispatchEvent(new Event('input',{bubbles:true}));
@@ -359,7 +422,9 @@
           if(slugify(pill.textContent.trim())===r.league&&!pill.classList.contains('active'))pill.click();
         });
       }
-      if(searchTeam)setTimeout(renderSearchTeamResults,80);
+      renderSearchResults();
+      setTimeout(renderSearchResults,80);
+      setTimeout(renderSearchResults,700);
       if(opts.focus!==false)setTimeout(function(){input.focus();},100);
     })();
   }
@@ -372,18 +437,22 @@
       setTimeout(function(){
         var modal=document.getElementById('findTeamModal');
         if(!modal||!modal.classList.contains('open'))return;
-        searchOrigin=origin;searchTeam=null;
+        searchOrigin=origin;searchTeam=null;searchNotice='';lastSearchSig='';
         buildSearchPicker();watchSearchResults();
+        setTimeout(renderSearchResults,80);
         replace('/search',{overlay:'search',pjFilter:'/search',pjSearchOrigin:origin});
       },60);
     }
     var quick=e.target.closest('[data-srch-quick]');
-    if(quick)setTimeout(function(){if(parse().kind==='search')replace(searchUrl(),{overlay:'search',pjFilter:searchUrl()});},60);
+    if(quick)setTimeout(function(){if(parse().kind==='search')replace(searchUrl(),{overlay:'search',pjFilter:searchUrl()});renderSearchResults();},60);
     var pill=e.target.closest('#srchLeaguePills .srch-pill');
-    if(pill)setTimeout(function(){if(parse().kind==='search')replace(searchUrl(),{overlay:'search',pjFilter:searchUrl()});},60);
+    if(pill){
+      document.querySelectorAll('#srchLeaguePills .srch-pill').forEach(function(x){x.classList.toggle('active',x===pill);});
+      setTimeout(function(){if(parse().kind==='search')replace(searchUrl(),{overlay:'search',pjFilter:searchUrl()});renderSearchResults();},60);
+    }
     if(e.target.closest('#srchClearBtn'))setTimeout(function(){
       if(parse().kind==='search')replace(searchUrl(),{overlay:'search',pjFilter:searchUrl()});
-      if(searchTeam)renderSearchTeamResults();
+      renderSearchResults();
     },60);
     /* closing search on a direct /search load: go home (no entry to pop) */
     var close=e.target.closest('[data-close-modal="findTeamModal"]')||e.target.id==='findTeamModal';
@@ -394,6 +463,8 @@
   var searchTypeTimer=null;
   document.addEventListener('input',function(e){
     if(e.target.id!=='teamSearchInput')return;
+    if(e.isTrusted)searchNotice='';
+    renderSearchResults();
     clearTimeout(searchTypeTimer);
     searchTypeTimer=setTimeout(function(){
       if(parse().kind!=='search')return;
