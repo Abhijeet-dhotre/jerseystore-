@@ -1,0 +1,14 @@
+# Cloudflare Pages static-export fallbacks (filter/search/admin/buy routes).
+# Dynamic slugs are resolved client-side from the pathname, so new
+# teams/jerseys added in admin work with no rebuild.
+/season/team/* /season/index.html 200
+/retro/team/* /retro/index.html 200
+/full-sleeves/team/* /full-sleeves/index.html 200
+/international/team/* /international/index.html 200
+/clearance/team/* /clearance/index.html 200
+/fan-set/team/* /fan-set/index.html 200
+/winter/team/* /winter/index.html 200
+/cricket/team/* /cricket/index.html 200
+/search/team/* /search/index.html 200
+/admin/* /admin/index.html 200
+/*/buy /jersey/buy/index.html 200

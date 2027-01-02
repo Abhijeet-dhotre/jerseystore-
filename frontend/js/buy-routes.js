@@ -323,6 +323,8 @@
       var input=document.getElementById('teamSearchInput');
       if(input)from.searchQuery=input.value||'';
     }
+    from.url=location.pathname+location.search;
+    if(window.__pjSearchState)from.searchTeam=window.__pjSearchState().team;
     if(currentBuySlug)from.buySlug=currentBuySlug;
     return from;
   }
@@ -352,7 +354,7 @@
     }
     // Landing entry may carry a stale URL (duplicate overlay entry):
     // the visible view and the URL must agree after restore.
-    var wantPath=(from&&from.route)?'/'+from.route:'/';
+    var wantPath=(from&&from.url)?from.url:((from&&from.route)?'/'+from.route:'/');
     if(location.pathname!==wantPath){
       try{history.replaceState({pjRoute:(from&&from.route)||null},'',wantPath);}catch(e){}
     }
@@ -381,6 +383,7 @@
       if(sm){
         sm.classList.add('open');
         if(input){input.value=from.searchQuery||'';input.dispatchEvent(new Event('input',{bubbles:true}));}
+        if(from.searchTeam&&window.__pjSetSearchTeam)window.__pjSetSearchTeam(from.searchTeam);
       }
     }
   }
@@ -481,10 +484,22 @@
     var from=(history.state&&history.state.pjFrom)||lastFrom;
     var route=(from&&from.route)||(entry?CAT_ROUTE[entry.cat]:null)||null;
     closeBuyForNav();
+    if(from&&from.searchOpen&&from.url&&from.url.indexOf('/search')===0){
+      try{
+        if(push)history.pushState({overlay:'search',pjFilter:from.url},'',from.url);
+        else history.replaceState({overlay:'search',pjFilter:from.url},'',from.url);
+      }catch(e){}
+      var sm2=document.getElementById('findTeamModal');
+      var inp2=document.getElementById('teamSearchInput');
+      if(sm2){sm2.classList.add('open');if(inp2){inp2.value=from.searchQuery||'';inp2.dispatchEvent(new Event('input',{bubbles:true}));}}
+      if(from.searchTeam&&window.__pjSetSearchTeam)window.__pjSetSearchTeam(from.searchTeam);
+      return;
+    }
     if(route){
       try{
-        if(push)history.pushState({pjRoute:route},'','/'+route);
-        else history.replaceState({pjRoute:route},'','/'+route);
+        var dest=(from&&from.url&&from.url.indexOf('/'+route)===0)?from.url:'/'+route;
+        if(push)history.pushState({pjRoute:route},'',dest);
+        else history.replaceState({pjRoute:route},'',dest);
       }catch(e){}
       if(window.__pjOpenRouteNoPush)window.__pjOpenRouteNoPush(route);
       var sec=document.querySelector('section.open');
@@ -706,6 +721,7 @@
        (search&&search.classList.contains('open'))){
       return; // modal on top: app.js closes it, underlying route stays
     }
+    if(/\/(team\/|search(\/|$)|admin(\/|$))/.test(location.pathname))return; // filter-routes.js syncs
     var slug=buySlugFromPath();
     if(slug){
       e.stopImmediatePropagation();
@@ -784,6 +800,7 @@
     else if(++bootTries>80)clearInterval(bootTimer);
   },150);
 
+  window.__pjCloseBuyForNav=closeBuyForNav;
   window.__pjBuyRoutes={
     slugify:slugify,
     registry:function(){return entries.slice();},

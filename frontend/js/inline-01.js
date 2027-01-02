@@ -9,7 +9,7 @@
       // Wait for PereiraApp (original execution order) before lazy-loading.
       if (!window.PereiraApp) { setTimeout(__pjStart, 100); return; }
       var load = function () {
-        var seq = ['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', '/js/checkout.js', '/js/auth.js', '/js/admin.js'];
+        var seq = ['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', '/js/checkout.js', '/js/auth.js', '/js/admin.js?v=20270102-routes'];
         (function next(i) {
           if (i >= seq.length) return;
           var sc = document.createElement('script');

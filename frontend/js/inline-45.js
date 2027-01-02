@@ -28,7 +28,10 @@
     var p=location.pathname.replace(/\/+$/,'')||'/';
     if(p==='/')return null;
     var k=p.slice(1);
-    return (ROUTES[k]||k==='admin')?k:null;
+    if(ROUTES[k]||k==='admin')return k;
+    var tm=p.match(/^\/([a-z-]+)\/team\/[a-z0-9-]+$/);
+    if(tm&&ROUTES[tm[1]])return tm[1]; /* team filter route: section part */
+    return null;
   }
   function hashRoute(){
     var h=location.hash||'';
@@ -38,7 +41,7 @@
     if(k===''||k==='top')return null;
     return LEGACY.hasOwnProperty(k)?LEGACY[k]:undefined;
   }
-  function urlFor(route){return (route?'/'+route:'/')+location.search;}
+  function urlFor(route){return route?'/'+route:'/';}
   function pushRoute(route){
     // app.js pushes a same-URL history entry when the menu/search opens
     // (state.overlay). Navigating from inside it must REPLACE that entry,
@@ -191,6 +194,7 @@
   window.addEventListener('popstate',function(){
     if(Date.now()<suppressPopUntil)return; // consuming a menu/search entry
     if(/^\/[^\/]+\/buy\/?$/.test(location.pathname))return; // buy route: buy-routes.js syncs
+    if(/\/(team\/|search(\/|$)|admin\/)/.test(location.pathname))return; // filter routes: filter-routes.js syncs
     userNavigated=true;
     var topModal=document.querySelector('#bagModal.open,#mobileMenuModal.open,#findTeamModal.open,.rail-scene.detail-open');
     if(topModal)return;
@@ -228,7 +232,9 @@
     replaceRoute(initialRoute);
   }else{
     initialRoute=pathRoute();
-    if(location.pathname!=='/'&&!initialRoute){
+    if(/^\/(search|admin\/)/.test(location.pathname))initialRoute=null;
+    else if(/\/team\//.test(location.pathname)){/* team filter route: keep URL, filter-routes.js opens+filters */}
+    else if(location.pathname!=='/'&&!initialRoute){
       initialRoute=null; // unknown path: keep URL as-is, show home
     }else{
       replaceRoute(initialRoute);

@@ -522,8 +522,28 @@ export default {
 
     // Serve static frontend files (index.html, css/, js/, images/, robots.txt, sitemap.xml)
     if (env.ASSETS) {
-      const buySlug = url.pathname.match(/^\/([^/]+)\/buy\/?$/)?.[1];       if (buySlug && !['season', 'retro', 'full-sleeves', 'international', 'clearance', 'fan-set', 'winter', 'cricket', 'admin', 'jersey', 'api', '_next'].includes(buySlug)) {         return env.ASSETS.fetch(new Request(new URL('/jersey/buy/', request.url), request));       }       return env.ASSETS.fetch(request);
+    const serveShell = (path) => {
+      const shellUrl = new URL(path, request.url);
+      shellUrl.search = url.search;
+      return env.ASSETS.fetch(new Request(shellUrl, request));
+    };
+    const sections = ['season', 'retro', 'full-sleeves', 'international', 'clearance', 'fan-set', 'winter', 'cricket'];
+    const teamMatch = url.pathname.match(/^\/([^/]+)\/team\/.+/);
+    if (teamMatch && sections.includes(teamMatch[1])) {
+      return serveShell(`/${teamMatch[1]}/`);
     }
+    if (/^\/search\/team\/.+/.test(url.pathname)) {
+      return serveShell('/search/');
+    }
+    if (/^\/admin\/.+/.test(url.pathname)) {
+      return serveShell('/admin/');
+    }
+    const buySlug = url.pathname.match(/^\/([^/]+)\/buy\/?$/)?.[1];
+    if (buySlug && ![...sections, 'admin', 'jersey', 'api', '_next', 'search'].includes(buySlug)) {
+      return serveShell('/jersey/buy/');
+    }
+    return env.ASSETS.fetch(request);
+  }
     return new Response('Static assets binding not configured.', { status: 404 });
   }
 };

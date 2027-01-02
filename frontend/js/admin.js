@@ -22,6 +22,8 @@
     highlightOrderId: null,
     paymentSearch: '',
     paymentFilter: 'all',
+    productSearch: '',
+    productTeam: null,
     mockMode: false,
     shippingOrder: null
   };
@@ -300,6 +302,18 @@
     const scroll = document.getElementById('pjaScroll');
     if (scroll) scroll.scrollTop = 0;
 
+    if (tabName === 'products') {
+      const u = new URLSearchParams(location.search);
+      if (u.get('q') != null) state.productSearch = u.get('q') || '';
+      const ts = u.get('team');
+      if (ts) {
+        const teams = {};
+        state.products.forEach(p => { const t = prodCanon(p.team); teams[prodSlug(t)] = t; });
+        state.productTeam = teams[ts] || state.productTeam;
+      }
+      const inp = document.getElementById('pjAdminProductSearchInput');
+      if (inp && inp.value !== state.productSearch) inp.value = state.productSearch;
+    }
     renderActivePane();
   }
 
@@ -702,16 +716,128 @@
     });
   }
 
+  /* Admin product search (user-requested 2027-01-02): typing search +
+     team logo picker over existing jerseys, combined, with counts.
+     URL: /admin/products?team=<slug>&q=<query> (replace while typing,
+     push on team pick). Edit/show-hide/delete/add unchanged. */
+  function prodCanon(t) {
+    return window.__pjCanonTeam ? window.__pjCanonTeam(t) : String(t || '').trim();
+  }
+  function prodSlug(team) {
+    return window.__pjTeamSlug ? window.__pjTeamSlug(team)
+      : String(team || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
+  function syncProductSearchUrl(pushIt) {
+    if (!/^\/admin/.test(location.pathname)) return;
+    const u = new URLSearchParams();
+    if (state.productTeam) u.set('team', prodSlug(state.productTeam));
+    if (state.productSearch.trim()) u.set('q', state.productSearch.trim());
+    const url = '/admin/products' + (u.toString() ? '?' + u.toString() : '');
+    if (location.pathname + location.search === url) return;
+    try {
+      if (pushIt) history.pushState({ pjFilter: url }, '', url);
+      else history.replaceState({ pjFilter: url }, '', url);
+    } catch (e) {}
+  }
+  function ensureProductSearchUI() {
+    const listEl = document.getElementById('pjaProductsList');
+    if (!listEl) return null;
+    let ui = document.getElementById('pjAdminProductSearch');
+    if (!ui) {
+      ui = document.createElement('div');
+      ui.id = 'pjAdminProductSearch';
+      ui.innerHTML = `
+        <div style="display:flex;gap:8px;align-items:center;margin:4px 0 8px;">
+          <input type="search" class="pja-search" id="pjAdminProductSearchInput" placeholder="Search existing jerseys by title, team, SKU, category..." style="flex:1;" />
+          <button type="button" class="pja-btn sm" id="pjAdminProductSearchClear">Clear</button>
+        </div>
+        <div id="pjAdminProductTeams" style="display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none;"></div>
+        <div id="pjAdminProductCount" style="font-size:13px;font-weight:700;color:#555;margin:2px 0 10px;"></div>`;
+      listEl.parentNode.insertBefore(ui, listEl);
+      const input = ui.querySelector('#pjAdminProductSearchInput');
+      input.value = state.productSearch;
+      let timer = null;
+      input.addEventListener('input', () => {
+        state.productSearch = input.value || '';
+        clearTimeout(timer);
+        timer = setTimeout(() => syncProductSearchUrl(false), 300);
+        renderProductsPane();
+      });
+      input.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); syncProductSearchUrl(true); }
+      });
+      ui.querySelector('#pjAdminProductSearchClear').addEventListener('click', () => {
+        state.productSearch = ''; state.productTeam = null; input.value = '';
+        syncProductSearchUrl(true);
+        renderProductsPane();
+      });
+    }
+    return ui;
+  }
+  function renderProductTeamPicker() {
+    const row = document.getElementById('pjAdminProductTeams');
+    if (!row) return;
+    const counts = {};
+    state.products.forEach(p => {
+      const t = prodCanon(p.team);
+      if (t) counts[t] = (counts[t] || 0) + 1;
+    });
+    const logos = window.__pjTeamLogos || {};
+    const display = window.__pjTeamDisplay || {};
+    row.innerHTML = '';
+    Object.keys(counts).sort((a, b) => (display[a] || a).localeCompare(display[b] || b)).forEach(team => {
+      const on = state.productTeam === team;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.pjAdminTeam = team;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.title = `${display[team] || team} (${counts[team]})`;
+      b.style.cssText = `flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;width:62px;padding:6px 2px;border-radius:14px;border:2px solid ${on ? '#111' : 'transparent'};background:${on ? 'rgba(0,0,0,.06)' : 'transparent'};cursor:pointer`;
+      b.innerHTML = (logos[team]
+        ? `<img src="${logos[team]}" alt="" style="width:36px;height:36px;object-fit:contain">`
+        : `<span style="width:36px;height:36px;border-radius:50%;background:#eee;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;text-align:center;padding:2px">${esc((display[team] || team).toUpperCase())}</span>`)
+        + `<span style="font-size:10px;font-weight:700;line-height:1.1;text-align:center">${esc(display[team] || team)}</span>`
+        + `<span style="font-size:10px;color:#888">${counts[team]}</span>`;
+      b.addEventListener('click', () => {
+        state.productTeam = on ? null : team;
+        syncProductSearchUrl(true);
+        renderProductsPane();
+      });
+      row.appendChild(b);
+    });
+  }
+  function filteredProducts() {
+    const q = state.productSearch.trim().toLowerCase();
+    return state.products.filter(p => {
+      if (state.productTeam && prodCanon(p.team) !== state.productTeam) return false;
+      if (!q) return true;
+      const hay = [p.title, p.team, prodCanon(p.team), p.sku, p.rack_name, (p.categories || []).join(' ')]
+        .join(' ').toLowerCase();
+      return hay.indexOf(q) > -1;
+    });
+  }
+
   function renderProductsPane() {
     const listEl = document.getElementById('pjaProductsList');
     if (!listEl) return;
+    ensureProductSearchUI();
+    renderProductTeamPicker();
+    const visible = filteredProducts();
+    const countEl = document.getElementById('pjAdminProductCount');
+    if (countEl) countEl.textContent = visible.length + ' of ' + state.products.length + ' jerseys'
+      + (state.productTeam ? ' · ' + ((window.__pjTeamDisplay || {})[state.productTeam] || state.productTeam) : '')
+      + (state.productSearch.trim() ? ' · "' + state.productSearch.trim() + '"' : '');
 
     if (!state.products.length) {
       listEl.innerHTML = `<div class="pja-empty"><div class="pja-empty-title">No Jerseys Added Yet</div><div class="pja-empty-sub">Add a jersey above to publish it to your store.</div></div>`;
       return;
     }
+    if (!visible.length) {
+      listEl.innerHTML = `<div class="pja-empty"><div class="pja-empty-title">No Jerseys Match</div><div class="pja-empty-sub">Try clearing the search text or team filter.</div></div>`;
+      return;
+    }
 
-    listEl.innerHTML = `<div class="pja-prod-list">${state.products.map(p => {
+    listEl.innerHTML = `<div class="pja-prod-list">${visible.map(p => {
       const isVisible = p.active !== false;
       return `
         <div class="pja-prod-row ${isVisible ? '' : 'is-hidden'}" data-prod-id="${esc(p.id)}">
@@ -1203,6 +1329,8 @@
   window.PereiraAdmin = {
     render,
     setTab,
-    openWithMockData
+    openWithMockData,
+    _state: state,
+    _filteredProducts: filteredProducts
   };
 })();
