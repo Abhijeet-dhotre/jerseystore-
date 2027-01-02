@@ -1,0 +1,35 @@
+name: Deploy rail7 fix2
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy-rail7-fix2.yml'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Overlay frontend from zip
+        run: |
+          set -e
+          test -f pereira-rail7-fix2-deploy.zip
+          unzip -l pereira-rail7-fix2-deploy.zip | head -100
+          rm -rf /tmp/rail7fix2 && mkdir -p /tmp/rail7fix2
+          unzip -q -o pereira-rail7-fix2-deploy.zip -d /tmp/rail7fix2
+          SRC=/tmp/rail7fix2
+          if [ -d /tmp/rail7fix2/frontend ]; then SRC=/tmp/rail7fix2/frontend; fi
+          echo "SRC=$SRC"
+          ls -la "$SRC" | head -50
+          test -f "$SRC/index.html"
+          cp -a "$SRC"/. frontend/
+          rm -f frontend/_redirects _redirects
+          rm -f pereira-rail7-fix2-deploy.zip .github/workflows/deploy-rail7-fix2.yml
+          git status --short | head -200
+      - name: Commit deploy
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy rail-only-7 fix2 real photos" || echo "nothing to commit"
+          git push
