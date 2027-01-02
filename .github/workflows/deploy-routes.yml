@@ -1,0 +1,78 @@
+name: Deploy routes (temporary)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - pereira-nextjs-routes-deploy.zip
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip overlay, patch worker, commit
+        run: |
+          set -euo pipefail
+          test -f pereira-nextjs-routes-deploy.zip
+          python3 - <<'PY'
+          import pathlib, re, sys, zipfile
+          zpath = 'pereira-nextjs-routes-deploy.zip'
+          with zipfile.ZipFile(zpath) as z:
+              names = z.namelist()
+              bad = [n for n in names if not n.startswith('frontend/') or '..' in pathlib.PurePosixPath(n).parts]
+              if bad:
+                  sys.exit(f'Unexpected zip paths: {bad[:20]}')
+              for required in ['frontend/index.html', 'frontend/season/index.html', 'frontend/search/index.html', 'frontend/admin/index.html', 'frontend/jersey/buy/index.html']:
+                  if required not in names:
+                      sys.exit(f'Missing in zip: {required}')
+              print(f'Zip entries: {len(names)}')
+              z.extractall('.')
+          worker = pathlib.Path('worker/worker.js')
+          text = worker.read_text()
+          if 'serveShell' not in text:
+              new_block = r'''    if (env.ASSETS) {
+              const serveShell = (path) => {
+                const shellUrl = new URL(path, request.url);
+                shellUrl.search = url.search;
+                return env.ASSETS.fetch(new Request(shellUrl, request));
+              };
+              const sections = ['season', 'retro', 'full-sleeves', 'international', 'clearance', 'fan-set', 'winter', 'cricket'];
+              const teamMatch = url.pathname.match(/^\/([^/]+)\/team\/.+/);
+              if (teamMatch && sections.includes(teamMatch[1])) {
+                return serveShell(`/${teamMatch[1]}/`);
+              }
+              if (/^\/search\/team\/.+/.test(url.pathname)) {
+                return serveShell('/search/');
+              }
+              if (/^\/admin\/.+/.test(url.pathname)) {
+                return serveShell('/admin/');
+              }
+              const buySlug = url.pathname.match(/^\/([^/]+)\/buy\/?$/)?.[1];
+              if (buySlug && ![...sections, 'admin', 'jersey', 'api', '_next', 'search'].includes(buySlug)) {
+                return serveShell('/jersey/buy/');
+              }
+              return env.ASSETS.fetch(request);
+            }'''
+              pattern = re.compile(r"    if \(env\.ASSETS\) \{.*?\n    \}\n(?=    return new Response\('Static assets)", re.S)
+              text, count = pattern.subn(lambda m: new_block + '\n', text, count=1)
+              if count != 1:
+                  sys.exit('Worker ASSETS block not found exactly once')
+              worker.write_text(text)
+              print('Worker patched')
+          else:
+              print('Worker already patched')
+          PY
+          cp worker/worker.js /tmp/worker.mjs
+          node --check /tmp/worker.mjs
+          grep -n "serveShell" worker/worker.js | head -20
+          rm pereira-nextjs-routes-deploy.zip .github/workflows/deploy-routes.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short | head -50
+          git commit -m "Deploy filter search admin routes live"
+          git push
