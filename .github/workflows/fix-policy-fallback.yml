@@ -1,0 +1,53 @@
+name: fix-policy-fallback
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-policy-fallback.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Restore sections and add policy fallback
+        run: |
+          set -eux
+          set +o pipefail
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path('worker/worker.js')
+          s = p.read_text()
+          wrong = "const sections = ['fan-set', 'player-version', 'retro', 'season', 'admin', 'cart', 'checkout', 'account', 'product', 'search', 'terms', 'privacy', 'refund', 'shipping', 'contact'];"
+          orig = "const sections = ['season', 'retro', 'full-sleeves', 'international', 'clearance', 'fan-set', 'winter', 'cricket'];"
+          assert wrong in s, 'wrong sections line not found'
+          s = s.replace(wrong, orig)
+          anchor = "const teamMatch = url.pathname.match(/^\\/([^/]+)\\/team\\/.+/);"
+          assert anchor in s, 'teamMatch anchor not found'
+          policy = "const policyMatch = url.pathname.match(/^\\/(terms|privacy|refund|shipping|contact)(\\/.*)?$/);\n        if (policyMatch) {\n          return serveShell(`/${policyMatch[1]}/`);\n        }\n        "
+          assert 'policyMatch' not in s
+          s = s.replace(anchor, policy + anchor)
+          p.write_text(s)
+          print('worker fixed')
+          changed = []
+          for f in pathlib.Path('frontend').rglob('*'):
+              if f.suffix in ('.js', '.html', '.txt') and f.is_file():
+                  t = f.read_text(errors='ignore')
+                  t2 = t.replace('Returns & Size Exchange', 'Returns & Refund Policy').replace('Returns &amp; Size Exchange', 'Returns &amp; Refund Policy').replace('Returns \\u0026 Size Exchange', 'Returns \\u0026 Refund Policy')
+                  if t2 != t:
+                      f.write_text(t2)
+                      changed.append(str(f))
+          print('footer label files', changed)
+          PY
+          grep -n "const sections" worker/worker.js
+          grep -n "policyMatch" worker/worker.js
+          grep -rl "Returns & Size Exchange" frontend --include='*.js' --include='*.html' | head -n 20 || true
+          rm -f .github/workflows/fix-policy-fallback.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short | head -n 50
+          git commit -m 'Fix policy route fallback and footer refund label'
+          git push origin main
