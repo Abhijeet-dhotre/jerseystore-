@@ -30,7 +30,7 @@ jobs:
           rm -f frontend/_redirects _redirects
           test -f frontend/player-version/index.html
           ls -la frontend/player-version/
-          if grep -q "'player-version'" worker/worker.js; then echo "worker already has player-version"; else sed -i "s/const sections = \['fan-set',/const sections = ['fan-set','player-version',/" worker/worker.js; fi
+          if grep -q "'player-version'" worker/worker.js; then echo "worker already has player-version"; else sed -i "/const sections/s/'season',/'season', 'player-version',/" worker/worker.js; fi
           grep -n "const sections" worker/worker.js
           grep -q "'player-version'" worker/worker.js
           rm -f pereira-player-section-deploy.zip .github/workflows/temp-player.yml
