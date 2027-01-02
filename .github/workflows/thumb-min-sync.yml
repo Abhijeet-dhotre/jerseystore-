@@ -12,10 +12,23 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           set -euo pipefail
-          grep -rhoE '(style\.css|app\.js)\?v=[^\"]+' frontend --include='*.html' | sort | uniq -c | head -n 50
-          grep -rlE '(style\.css|app\.js)\?v=' frontend --include='*.html' | xargs -r sed -i -E 's/style\.css\?v=[^\"]+/style.css?v=20270102thumb2/g; s/app\.js\?v=[^\"]+/app.js?v=20270102thumb2/g'
-          printf '\n/* thumb rail square fix */\n.preview-rail{overflow-y:auto!important;scrollbar-width:thin}\n.preview-thumb-btn,.preview-thumb-more{flex:0 0 auto!important;width:64px!important;height:64px!important;aspect-ratio:1/1;border-radius:14px!important}\n.preview-thumb-btn img{width:100%!important;height:100%!important;object-fit:cover;display:block}\n' >> frontend/css/style.css
-          cp frontend/css/style.css frontend/css/style.min.css
+          python3 - <<'PY'
+          import pathlib, re
+          n=0
+          for p in pathlib.Path('frontend').rglob('*.html'):
+              s=p.read_text(errors='ignore')
+              t=re.sub(r'style\.css\?v=[^\"]+', 'style.css?v=20270102thumb2', s)
+              t=re.sub(r'app\.js\?v=[^\"]+', 'app.js?v=20270102thumb2', t)
+              if t!=s:
+                  p.write_text(t); n+=1
+          print('html updated', n)
+          css=pathlib.Path('frontend/css/style.css')
+          s=css.read_text()
+          if 'thumb rail square fix' not in s:
+              s += '\n/* thumb rail square fix */\n.preview-rail{overflow-y:auto!important;scrollbar-width:thin}\n.preview-thumb-btn,.preview-thumb-more{flex:0 0 auto!important;width:64px!important;height:64px!important;aspect-ratio:1/1;border-radius:14px!important}\n.preview-thumb-btn img{width:100%!important;height:100%!important;object-fit:cover;display:block}\n'
+              css.write_text(s)
+          pathlib.Path('frontend/css/style.min.css').write_text(css.read_text())
+          PY
           rm -f .github/workflows/thumb-min-sync.yml frontend/_redirects _redirects
           rmdir .github/workflows .github 2>/dev/null || true
           git config user.name 'github-actions[bot]'
