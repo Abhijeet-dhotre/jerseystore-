@@ -527,7 +527,7 @@ export default {
       shellUrl.search = url.search;
       return env.ASSETS.fetch(new Request(shellUrl, request));
     };
-    const sections = ['season', 'retro', 'full-sleeves', 'international', 'clearance', 'fan-set', 'winter', 'cricket'];
+    const sections = ['season', 'player-version', 'retro', 'full-sleeves', 'international', 'clearance', 'fan-set', 'winter', 'cricket'];
     const policyMatch = url.pathname.match(/^\/(terms|privacy|refund|shipping|contact)(\/.*)?$/);
         if (policyMatch) {
           return serveShell(`/${policyMatch[1]}/`);

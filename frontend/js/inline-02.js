@@ -1,6 +1,6 @@
 
 (function(){
-  ['retro','full','clearance','fanset','winter','cricket'].forEach(function(key){
+  ['player','retro','full','clearance','fanset','winter','cricket'].forEach(function(key){
     var sec=document.getElementById(key+'Preview');
     if(!sec)return;
     sec.querySelector('.sp-page-back').addEventListener('click',function(){

@@ -499,11 +499,12 @@
         rackTabsContainer.innerHTML = '';
         const NAV = [
           { label: 'Season 26-27 Kits', seasonPreview: true },
-          { label: 'Retro Jerseys', pagePreview: 'retro' },
-          { label: 'Full Sleeves', pagePreview: 'full' },
-          { label: 'International Kits', intlPreview: true },
-          { label: 'Clearance Sale', pagePreview: 'clearance' },
+          { label: 'Player Version', pagePreview: 'player' },
           { label: 'Fan Set', pagePreview: 'fanset' },
+          { label: 'Retro Jerseys', pagePreview: 'retro' },
+          { label: 'International Kits', intlPreview: true },
+          { label: 'Full Sleeves', pagePreview: 'full' },
+          { label: 'Clearance Sale', pagePreview: 'clearance' },
           { label: 'Winter Collection', pagePreview: 'winter' },
           { label: 'Cricket', pagePreview: 'cricket' }
         ];

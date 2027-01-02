@@ -17,7 +17,7 @@
      Unknown team slug: section/search opens unfiltered with a notice,
      never a crash or homepage flash. Typing never spams history:
      replaceState (debounced) while typing, one pushState on Enter. */
-  var SECTIONS={season:'seasonPreview',retro:'retroPreview','full-sleeves':'fullPreview',international:'intlPreview',clearance:'clearancePreview','fan-set':'fansetPreview',winter:'winterPreview',cricket:'cricketPreview'};
+  var SECTIONS={season:'seasonPreview','player-version':'playerPreview',retro:'retroPreview','full-sleeves':'fullPreview',international:'intlPreview',clearance:'clearancePreview','fan-set':'fansetPreview',winter:'winterPreview',cricket:'cricketPreview'};
   var SEC_OF_ID={};Object.keys(SECTIONS).forEach(function(r){SEC_OF_ID[SECTIONS[r]]=r;});
   var ADMIN_TABS={clients:'clients',orders:'orders','needs-action':'action',payments:'payments',products:'products'};
   var TAB_SLUG={clients:'clients',orders:'orders',action:'needs-action',payments:'payments',products:'products'};

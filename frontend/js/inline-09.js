@@ -39,7 +39,7 @@
     auth.supabase.from('products').select('*').eq('active',true).then(function(res){if(!res.error)inject(res.data);});
   }
   // tag empty-section grids with category
-  var map={retroPreview:'retro',fullPreview:'full-sleeves',clearancePreview:'clearance',fansetPreview:'fan-set',winterPreview:'winter-collection',cricketPreview:'cricket'};
+  var map={playerPreview:'player-version',retroPreview:'retro',fullPreview:'full-sleeves',clearancePreview:'clearance',fansetPreview:'fan-set',winterPreview:'winter-collection',cricketPreview:'cricket'};
   Object.keys(map).forEach(function(id){var sec=document.getElementById(id);if(sec){var g=sec.querySelector('.sp-grid');if(g)g.dataset.catGrid=map[id];}});
   load();
 })();

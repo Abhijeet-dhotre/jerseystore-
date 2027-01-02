@@ -13,11 +13,12 @@
     'full-sleeves':{fn:'openFullPreview',id:'fullPreview'},
     'international':{fn:'openIntlPreview',id:'intlPreview'},
     'clearance':{fn:'openClearancePreview',id:'clearancePreview'},
+    'player-version':{fn:'openPlayerPreview',id:'playerPreview'},
     'fan-set':{fn:'openFansetPreview',id:'fansetPreview'},
     'winter':{fn:'openWinterPreview',id:'winterPreview'},
     'cricket':{fn:'openCricketPreview',id:'cricketPreview'}
   };
-  var LEGACY={'season':'season','retro':'retro','full':'full-sleeves','full-sleeves':'full-sleeves','international':'international','intl':'international','clearance':'clearance','fanset':'fan-set','fan-set':'fan-set','winter':'winter','cricket':'cricket','admin':'admin'};
+  var LEGACY={'season':'season','retro':'retro','full':'full-sleeves','full-sleeves':'full-sleeves','international':'international','intl':'international','clearance':'clearance','player':'player-version','player-version':'player-version','fanset':'fan-set','fan-set':'fan-set','winter':'winter','cricket':'cricket','admin':'admin'};
   var userNavigated=false;
   var initialRoute=null;
   var initialDone=false;
